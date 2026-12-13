@@ -3,9 +3,9 @@
 **Geometric exploration of prime numbers and integer structures**
 
 Autor del proyecto: **Ariel Lugones (Razolayer)** · Argentina  
-Colección de investigación v0.3 · Manuscritos preliminares, no revisados por pares.
+Colección de investigación v0.4 · Manuscritos preliminares, no revisados por pares.
 
-PRIME Geometric investiga representaciones geométricas y aritméticas de la primalidad mediante colisiones enteras, homográficas, caminatas discretas, relojes modulares, sincronización de fases, grillas, áreas y subdivisiones. El proyecto anteriormente se llamaba Prime Geometric Walk. La caminata se conserva como una de sus ramas, no como definición de todo el programa.
+PRIME Geometric investiga representaciones geométricas y aritméticas de la primalidad mediante colisiones enteras, homográficas, caminatas discretas, relojes modulares, sincronización de fases, grillas, áreas, subdivisiones y geometría factorial. El proyecto anteriormente se llamaba Prime Geometric Walk. La caminata se conserva como una de sus ramas, no como definición de todo el programa.
 
 ## Investigación
 
@@ -19,6 +19,7 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 | 6 | [Impactos históricos en la homográfica](papers/06_hyperbolic_impacts/README.md) |
 | 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) |
 | 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) |
+| 9 | [Geometría factorial, convergencia de Wallis y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) |
 
 **[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
 
@@ -28,6 +29,12 @@ Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva
 
 El invariante modular del Paper VII, calculado a partir de todos los numeradores reducidos de las subdivisiones escaladas salvo la mínima, satisface D(N)=N si N es primo, D(N)=p si N=p^e con e>1, y D(N)=1 si N tiene varios factores primos distintos. Es una caracterización exacta; su relación con el MCM se documenta y no se afirma una aceleración de la primalidad.
 
+## Geometría factorial (v0.4)
+
+El Paper IX desarrolla el «rectángulo quietito»: la media geométrica de las pendientes de vértices factoriales consecutivos normalizados converge a $\sqrt{\pi/2}$, mediante el producto de Wallis. También estudia la normalización horizontal, las interpolaciones racionales y la invariancia $P/(P-1)!=P^2/P!$.
+
+La reconstrucción logarítmica y el redondeo a múltiplos conocidos del factorial requieren una cota de error absoluta. Se documentan experimentos de alcance limitado y el problema de precisión para RSA-100. No se ha demostrado un nuevo test eficiente de primalidad.
+
 ## Reproducibilidad
 
 ```bash
@@ -36,7 +43,14 @@ python tests/verify_geometric_invariants.py --max-n 500
 python tests/verify_geometric_invariants.py --max-n 500 --arcos 998
 ```
 
-[Resultados reproducidos](benchmarks/2026-12-13.md). Se conserva el código histórico en [src/prime_walk.py](src/prime_walk.py), su [borrador](paper/draft.md) y el repositorio [Integer Collision Method](https://github.com/Razolayer/razolayer-integer-collision-method).
+Para la geometría factorial (mpmath requerido):
+
+```bash
+python -m pip install mpmath
+python tests/verify_factorial_geometry.py
+```
+
+[Resultados de geometría factorial](benchmarks/2026-12-13-factorial.md) · [Resultados de invariantes geométricos](benchmarks/2026-12-13.md). Se conserva el código histórico en [src/prime_walk.py](src/prime_walk.py), su [borrador](paper/draft.md) y el repositorio [Integer Collision Method](https://github.com/Razolayer/razolayer-integer-collision-method).
 
 ## Alcance científico
 
