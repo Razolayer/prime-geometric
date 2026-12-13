@@ -15,6 +15,9 @@ $$(iG)(jG)=P\iff ij=P/G^2.$$
 
 Si $P/G^2$ es entero, la factorización en índices de grilla es la factorización de ese entero. Para $G=1$ se recupera la retícula usual; para otras escalas, la condición cambia. En la variante unidimensional, $P/G\in\mathbb N$ expresa alineación con la grilla, no primalidad por sí sola. Hace falta fijar qué cuenta como factor trivial en cada escala.
 
+
+**Aclaración del autor (13/12/2026).** «El primoide indica primalidad proporcional a un tamaño de grilla dado». El concepto central es la primalidad dependiente de la escala, no una nueva clase absoluta de números. Como formalización candidata para una retícula cuadrada de paso físico $h>0$ y una magnitud de área $A>0$, se define el índice adimensional $n=A/h^2$. Cuando $n$ es un entero mayor que 1, la ausencia de pares de índices no triviales equivale a que $n$ sea primo. Por ejemplo, $A=28$ con $h=2$ da $n=7$, mientras que con $h=1$ da $n=28$. Si se usa una resolución de $g$ divisiones por unidad en vez del paso físico, entonces $h=1/g$ y $n=Ag^2$. Para una magnitud unidimensional la normalización correspondiente es $n=L/h$. Esta es una propuesta de formalización, no una definición definitiva atribuida al autor: queda por precisar si «proporcional» indica solamente esta dependencia de escala o también un indicador cuantitativo de grado de primalidad, y qué ocurre cuando $n$ no es entero. La escala debe fijarse independientemente para que la propiedad tenga contenido aritmético; elegirla retrospectivamente puede imponer cualquier índice deseado.
+
 ### 7.2. Restos, deltas y rupturas
 
 Para un candidato a divisor entero $b$:
