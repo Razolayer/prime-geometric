@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4 — 2026-12-13
+
+- Se incorpora Paper IX: construcción factorial, convergencia a Wallis y simetría, normalizaciones, interpolación, vecinos racionales e inversión logarítmica.
+- Se documentan las restricciones de redondeo y el obstáculo de precisión absoluta en RSA-100.
+- Se añade un verificador reproducible y su salida; no se afirma una mejora de complejidad ni un nuevo test de primalidad.
+- Se conserva el corpus y los algoritmos históricos.
+
 ## 0.3 — 2026-12-13
 
 - Se renombró el proyecto a PRIME Geometric, conservando su repositorio e historial.

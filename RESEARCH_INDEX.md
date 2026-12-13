@@ -1,8 +1,8 @@
 # PRIME Geometric — Índice de investigación
 
-**Autor:** Ariel Lugones (Razolayer). Corte documental: 13/12/2026. Versión 0.3.
+**Autor:** Ariel Lugones (Razolayer). Corte documental: 13/12/2026. Versión 0.4.
 
-La colección reúne las líneas recuperadas, no todos los chats literales. Los nombres de los ocho papers son una organización editorial actual, no los números históricos de documentos.
+La colección reúne las líneas recuperadas, no todos los chats literales. Los nombres de los nueve papers son una organización editorial actual, no los números históricos de documentos.
 
 | Paper | Rama | Estado |
 |---|---|---|
@@ -14,6 +14,7 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 | 6 | [Impactos históricos en la homográfica](papers/06_hyperbolic_impacts/README.md) | Inserción, herencia y conteo exactos; arco máximo abierto |
 | 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) | Teorema de clasificación y reducción a MCM |
 | 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) | Equivalencia con Wilson; selector independiente abierto |
+| 9 | [Geometría factorial y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) | Wallis, normalizaciones, interpolación exacta; escala y precisión abiertas |
 
 ## Inventario de subramas
 
@@ -26,6 +27,8 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 - VII: unidad mínima racional, MOD, MCD ampliado, valuaciones, potencias de primos, reducción a MCM.
 - VIII: Wilson, factoriales, cubo, cuadrado y círculo, corona unitaria, triángulos y fase angular, pendientes tangente/secante, logaritmos, terminación binaria, reconstrucción CRT.
 
+- IX: rectángulo quietito, Wallis, fracción angular, simetría logarítmica, vecinos unimodulares, inversión y redondeo, RSA-100.
+
 ## Archivos y trazabilidad
 
 - [Origen 2023](archive/2023/origen.md).
@@ -33,7 +36,7 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 - [Ramas visuales recuperadas](notes/visualization_branches.md).
 - [Preguntas abiertas y resultados negativos](notes/open_questions.md).
 - [Verificador de invariantes](tests/verify_geometric_invariants.py).
-- [Resultados reproducidos](benchmarks/2026-12-13.md).
+- [Resultados reproducidos](benchmarks/2026-12-13.md) y [geometría factorial](benchmarks/2026-12-13-factorial.md).
 - [Borrador original de la caminata](paper/draft.md) y [repositorio de colisión entera](https://github.com/Razolayer/razolayer-integer-collision-method).
 
 No se ha recuperado el texto completo del documento 004, todos los scripts, gráficos o chats antiguos. Los antecedentes conocidos incluyen Fermat, Dirichlet, Stern–Brocot, divisores unitarios, Wilson, Legendre y CRT. Quedan pendientes revisión bibliográfica específica y evaluación comparativa de complejidad. Ningún texto implica revisión por pares ni prioridad científica.
