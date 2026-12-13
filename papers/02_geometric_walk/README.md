@@ -1,0 +1,80 @@
+# Paper II — Caminata discreta y bandas de pendiente racional
+
+**Ariel Lugones (Razolayer) · PRIME Geometric**  
+Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revisado por pares.
+
+Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
+
+## 3. Prime Geometric Walk
+
+### 3.1. Estado y movimientos
+
+El algoritmo histórico recorre productos de factores impares mediante el estado
+
+$$n=2a+1,\qquad y=2(B-n),\qquad x=n(2B-n)=n(n+y),\qquad d_w=x-P.$$
+
+Se inicia con $B=\lceil\sqrt P\rceil$ y $n$ el mayor impar no superior a $B$. Los movimientos originales son:
+
+| Condición | Actualización | Cambio del producto |
+|---|---|---|
+| $d_w<0$ | $B\leftarrow B+1$, $y\leftarrow y+2$ | $x\leftarrow x+2n$ |
+| $d_w>0$ | $n\leftarrow n-2$, $y\leftarrow y+4$ | $x\leftarrow x-2y_{\rm anterior}-4$ |
+| $d_w=0$, $n>1$ | Colisión | Compuesto |
+| $n=1$ sin colisión anterior | Fin | Primo |
+
+El segundo movimiento conserva $B$ y equivale a $(n,c)\mapsto(n-2,c+2)$; el primero a $(n,c)\mapsto(n,c+2)$. Con las variables adecuadas no se necesitan multiplicaciones generales en cada paso. Las transiciones inversas son $(n,c)\mapsto(n,c-2)$ y $(n,c)\mapsto(n+2,c-2)$, pero invertir arbitrariamente el control de avance no preserva necesariamente la completitud.
+
+Ejemplo para $P=31$:
+
+| $n$ | $B$ | $y$ | $x$ | $d_w$ |
+|---:|---:|---:|---:|---:|
+| 5 | 6 | 2 | 35 | 4 |
+| 3 | 6 | 6 | 27 | -4 |
+| 3 | 7 | 8 | 33 | 2 |
+| 1 | 7 | 12 | 13 | -18 |
+
+### 3.2. Completitud
+
+Para cada candidato $n$ se necesita alcanzar
+
+$$B^*(n)=\frac{n+P/n}{2}.$$
+
+Cuando $n\le\sqrt P$, $B^*(n)$ aumenta al disminuir $n$, pues $(B^*)'(n)=(1-P/n^2)/2\le0$. La caminata llega a $\lceil B^*(n)\rceil$ sin pasar por encima de un posible $B^*(n)$ entero. Si $n\mid P$, $P/n$ es impar y $B^*(n)$ entero: se detecta la igualdad. De lo contrario, el algoritmo cambia a $n-2$. Si el candidato inicial es mayor que $\sqrt P$, su cuadrado supera $P$ y se reduce inmediatamente. Por inducción se recorren todos los posibles divisores impares hasta 3. Esta prueba aplica a la caminata original sin límite de pasos ni modificaciones heurísticas.
+
+### 3.3. Costo y agrupación de pasos
+
+El recorrido unitario alcanza aproximadamente $P/6$ incrementos para primos grandes, con peor caso $\Theta(P)$ en pasos. Agrupar incrementos cuando $x<P$ mediante
+
+$$j=\left\lceil\frac{P-x}{2n}\right\rceil,\qquad B\leftarrow B+j,\quad x\leftarrow x+2nj$$
+
+preserva el estado terminal de cada fila y reduce el costo a $O(\sqrt P)$ filas, introduciendo división entera. Un tope de pasos excedido significa «no concluido», nunca «primo».
+
+### 3.4. Diferencias locales y filtros de bits
+
+En la representación $P=B^2-h^2$, sea $e\in\{0,1\}$ el residuo permitido de $h^2$ módulo 4. Si $B^2-P\equiv e\pmod 4$, con $h=2j+e$:
+
+$$H=\frac{B^2-P-e}{4},\qquad H=j(j+e).$$
+
+En una sucesión $B=B_0+2s$ de igual paridad,
+
+$$H_s=H_0+s(B_0+s).$$
+
+Esto permite actualizaciones aditivas y filtros de cuadrados usando bits inferiores. Se registró en una conversación un ensayo de 5.000 impares hasta 10.001, sin errores, con 66,22 % de descartes por 8 bits inferiores; no se recuperó el programa exacto de aquel ensayo y no se toma como una medición independiente de esta versión.
+
+### 4.3. Reconstrucción y bandas de pendiente racional
+
+Si se conocen dos residuos firmados, escribiendo
+
+$$P=a(2k_a+1)+R_a=b(2k_b+1)+R_b$$
+
+se obtiene, para $a\ne b$,
+
+$$P=\frac{2abm+bR_a-aR_b}{b-a},\qquad m=k_a-k_b.$$
+
+Las soluciones se organizan en familias indexadas por $m$ y restringidas por congruencias. Es necesario determinar el índice y verificar los residuos originales. El documento histórico «004 — Bandas de pendiente racional» se menciona en los registros de la investigación; su texto íntegro no fue recuperado para esta compilación. La fórmula anterior es la parte respaldada por el paper v0.1.
+
+## Rama de bandas racionales (registro incompleto)
+
+El documento histórico 004 se refiere a una búsqueda mediante bandas de pendiente racional y convergentes. En conversaciones se registró la forma H(t)=at+bP/t y se discutió una cota de orden P^(1/3) log² P, pero no se recuperaron el algoritmo completo ni una prueba de cobertura y de complejidad. No se valida esa cota ni se atribuyen a este manuscrito resultados numéricos no reproducibles. Se conserva el código original de la caminata en [src](../../src/) y el borrador histórico en [paper/draft.md](../../paper/draft.md).
+
+La caminata de pasos unitarios tiene peor caso lineal en P; la agrupación exacta reduce a O(sqrt(P)) filas. Un límite de pasos agotado no permite afirmar primalidad.

@@ -1,242 +1,45 @@
-# Prime Geometric Walk
+# PRIME Geometric
 
-Experimental discrete geometric walk for odd composite detection using incremental integer operations.
+**Geometric exploration of prime numbers and integer structures**
 
----
+Autor del proyecto: **Ariel Lugones (Razolayer)** · Argentina  
+Colección de investigación v0.3 · Manuscritos preliminares, no revisados por pares.
 
-# Overview
+PRIME Geometric investiga representaciones geométricas y aritméticas de la primalidad mediante colisiones enteras, homográficas, caminatas discretas, relojes modulares, sincronización de fases, grillas, áreas y subdivisiones. El proyecto anteriormente se llamaba Prime Geometric Walk. La caminata se conserva como una de sus ramas, no como definición de todo el programa.
 
-This project explores an alternative geometric representation of odd integers and primality detection.
+## Investigación
 
-Instead of relying primarily on repeated modular division, the method represents odd factor families as intersections between:
+| Paper | Tema |
+|---|---|
+| 1 | [Colisiones enteras y factorización geométrica](papers/01_integer_collisions/README.md) |
+| 2 | [Caminata discreta y bandas racionales](papers/02_geometric_walk/README.md) |
+| 3 | [Relojes modulares, bandas y espectros](papers/03_modular_clocks/README.md) |
+| 4 | [Sincronización de fases y envolventes](papers/04_phase_synchronization/README.md) |
+| 5 | [Primoides y grillas transformables](papers/05_primoids/README.md) |
+| 6 | [Impactos históricos en la homográfica](papers/06_hyperbolic_impacts/README.md) |
+| 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) |
+| 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) |
 
-* odd linear families,
-* and quadratic envelopes.
+**[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
 
-The resulting search process becomes a discrete walk over a lattice-like geometric structure.
+## Modelo unificador
 
-The algorithm currently operates mostly through:
+Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.
 
-* integer addition,
-* subtraction,
-* comparisons,
-* and local state transitions.
+El invariante modular del Paper VII, calculado a partir de todos los numeradores reducidos de las subdivisiones escaladas salvo la mínima, satisface D(N)=N si N es primo, D(N)=p si N=p^e con e>1, y D(N)=1 si N tiene varios factores primos distintos. Es una caracterización exacta; su relación con el MCM se documenta y no se afirma una aceleración de la primalidad.
 
----
-
-# Core Idea
-
-Define odd factor families:
-
-$$
-n = 2a + 1
-$$
-
-and:
-
-$$
-y = \frac{x}{n} - n
-$$
-
-which yields:
-
-$$
-x = n(n+y)
-$$
-
-If:
-
-$$
-x = P
-$$
-
-then:
-
-$$
-P = n(n+y)
-$$
-
-is a nontrivial odd factorization.
-
-A quadratic envelope is also defined:
-
-$$
-y^2 = (2B)^2 - 4x
-$$
-
-The walk navigates the intersections between these structures.
-
----
-
-# Example
-
-For:
-
-$$
-P = 31
-$$
-
-The walk becomes:
-
-```text
-(35,2)  -> +4
-(27,6)  -> -4
-(33,8)  -> +2
-(13,12) -> slope 1 reached
-```
-
-No exact collision occurred before reaching slope 1.
-
-Therefore:
-
-```text
-31 is prime
-```
-
----
-
-# Walk Rules
-
-Two primary transitions are currently used.
-
-## Upper-Right Move
-
-Keeps the same odd slope family:
-
-$$
-B \rightarrow B+1
-$$
-
-$$
-y \rightarrow y+2
-$$
-
-$$
-x \rightarrow x + 2n
-$$
-
----
-
-## Upper-Left Move
-
-Changes the active odd slope family:
-
-$$
-a \rightarrow a-1
-$$
-
-$$
-n \rightarrow n-2
-$$
-
-$$
-y \rightarrow y+4
-$$
-
-$$
-x \rightarrow n(n+y)
-$$
-
----
-
-# Termination
-
-If during the walk:
-
-$$
-x = P
-$$
-
-with:
-
-$$
-n > 1
-$$
-
-then a nontrivial odd factorization has been found and the number is composite.
-
-If the walk reaches:
-
-$$
-n = 1
-$$
-
-without collision, the number is declared prime.
-
----
-
-# Experimental Status
-
-Current brute-force validation produced no known counterexamples up to:
-
-```text
-100,000
-```
-
-Known successful detections include:
-
-```text
-35 = 5 × 7
-87 = 3 × 29
-91 = 7 × 13
-```
-
-This does NOT constitute a proof of correctness.
-
-The project should currently be considered:
-
-* experimental,
-* exploratory,
-* and conjectural.
-
----
-
-# Repository Structure
-
-```text
-prime-geometric-walk/
-├── README.md
-├── LICENSE
-├── paper/
-│   └── draft.md
-├── src/
-│   └── prime_walk.py
-├── tests/
-│   └── brute_force_validation.py
-└── notes/
-    └── geometry.md
-```
-
----
-
-# Running
+## Reproducibilidad
 
 ```bash
-python src/prime_walk.py
+python tests/verify_geometric_invariants.py --max-n 500
+# Para las pruebas numéricas de arcos (SciPy requerido):
+python tests/verify_geometric_invariants.py --max-n 500 --arcos 998
 ```
 
----
+[Resultados reproducidos](benchmarks/2026-12-13.md). Se conserva el código histórico en [src/prime_walk.py](src/prime_walk.py), su [borrador](paper/draft.md) y el repositorio [Integer Collision Method](https://github.com/Razolayer/razolayer-integer-collision-method).
 
-# License
+## Alcance científico
 
-MIT License
+El proyecto distingue identidades algebraicas, teoremas con prueba, experimentos finitos e hipótesis abiertas. No se reivindica prioridad sobre resultados clásicos ni una mejora de complejidad sobre métodos conocidos. Los manuscritos son borradores abiertos a revisión. El archivo histórico conserva formulaciones anteriores, incluidas las que luego se corrigieron.
 
----
-
-# Disclaimer
-
-This project is experimental research.
-
-No formal proof currently exists for:
-
-* completeness,
-* asymptotic complexity,
-* or correctness over arbitrary integers.
-
-Use at your own risk.
-
----
-
-# Author
-
-Razolayer
+Licencia: [MIT](LICENSE), conservada del repositorio original.

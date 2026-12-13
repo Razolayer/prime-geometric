@@ -1,0 +1,17 @@
+# Changelog
+
+## 0.3 — 2026-12-13
+
+- Se renombró el proyecto a PRIME Geometric, conservando su repositorio e historial.
+- Se organizaron ocho manuscritos de trabajo, un índice, un archivo histórico y una agenda de hipótesis.
+- Se recuperaron las ramas de óptica 17–19 y de comparación de Δx 315/317.
+- Se añadió el invariante D(N) y su identidad con el MCM anterior, y se reprodujeron las pruebas exactas y numéricas registradas.
+- No se modificaron los algoritmos históricos, pruebas originales, borrador ni licencia. No se afirma originalidad, publicación revisada ni mejora de complejidad.
+
+## 0.2 — 2026-12-12
+
+Consolidación de colisiones, caminata, relojes, fases, primoide, grillas, factoriales y pendientes. Disponible en archive/2026.
+
+## 0.1 — 2026-11-28
+
+Primer manuscrito de colisiones enteras y fases hiperbólicas. Estado histórico documentado en la consolidación v0.2 y el repositorio original.

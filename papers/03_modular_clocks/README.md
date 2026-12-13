@@ -1,0 +1,71 @@
+# Paper III — Relojes modulares, bandas y espectros
+
+**Ariel Lugones (Razolayer) · PRIME Geometric**  
+Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revisado por pares.
+
+Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
+
+## 4. Relojes, residuos y bandas racionales
+
+### 4.1. Reloj impar y residuo firmado
+
+Para cada $b\ge3$ impar:
+
+$$R_b(P)=(P\bmod 2b)-b,$$
+
+$$W_P(b)=\cos^2\left(\frac{\pi R_b(P)}{2b}\right)=\sin^2\left(\frac{\pi P}{2b}\right).$$
+
+Para $P$ impar, $R_b$ es par y
+
+$$W_P(b)=1\iff R_b(P)=0\iff b\mid P.$$
+
+Cuando $P$ aumenta de dos en dos, el reloj recorre $b$ posiciones. Las curvas de residuo fijo $C_R(b)=\cos^2(\pi R/(2b))$ se estudiaron como bandas. La amplitud pierde el signo: $P=3$ y $P=11$ tienen residuos opuestos en $b=7$ y la misma altura.
+
+Para relojes $b_i$, el período completo de la firma con signo en la variable $P$ es $\operatorname{mcm}(2b_i)$. Si son primos distintos es $2\prod_i b_i$. Sobre la secuencia impar, el período medido en pasos de tamaño 2 es $\operatorname{mcm}(b_i)$. Este mecanismo está relacionado con las ruedas de criba y el teorema chino del resto (CRT).
+
+### 4.2. Coordenada recíproca y frecuencias
+
+Con $z=1/b$:
+
+$$W_P(1/z)=\frac12-\frac12\cos(\pi Pz),\qquad f=\frac P2,\quad T_z=\frac2P.$$
+
+La señal, irregularmente espaciada en $b$, se transforma en una sinusoide de frecuencia constante. Sus máximos están en $z=(2j+1)/P$. El problema no es encontrar la frecuencia (ya conocemos $P$), sino determinar si uno de esos máximos coincide con el recíproco de un divisor entero no trivial.
+
+La FFT sobre muestras uniformes en $z$ puede estimar la frecuencia; los puntos $z=1/b$ no son uniformes. Sin una condición adicional, ni FFT ni frecuencia identifican primalidad.
+
+### 4.3. Reconstrucción y bandas de pendiente racional
+
+Si se conocen dos residuos firmados, escribiendo
+
+$$P=a(2k_a+1)+R_a=b(2k_b+1)+R_b$$
+
+se obtiene, para $a\ne b$,
+
+$$P=\frac{2abm+bR_a-aR_b}{b-a},\qquad m=k_a-k_b.$$
+
+Las soluciones se organizan en familias indexadas por $m$ y restringidas por congruencias. Es necesario determinar el índice y verificar los residuos originales. El documento histórico «004 — Bandas de pendiente racional» se menciona en los registros de la investigación; su texto íntegro no fue recuperado para esta compilación. La fórmula anterior es la parte respaldada por el paper v0.1.
+
+## 1. Dos nociones de reloj
+
+La señal original de colisión para un entero $N$ impar y un candidato impar $b$ es
+
+$$W_N(b)=\sin^2\left(\frac{\pi N}{2b}\right).$$
+
+Al recorrer $N$ de dos en dos, el reloj tiene período de $b$ pasos, equivalente a $2b$ unidades de $N$. Alcanza 1 si y solo si $N/b$ es entero impar. Esto reproduce una prueba de divisibilidad; puede evaluarse sin trigonometría mediante residuos enteros.
+
+Una noción de fase más fina empleada en los experimentos es $\phi_b(N)=N\bmod b^2$. No debe confundirse con la periodicidad mínima de la señal anterior. Para $b$ primo, los múltiplos de $b$ que no son múltiplos de $b^2$ son precisamente los estados con un factor $b$ de exponente 1. Las fases finas de los relojes 2, 3 y 5 se repiten cada $\operatorname{mcm}(4,9,25)=900$.
+
+| N | Fase módulo 4 | Fase módulo 9 | Fase módulo 25 | Factorización |
+|---:|---:|---:|---:|:---|
+| 7 | 3 | 7 | 7 | primo |
+| 907 | 3 | 7 | 7 | primo |
+| 1807 | 3 | 7 | 7 | $13\cdot139$ |
+| 2707 | 3 | 7 | 7 | primo |
+
+La repetición de fases no garantiza primalidad. Para descartar divisibilidad por 2, 3 y 5 basta el período 30, no 900. La fase fina conserva información adicional sobre las potencias.
+
+En la homográfica impar, la primera aparición de $q=1/7$ está en $N=7$, y el estado hasta 907 contiene 831 puntos distintos, cuatro de los cuales ya estaban presentes hasta 7. Sus vecinos en 907 son $11/79$ y $11/75$. En la coordenada recíproca, $t=1/q$, ambos son equidistantes de 7 por $2/11$. Esta simetría depende de la variante de grilla y del horizonte.
+
+## Alcance de la criba periódica
+
+Para un conjunto de relojes de primos pequeños, evitar los ceros equivale a ser coprimo con su producto (rueda de criba). Si se cubren todos los primos menores que el siguiente primo r, ningún compuesto menor que r² puede escapar por falta de un divisor probado, excepto que los propios primos usados como divisores deben tratarse aparte. El período de fases y el horizonte de certificación son cantidades distintas. En la banda C1 del reloj impar, el residuo firmado tiene magnitud 2, no 1. La amplitud pierde el signo. Los experimentos FFT y reconstrucción de frecuencias no justifican un nuevo test de primalidad.
