@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5 — 2026-12-15
+
+- Se incorpora Paper X sobre compactación de información factorial, fases simultáneas, impactos históricos y números pentagonales generalizados.
+- Se distinguen representantes cuadráticos y mínimos, y se documentan límites y contraejemplos.
+- Se incluye código de verificación exacta en el manuscrito; no se reivindica prioridad ni aceleración de primalidad.
+
+
 ## 0.4 — 2026-12-13
 
 - Se incorpora Paper IX: construcción factorial, convergencia a Wallis y simetría, normalizaciones, interpolación, vecinos racionales e inversión logarítmica.
