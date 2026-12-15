@@ -3,7 +3,7 @@
 **Geometric exploration of prime numbers and integer structures**
 
 Autor del proyecto: **Ariel Lugones (Razolayer)** · Argentina  
-Colección de investigación v0.4 · Manuscritos preliminares, no revisados por pares.
+Colección de investigación v0.5 · Manuscritos preliminares, no revisados por pares.
 
 PRIME Geometric investiga representaciones geométricas y aritméticas de la primalidad mediante colisiones enteras, homográficas, caminatas discretas, relojes modulares, sincronización de fases, grillas, áreas, subdivisiones y geometría factorial. El proyecto anteriormente se llamaba Prime Geometric Walk. La caminata se conserva como una de sus ramas, no como definición de todo el programa.
 
@@ -21,6 +21,8 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 | 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) |
 | 9 | [Geometría factorial, convergencia de Wallis y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) |
 
+| 10 | [Compactación geométrica de información factorial e impactos históricos](papers/10_factorial_information_compression/README.md) |
+
 **[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
 
 ## Modelo unificador
@@ -34,6 +36,10 @@ El invariante modular del Paper VII, calculado a partir de todos los numeradores
 El Paper IX desarrolla el «rectángulo quietito»: la media geométrica de las pendientes de vértices factoriales consecutivos normalizados converge a $\sqrt{\pi/2}$, mediante el producto de Wallis. También estudia la normalización horizontal, las interpolaciones racionales y la invariancia $P/(P-1)!=P^2/P!$.
 
 La reconstrucción logarítmica y el redondeo a múltiplos conocidos del factorial requieren una cota de error absoluta. Se documentan experimentos de alcance limitado y el problema de precisión para RSA-100. No se ha demostrado un nuevo test eficiente de primalidad.
+
+## Compactación factorial (v0.5)
+
+El Paper X formaliza equivalencias de fase mediante MCM, áreas cuadráticas, volcados, extracción de cuadrados corregidos e impactos históricos. La equivalencia con Wilson es exacta; el selector factorial independiente sigue abierto.
 
 ## Reproducibilidad
 
