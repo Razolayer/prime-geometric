@@ -1,6 +1,6 @@
 # Paper VI — Primoids, transformable grids and discrete areas
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/06_primoids/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 Working manuscript, consolidation 0.3 · December 13, 2026 · Not peer reviewed.

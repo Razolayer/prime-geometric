@@ -1,6 +1,6 @@
 # Paper VIII — Modular signature of subdivisions and classification of prime powers
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/08_modular_invariants/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidation 0.3 · December 13, 2026 · Preliminary manuscript, not peer reviewed.*

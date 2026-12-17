@@ -1,6 +1,6 @@
 # Paper VII — Impactos históricos y subdivisión de la homográfica unitaria
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/07_hyperbolic_impacts/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidación 0.3 · 13 de diciembre de 2026 · Manuscrito preliminar, no revisado por pares.*

@@ -1,6 +1,6 @@
 # Paper XI — Compactación geométrica de la información factorial e impactos históricos
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/11_factorial_information_compression/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Versión 0.1 · 15 de diciembre de 2026 · Manuscrito preliminar, no revisado por pares.*

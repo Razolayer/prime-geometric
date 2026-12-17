@@ -1,6 +1,6 @@
 # Paper VIII — Firma modular de las subdivisiones y clasificación de las potencias primas
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/08_modular_invariants/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidación 0.3 · 13 de diciembre de 2026 · Manuscrito preliminar, no revisado por pares.*

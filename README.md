@@ -46,6 +46,16 @@ El [laboratorio del Paper V — Sincronización de fases](https://razolayer.gith
 
 El [laboratorio del Paper IV — Criba espectral](https://razolayer.github.io/prime-geometric/papers/04_spectral_sieve/#fft-bandas) recupera la idea histórica del experimento 007: seleccionar relojes primos, combinar sus peines de exclusión y visualizar los tonos supervivientes en bandas entre cuadrados consecutivos. La IFFT/FFT reconstruye la máscara de una criba, no un criterio independiente de primalidad.
 
+Los siete laboratorios restantes tienen una primera versión interactiva (ES/EN):
+
+- [Paper VI — Primoides y grillas](papers/06_primoids/index.html): escala, colisiones y áreas discretas.
+- [Paper VII — Impactos históricos](papers/07_hyperbolic_impacts/index.html): direcciones racionales y primera aparición.
+- [Paper VIII — Invariantes modulares](papers/08_modular_invariants/index.html): intervalos exactos y MCD.
+- [Paper IX — Geometría de Wilson](papers/09_geometric_wilson/index.html): áreas, fases, tangentes y secantes.
+- [Paper X — Geometría factorial](papers/10_factorial_geometry/index.html): rectángulos de área 1 y límite de Wallis.
+- [Paper XI — Compactación factorial](papers/11_factorial_information_compression/index.html): firmas modulares y extracción de cuadrados.
+- [Paper XII — Aliases y criba parabólica](papers/12_aliasing_parabolic_sieve/index.html): ramas enteras y relojes por banda.
+
 ## Modelo unificador
 
 Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.
@@ -94,6 +104,7 @@ python tests/verify_spectral_parabolic_sieve.py
 El proyecto distingue identidades algebraicas, teoremas con prueba, experimentos finitos e hipótesis abiertas. No se reivindica prioridad sobre resultados clásicos ni una mejora de complejidad sobre métodos conocidos. Los manuscritos son borradores abiertos a revisión. El archivo histórico conserva formulaciones anteriores, incluidas las que luego se corrigieron.
 
 Licencia: [MIT](LICENSE), conservada del repositorio original.
+
 
 
 

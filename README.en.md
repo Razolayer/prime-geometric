@@ -37,6 +37,13 @@ Each manuscript opens with a prologue explaining how its central equation emerge
 | [III — Modular clocks](papers/03_modular_clocks/index.en.html) | Signed residue, circular clocks, periods and signatures |
 | [IV — Spectral sieve](papers/04_spectral_sieve/index.en.html) | Selectable prime clocks, natural bands, joint comb, IFFT and FFT |
 | [V — Phase synchronization](papers/05_phase_synchronization/index.en.html) | Gray, blue and orange curves, windows, corrected factors and spectral analysis |
+| [VI — Primoids and grids](papers/06_primoids/index.en.html) | scale, collisions and discrete areas |
+| [VII — Historical impacts](papers/07_hyperbolic_impacts/index.en.html) | rational directions and first appearance |
+| [VIII — Modular invariants](papers/08_modular_invariants/index.en.html) | exact gaps and GCD |
+| [IX — Wilson geometry](papers/09_geometric_wilson/index.en.html) | areas, phases, tangent and secant |
+| [X — Factorial geometry](papers/10_factorial_geometry/index.en.html) | unit-area rectangles and Wallis limit |
+| [XI — Factorial compression](papers/11_factorial_information_compression/index.en.html) | modular signatures and square extraction |
+| [XII — Aliasing and parabolic sieve](papers/12_aliasing_parabolic_sieve/index.en.html) | integer branches and band clocks |
 
 Open the [published portal](https://razolayer.github.io/prime-geometric/index.en.html) with no installation. To run locally, execute `python -m http.server 8000` from the repository root and open `http://localhost:8000/index.en.html`. No external JavaScript dependencies are required. [Laboratory guide (Spanish)](LABORATORIES.md). 
 
@@ -62,6 +69,7 @@ node tests/verify_walk_lab.cjs
 node tests/verify_clock_lab.cjs
 node tests/verify_spectral_lab.cjs
 node tests/verify_phase_lab.cjs
+node tests/verify_research_labs.cjs
 python tests/verify_geometric_invariants.py --max-n 500
 # SciPy is required for the arc checks:
 python tests/verify_geometric_invariants.py --max-n 500 --arcos 998
@@ -78,3 +86,4 @@ python tests/verify_spectral_parabolic_sieve.py
 The project distinguishes algebraic identities, proven theorems, finite experiments and open hypotheses. It claims neither priority over classical results nor improved complexity over established algorithms. Manuscripts are drafts open to review. Historical archives preserve earlier formulations and corrections.
 
 License: [MIT](LICENSE), retained from the original repository.
+

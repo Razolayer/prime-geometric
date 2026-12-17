@@ -1,6 +1,6 @@
 # Paper X — Factorial geometry, Wallis convergence and logarithmic reconstruction
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/10_factorial_geometry/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Version 0.4 · December 13, 2026 · Preliminary manuscript, not peer reviewed.*

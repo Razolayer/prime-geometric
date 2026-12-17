@@ -88,6 +88,24 @@ node tests/verify_phase_lab.cjs
 
 Prueba 15.045 puntos geométricos, restricciones de la naranja, colisiones exactas, reconstrucción de N=91, tonos sintéticos, normalización de ventanas, DFT directa y muestreo uniforme. Los Papers II, III y V conectan explícitamente el residuo normalizado con los vértices del PrimeWalk y la fase de la gris.
 
+## Papers VI–XII — Primera versión bilingüe
+
+- [Paper VI — Primoides y grillas](papers/06_primoids/index.html) ([EN](papers/06_primoids/index.en.html)): escala, colisiones y áreas discretas.
+- [Paper VII — Impactos históricos](papers/07_hyperbolic_impacts/index.html) ([EN](papers/07_hyperbolic_impacts/index.en.html)): direcciones racionales y primera aparición.
+- [Paper VIII — Invariantes modulares](papers/08_modular_invariants/index.html) ([EN](papers/08_modular_invariants/index.en.html)): intervalos exactos y MCD.
+- [Paper IX — Geometría de Wilson](papers/09_geometric_wilson/index.html) ([EN](papers/09_geometric_wilson/index.en.html)): áreas, fases, tangentes y secantes.
+- [Paper X — Geometría factorial](papers/10_factorial_geometry/index.html) ([EN](papers/10_factorial_geometry/index.en.html)): rectángulos de área 1 y límite de Wallis.
+- [Paper XI — Compactación factorial](papers/11_factorial_information_compression/index.html) ([EN](papers/11_factorial_information_compression/index.en.html)): firmas modulares y extracción de cuadrados.
+- [Paper XII — Aliases y criba parabólica](papers/12_aliasing_parabolic_sieve/index.html) ([EN](papers/12_aliasing_parabolic_sieve/index.en.html)): ramas enteras y relojes por banda.
+
+Gráficos Canvas y controles independientes, con matemáticas compartidas en `assets/js/research-math.js`. Las áreas factoriales, MCM y extracciones se calculan con BigInt; el resto exacto se conserva antes de convertir valores para el gráfico. Las visualizaciones no constituyen algoritmos de primalidad competitivos.
+
+```bash
+node tests/verify_research_labs.cjs
+```
+
+9.533 comprobaciones de áreas discretas, primera aparición, invariante modular, Wilson, Wallis, conservación de restos y criba parabólica; más los verificadores de los cinco laboratorios originales.
+
 ## Plantilla para laboratorios sucesivos
 
 - `papers/NN_tema/index.html`: interfaz y explicación del experimento.
@@ -97,6 +115,7 @@ Prueba 15.045 puntos geométricos, restricciones de la naranja, colisiones exact
 - `index.html`: añadir enlace al laboratorio cuando esté disponible.
 
 Un laboratorio debe distinguir los resultados demostrados, resultados experimentales e hipótesis; no sustituye el manuscrito ni una prueba matemática.
+
 
 
 

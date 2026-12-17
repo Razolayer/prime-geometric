@@ -1,6 +1,6 @@
 # Paper VI — Primoides, grillas transformables y áreas discretas
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/06_primoids/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revisado por pares.

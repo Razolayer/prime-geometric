@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Laboratorios para todos los manuscritos
+
+- Se incorporan siete laboratorios ES/EN (VI–XII): grillas, impactos históricos, firma modular, Wilson, Wallis, compactación y criba parabólica.
+- Portal con doce laboratorios disponibles y enlaces cruzados de manuscrito a experimento. Primera versión para iteración visual.
+- Verificación compartida de cálculos con 9.533 comprobaciones; sin dependencias externas.
+
 ## 2026-12-17 — Paper XII: aliases de frecuencia y criba parabólica
 
 - Manuscrito independiente ES/EN con prólogo desde PrimeWalk, relojes y aliases hasta índices de ciclos y criba parabólica por bandas naturales.
@@ -76,6 +82,7 @@ Consolidación de colisiones, caminata, relojes, fases, primoide, grillas, facto
 ## 0.1 — 2026-11-28
 
 Primer manuscrito de colisiones enteras y fases hiperbólicas. Estado histórico documentado en la consolidación v0.2 y el repositorio original.
+
 
 
 

@@ -1,6 +1,6 @@
 # Paper IX — Wilson geometry: areas, angular phase and grids
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/09_geometric_wilson/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidation 0.3 · December 13, 2026 · Preliminary manuscript, not peer reviewed.*

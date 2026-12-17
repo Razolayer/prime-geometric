@@ -1,6 +1,6 @@
 # Paper XII — From frequency aliases to the parabolic sieve in natural bands
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/12_aliasing_parabolic_sieve/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Version 0.1 · December 17, 2026 · Preliminary manuscript, not peer-reviewed.*
@@ -408,3 +408,4 @@ The verifier uses exact integers and fractions for alias families, interpolation
 Internal background: [II](../02_geometric_walk/README.en.md), [III](../03_modular_clocks/README.en.md), [IV](../04_spectral_sieve/README.en.md), [V](../05_phase_synchronization/README.en.md), [VII](../07_hyperbolic_impacts/README.en.md), [VIII](../08_modular_invariants/README.en.md), [IX](../09_geometric_wilson/README.en.md), [X](../10_factorial_geometry/README.en.md), and [XI](../11_factorial_information_compression/README.en.md).
 
 **Conclusion.** Passing from phase to frequency, frequency to cycle index, and cycle index to parabola reveals what information is retained and what is lost. The parabolic filter geometrically realizes sieving in natural bands. Its local limitation explains why a seemingly simple interpolation cannot unify all clocks.
+

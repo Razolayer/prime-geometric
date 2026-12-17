@@ -1,6 +1,6 @@
 # Paper XII — De los aliases de frecuencia a la criba parabólica en bandas naturales
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/12_aliasing_parabolic_sieve/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Versión 0.1 · 17 de diciembre de 2026 · Manuscrito preliminar, no revisado por pares.*
@@ -423,3 +423,4 @@ El verificador utiliza enteros y fracciones exactas para las familias de alias, 
 Antecedentes internos: [II](../02_geometric_walk/README.md), [III](../03_modular_clocks/README.md), [IV](../04_spectral_sieve/README.md), [V](../05_phase_synchronization/README.md), [VII](../07_hyperbolic_impacts/README.md), [VIII](../08_modular_invariants/README.md), [IX](../09_geometric_wilson/README.md), [X](../10_factorial_geometry/README.md) y [XI](../11_factorial_information_compression/README.md).
 
 **Conclusión.** El paso de fase a frecuencia, de frecuencia a índice de ciclos y de índice a parábola exhibe qué información se conserva y cuál se pierde. El filtro parabólico es una realización geométrica de la criba en bandas naturales. Su limitación local demuestra por qué una interpolación aparentemente sencilla no basta para unificar todos los relojes.
+

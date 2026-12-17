@@ -1,6 +1,6 @@
 # Paper VII — Historical impacts and subdivision of the unit hyperbola
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Interactive laboratory](https://razolayer.github.io/prime-geometric/papers/07_hyperbolic_impacts/index.en.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidation 0.3 · December 13, 2026 · Preliminary manuscript, not peer reviewed.*

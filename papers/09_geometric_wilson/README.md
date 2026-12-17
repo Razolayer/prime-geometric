@@ -1,6 +1,6 @@
 # Paper IX — Geometría de Wilson: áreas, fase angular y grillas
 
-[Español](README.md) · [English](README.en.md)
+[Español](README.md) · [English](README.en.md) · [Laboratorio interactivo](https://razolayer.github.io/prime-geometric/papers/09_geometric_wilson/index.html)
 
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 *Consolidación 0.3 · 13 de diciembre de 2026 · Manuscrito preliminar, no revisado por pares.*
