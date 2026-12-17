@@ -61,6 +61,36 @@ Para $P=907$, la caminata original realiza 137 movimientos, la agrupada 26 y la 
 
 El [laboratorio interactivo publicado](https://razolayer.github.io/prime-geometric/papers/02_geometric_walk/) compara las tres representaciones. Los segmentos que unen puntos directos son una visualización de estados examinados; no son el recorrido histórico. Las pruebas reproducibles en [verify_walk_lab.cjs](../../tests/verify_walk_lab.cjs) contrastan los modelos para los 5000 impares de 3 a 10001.
 
+
+### 3.3.2. De los vértices a los residuos normalizados (17/12/2026)
+
+El residuo normalizado nace de la geometría de la recta, antes de introducir relojes o trigonometría. Renombramos la familia impar como $b=n$. En
+
+$x=b^2+by,\qquad y_*(P,b)=\frac{P}{b}-b$
+
+el corte continuo con $x=P$ tiene ordenada $y_*$. En la rama de factores positivos, los cruces de la recta con las parábolas enteras tienen ordenadas pares $y=2(B-b)$ y abscisas $x=b(2B-b)$: los múltiplos impares de $b$, separados horizontalmente por $2b$.
+
+Primero, si $P=bq+r$, $0\le r<b$, entonces
+
+$y_*=q-b+\frac rb,\qquad \boxed{y_b=\{y_*\}=\frac{P\bmod b}{b}}.$
+
+Este es el residuo normalizado respecto de la retícula **entera** de ordenadas: la fracción que falta sobre la recta desde el entero inferior. Pero el PrimeWalk trabaja sobre ordenadas **pares**. Para medir respecto del vértice permitido más cercano, se escribe $P=2bk+s$, con $s=P\bmod 2b$ impar. El vértice más cercano es
+
+$x_0=b(2k+1),\qquad y_0=2k+1-b,\qquad R_b=P-x_0=s-b.$
+
+Como $P,b$ son impares, $R_b$ es par y $|R_b|<b$; el vértice es único (nunca hay un empate a distancia $b$). Se obtiene
+
+$\boxed{\frac{R_b}{b}=y_*-y_0},\qquad d_w=x_0-P=-R_b.$
+
+Por tanto, la normalización convierte exactamente el error horizontal del Walk en la distancia vertical firmada al vértice. El cociente $R_b/b$ está entre −1 y 1; vale cero exactamente en una colisión. En términos de $q=\lfloor P/b\rfloor$, el residuo firmado es $y_b$ si $q$ es impar y $y_b-1$ si $q$ es par.
+
+| P | b | vértice cercano $x_0$ | $P-x_0$ | $y_*$ | $y_0$ | $R_b/b$ |
+|---:|---:|---:|---:|---:|---:|---:|
+| 907 | 23 | 897 | +10 | $16+10/23$ | 16 | $10/23$ |
+| 907 | 15 | 915 | −8 | $45+7/15$ | 46 | $−8/15$ |
+
+El vértice geométricamente más cercano no necesariamente fue visitado por la caminata histórica; es un punto de la misma familia de intersecciones. Esta construcción lleva directamente al reloj del [Paper III](../03_modular_clocks/README.md), y a la sincronización de dos fases del [Paper IV](../04_phase_synchronization/README.md). No constituye por sí sola una reducción del número de candidatos.
+
 ### 3.4. Diferencias locales y filtros de bits
 
 En la representación $P=B^2-h^2$, sea $e\in\{0,1\}$ el residuo permitido de $h^2$ módulo 4. Si $B^2-P\equiv e\pmod 4$, con $h=2j+e$:
@@ -90,3 +120,4 @@ Las soluciones se organizan en familias indexadas por $m$ y restringidas por con
 El documento histórico 004 se refiere a una búsqueda mediante bandas de pendiente racional y convergentes. En conversaciones se registró la forma H(t)=at+bP/t y se discutió una cota de orden P^(1/3) log² P, pero no se recuperaron el algoritmo completo ni una prueba de cobertura y de complejidad. No se valida esa cota ni se atribuyen a este manuscrito resultados numéricos no reproducibles. Se conserva el código original de la caminata en [src](../../src/) y el borrador histórico en [paper/draft.md](../../paper/draft.md).
 
 La caminata de pasos unitarios tiene peor caso lineal en P; la agrupación exacta reduce a O(sqrt(P)) filas. Un límite de pasos agotado no permite afirmar primalidad.
+

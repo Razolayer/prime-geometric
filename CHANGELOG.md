@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — Sincronización de fases y origen geométrico de los residuos
+
+- Se añade el laboratorio del Paper IV: curvas gris, azul y naranja, ventanas, máximos aproximados, FFT real, espectros superpuestos y CSV.
+- Se documenta la cadena exacta PrimeWalk → residuo normalizado → reloj → muestra de la gris en los Papers II–IV. Se separa el residuo ordinario del firmado de la retícula par.
+- Se verifica el modelo numérico y la FFT con tonos sintéticos y DFT directa. La triple coincidencia se conserva como hipótesis.
+
 ## 2026-12-17 — Relojes modulares interactivos
 
 - Se añade el laboratorio del Paper III con relojes circulares, vistas b y 1/b, bandas, residuos firmados y comparación de firmas mínimas y finas.
@@ -46,4 +52,5 @@ Consolidación de colisiones, caminata, relojes, fases, primoide, grillas, facto
 ## 0.1 — 2026-11-28
 
 Primer manuscrito de colisiones enteras y fases hiperbólicas. Estado histórico documentado en la consolidación v0.2 y el repositorio original.
+
 

@@ -62,9 +62,10 @@
 </section>
 <div class="lower-grid">
  <section class="lower-panel"><div class="head"><h2>Relojes de la vista</h2><button type="button" id="cExport">Exportar CSV ↓</button></div><div class="scrolltable"><table class="factor-table clock-table"><thead><tr><th>b</th><th>R</th><th>R/b</th><th>W</th><th>Impacto</th></tr></thead><tbody id="cRows"></tbody></table></div></section>
- <section class="lower-panel"><h2>La geometría de los picos</h2><div class="math-line">W(1/z) = ½ − ½ cos(πPz)</div><p>La coordenada z = 1/b convierte la señal en una sinusoide de frecuencia P/2. Sus máximos se encuentran en z = (2j+1)/P. Solo cuentan las coincidencias exactas con el recíproco de un candidato impar entero b.</p><div class="math-line">W = 1 ⇔ R = 0 ⇔ b divide P</div><p>Para P impar y b impar, la altura no distingue R y −R. Las bandas de residuo fijo se dibujan por separado. La certificación comprueba exclusivamente divisores no triviales hasta √P con residuos enteros; la señal continua y las fases son visualizaciones, no una prueba por FFT.</p></section>
+ <section class="lower-panel"><h2>Del PrimeWalk a los relojes</h2><div class="math-line">R / b = y* − y₀</div><p>En la recta x=b²+by, el corte x=P tiene y*=P/b−b. Restar la ordenada par y₀ del vértice más cercano da el residuo firmado normalizado. El reloj convierte esa distancia vertical en W=cos²(πR/(2b)). <a class="textlink" href="../02_geometric_walk/">Laboratorio PrimeWalk ↗</a></p><h2>La geometría de los picos</h2><div class="math-line">W(1/z) = ½ − ½ cos(πPz)</div><p>La coordenada z = 1/b convierte la señal en una sinusoide de frecuencia P/2. Sus máximos se encuentran en z = (2j+1)/P. Solo cuentan las coincidencias exactas con el recíproco de un candidato impar entero b.</p><div class="math-line">W = 1 ⇔ R = 0 ⇔ b divide P</div><p>Para P impar y b impar, la altura no distingue R y −R. Las bandas de residuo fijo se dibujan por separado. La certificación comprueba exclusivamente divisores no triviales hasta √P con residuos enteros; la señal continua y las fases son visualizaciones, no una prueba por FFT.</p></section>
 </div>
 <footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper III</span><span>Manuscrito preliminar · <a class="textlink" href="../../index.html#papers">Otros papers ↗</a></span></footer>
 </main>
 </body>
 </html>
+

@@ -64,6 +64,20 @@ node tests/verify_clock_lab.cjs
 
 Verifica 5000 enteros impares (161.749 relojes), períodos, simetrías de amplitud, frecuencias y contraejemplos de firmas.
 
+## Paper IV — Sincronización de fases
+
+- P impar de 11 a 99.999 y D=0,2,4. Se distingue P base de N=P−D; dominio no trivial 3≤u≤√P, mitad por simetría. No se incluye P=9 porque su ventana tiene longitud cero para FFT.
+- Ecuaciones gris, azul corregida y naranja del manuscrito. Se resuelve w por bisección monotónica: D(w) crece de 0 a u+v−1, por lo que las tres opciones tienen solución única en el dominio.
+- Ventanas ajustables en u y |t|, zoom, dos fases, factores exactos de P y máximos interiores de la gris aproximados; selección de punto y valores corregidos.
+- FFT radix-2 real sobre 512–8192 muestras uniformes de la coordenada activa; ventana Hann o rectangular, quitar media, amplitud unilateral corregida por ganancia coherente, escala dB, superposición F/B/G, cursores, picos locales y CSV. La resolución y Nyquist dependen de la ventana. No es PSD ni prueba de primalidad.
+- Ejemplo inicial P=93,D=2: máximo interior cercano a u=7,1183 y altura 0,955856, rama corregida 7 y 13. Se distingue esta coincidencia numérica de la comprobación entera N=91=7×13; la equivalencia propuesta sigue abierta.
+
+```bash
+node tests/verify_phase_lab.cjs
+```
+
+Prueba 15.045 puntos geométricos, restricciones de la naranja, colisiones exactas, reconstrucción de N=91, tonos sintéticos, normalización de ventanas, DFT directa y muestreo uniforme. Los Papers II, III y IV conectan explícitamente el residuo normalizado con los vértices del PrimeWalk y la fase de la gris.
+
 ## Plantilla para laboratorios sucesivos
 
 - `papers/NN_tema/index.html`: interfaz y explicación del experimento.
@@ -73,4 +87,5 @@ Verifica 5000 enteros impares (161.749 relojes), períodos, simetrías de amplit
 - `index.html`: añadir enlace al laboratorio cuando esté disponible.
 
 Un laboratorio debe distinguir los resultados demostrados, resultados experimentales e hipótesis; no sustituye el manuscrito ni una prueba matemática.
+
 

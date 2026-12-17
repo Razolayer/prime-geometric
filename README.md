@@ -34,6 +34,8 @@ El [laboratorio del Paper II — PrimeWalk](https://razolayer.github.io/prime-ge
 
 El [laboratorio del Paper III — Relojes modulares](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/) muestra los relojes circulares, las bandas de residuo fijo, la señal en b y en 1/b, el residuo firmado y la repetición de firmas. Distingue los máximos de la curva continua de las colisiones enteras y permite explorar 907 y 1807.
 
+El [laboratorio del Paper IV — Sincronización de fases](https://razolayer.github.io/prime-geometric/papers/04_phase_synchronization/) explora las curvas gris, azul y naranja, las ventanas en u y |t|, la FFT unilateral y la comparación de espectros. El vínculo entre vértices del PrimeWalk, residuos normalizados, relojes y la curva gris se deriva explícitamente en los Papers II–IV.
+
 ## Modelo unificador
 
 Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.
@@ -72,4 +74,5 @@ python tests/verify_factorial_geometry.py
 El proyecto distingue identidades algebraicas, teoremas con prueba, experimentos finitos e hipótesis abiertas. No se reivindica prioridad sobre resultados clásicos ni una mejora de complejidad sobre métodos conocidos. Los manuscritos son borradores abiertos a revisión. El archivo histórico conserva formulaciones anteriores, incluidas las que luego se corrigieron.
 
 Licencia: [MIT](LICENSE), conservada del repositorio original.
+
 

@@ -5,6 +5,19 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
+
+### Origen geométrico: PrimeWalk → residuo → reloj (17/12/2026)
+
+El [Paper II, §3.3.2](../02_geometric_walk/README.md) desarrolla la derivación completa. Sobre la recta $x=b^2+by$, el corte con $x=P$ está en $y_*=P/b-b$. Si $P=bq+r$, entonces su parte fraccionaria es $r/b$, el residuo normalizado original. Al restringir a los vértices de ordenada par del PrimeWalk, el más cercano tiene $x_0=b(2\lfloor P/(2b)\rfloor+1)$ e $y_0=x_0/b-b$. Así
+
+$y_*-y_0=\frac{P-x_0}{b}=\frac{(P\bmod 2b)-b}{b}.$
+
+Llamamos $\rho_b=R_b/b$ a este desplazamiento vertical firmado. Como $y_0$ es par, una función periódica de período 2 en la coordenada de la recta representa la coincidencia con la malla:
+
+$\boxed{W_P(b)=\cos^2\left(\frac{\pi\rho_b}{2}\right)=\cos^2\left(\frac{\pi y_*}{2}\right)=\sin^2\left(\frac{\pi P}{2b}\right)}.$
+
+El último paso usa que $b$ es impar. La altura del reloj vale 1 en el vértice exacto; de lo contrario, expresa la magnitud del desplazamiento, pero pierde el signo. Los relojes no se introducen como una nueva prueba independiente: son una transformación periódica de la geometría del PrimeWalk. En 907, por ejemplo, $b=23$ tiene vértice cercano 897 y $\rho_b=10/23$; $b=15$ tiene vértice cercano 915 y $\rho_b=-8/15$.
+
 ## 4. Relojes, residuos y bandas racionales
 
 ### 4.1. Reloj impar y residuo firmado
@@ -74,4 +87,5 @@ Para un conjunto de relojes de primos pequeños, evitar los ceros equivale a ser
 ## Laboratorio interactivo
 
 El [laboratorio del Paper III](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/) permite alternar las coordenadas b y z=1/b, explorar las bandas y el residuo firmado, inspeccionar el reloj circular y comparar períodos mínimos y finos. La clasificación usa divisibilidad exacta hasta la raíz; ni las muestras de la función continua ni las firmas finitas certifican por sí mismas la primalidad. El caso 1807 frente a 907 permite comprobar esa distinción. El verificador de 5000 impares está en [verify_clock_lab.cjs](../../tests/verify_clock_lab.cjs).
+
 

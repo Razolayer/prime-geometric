@@ -5,6 +5,21 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
+
+### Nexo con PrimeWalk y los relojes (17/12/2026)
+
+En el [Paper II](../02_geometric_walk/README.md) el error normalizado de la recta impar es $\rho_b=(P-x_0)/b=y_*-y_0$, donde $y_0$ es el vértice de ordenada par más cercano. El [Paper III](../03_modular_clocks/README.md) transforma esa distancia vertical en $W_P(b)=\cos^2(\pi\rho_b/2)$.
+
+La curva gris amplía esa representación desde los candidatos discretos hacia un factor real positivo:
+
+$F_P(u)=\sin^2(\pi u/2)\sin^2(\pi P/(2u)).$
+
+En particular, para cada candidato impar entero $u=b$ del dominio no trivial, la primera fase es exactamente 1 y
+
+$\boxed{F_P(b)=W_P(b)}.$
+
+Así, los puntos de los relojes son muestras de la gris en las rectas impares del PrimeWalk. La segunda fase mide la proximidad del factor complementario a un impar; la primera permite extender el mismo criterio al continuo. En reciprocidad logarítmica ambas fases tienen roles simétricos. El máximo simultáneo de altura 1 equivale a una factorización no trivial; un máximo local menor que 1 o una coincidencia numérica de gris, azul y naranja no la certifica por sí mismo.
+
 ## 5. Fases hiperbólicas y criterio de máximos
 
 ### 5.1. Dos señales recíprocas
@@ -120,3 +135,9 @@ El producto incluye además integrales de cosenos de funciones hiperbólicas. Se
 ## Estado
 
 Se conserva el nombre de trabajo «Ley de Lugones» para la hipótesis de triple coincidencia. La certificación exacta de una factorización recuperada es distinta de probar que todas las coincidencias reconstruyen factores o que todos los compuestos se detectan con un costo inferior a la división por tentativa. Deben estudiarse los signos descartados al cuadrar, extremos, centro simétrico y ventanas incompletas.
+
+
+## Laboratorio interactivo
+
+En el [laboratorio del Paper IV](https://razolayer.github.io/prime-geometric/papers/04_phase_synchronization/) se pueden visualizar las tres curvas, las dos fases, la rama de factores corregidos y sus espectros FFT. Para P=93 y D=2 se selecciona un máximo interior numérico cercano a u=7,1183, con las tres alturas cercanas a 0,955856 y factores corregidos cercanos a 7 y 13; el producto entero 91 se verifica independientemente. La FFT usa muestras uniformes en la coordenada seleccionada, ventana Hann o rectangular y amplitud unilateral; se pueden superponer las señales. No se deduce un criterio de primalidad de las frecuencias ni se prueba la equivalencia de la triple coincidencia.
+
