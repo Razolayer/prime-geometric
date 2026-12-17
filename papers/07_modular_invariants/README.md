@@ -9,6 +9,24 @@ Se propone medir las diferencias entre impactos racionales consecutivos usando l
 
 **Palabras clave:** primalidad, MCD, subdivisión racional, valuación prima, firma modular.
 
+## Prólogo — ¿Podemos leer la aritmética de un número en sus subdivisiones?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+En el [Paper VI](../06_hyperbolic_impacts/README.md) se acumularon las direcciones racionales sobre una misma hipérbola. Contar solamente los impactos nuevos deja una ambigüedad: un primo y una potencia de un solo primo pueden no crear una dirección interior nueva. La siguiente línea de investigación consiste en estudiar los tamaños de todos los intervalos de la grilla completa, no solo si la curva incorpora un punto.
+
+En la coordenada $q=a/b$, los primeros extremos del estado hasta $N$ son $1/N$ y $1/(N-1)$. Su separación es
+
+$$\delta_N=\frac1{N-1}-\frac1N=\frac1{N(N-1)}.$$
+
+La distancia entre cualquier otro par reducido es la magnitud del determinante entero de sus vectores dividida por el producto de sus denominadores. Los denominadores distintos son como máximo $N$ y $N-1$; si son iguales, la distancia es al menos $1/N$. Esto demuestra que $\delta_N$ es mínima en $q$. Se toma como nueva unidad para evitar comparar pedacitos que cambian de escala con $N$. Así, cada separación consecutiva genera una fracción
+
+$$R_i=\frac{q_{i+1}-q_i}{\delta_N}=\frac{A_i}{B_i}.$$
+
+En $N=7$ aparecen, en orden, $1,7/5,21/10,7/2,7,7,14$. El mínimo vale 1 por construcción; las demás fracciones tienen numeradores múltiplos de 7. La observación motiva retener los numeradores de todos los pedacitos, no solo los valores de tamaño entero, y tomar su MCD junto con $N$. El primer pedacito debe excluirse porque su numerador 1 anularía toda la información.
+
+De esta elección nace $D(N)$. No se la presupone como teorema: las potencias primas y los compuestos de varios factores requieren la demostración por valuaciones que sigue. Su conexión posterior con el mínimo común múltiplo explica qué información aritmética se conserva y por qué todavía queda abierto el problema de calcularla más eficientemente.
+
 ## 1. La unidad mínima
 
 Utilizamos la grilla completa del Paper I. Ordenamos $S_N$ como

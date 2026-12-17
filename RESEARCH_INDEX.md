@@ -1,6 +1,6 @@
 # PRIME Geometric — Índice de investigación
 
-**Autor:** Ariel Lugones (Razolayer). Corte documental: 15/12/2026. Versión 0.5.
+**Autor:** Ariel Lugones (Razolayer). Corte documental: 17/12/2026. Versión 0.5 (ampliación editorial).
 
 La colección reúne las líneas recuperadas, no todos los chats literales. Los nombres de los diez papers son una organización editorial actual, no los números históricos de documentos.
 
@@ -15,8 +15,17 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 | 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) | Teorema de clasificación y reducción a MCM |
 | 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) | Equivalencia con Wilson; selector independiente abierto |
 | 9 | [Geometría factorial y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) | Wallis, normalizaciones, interpolación exacta; escala y precisión abiertas |
-
 | 10 | [Compactación geométrica de información factorial](papers/10_factorial_information_compression/README.md) | Equivalencias modulares, impactos cuadráticos, Euler; selector abierto |
+
+## Ruta de lectura: de la geometría al residuo y de la escala a la información
+
+Los prólogos de los diez papers reconstruyen el camino matemático a partir de las fuentes conservadas. No son una cronología literal de los chats ni atribuyen al autor descubrimientos clásicos.
+
+- **I → II → III → IV:** el rectángulo de factores produce recta y parábola; sus vértices forman el PrimeWalk; el error horizontal dividido por el coeficiente b de la recta x=b²+by produce el residuo normalizado. La función periódica lo transforma en reloj. La gris continúa los puntos de los relojes y permite comparar las dos fases; azul y naranja surgen de la estacionariedad y del desplazamiento de área.
+- **V → VI → VII:** cambiar la resolución conduce a la homográfica unitaria; acumular puntos revela las direcciones coprimas; medir los intervalos en una unidad mínima motiva la firma modular ampliada.
+- **VIII → IX → X:** el residuo factorial de Wilson se convierte en un defecto geométrico de una unidad. Los productos pares e impares y su normalización explican el rectángulo quietito y su límite de Wallis. Los límites de reconstrucción de escala motivan conservar fases seleccionadas en vez de todo el factorial.
+
+El recorrido no es una cadena de pruebas de primalidad independientes. Se preservan las diferencias entre teorema, representación, observación experimental y pregunta abierta.
 
 ## Inventario de subramas
 
@@ -30,6 +39,7 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 - VIII: Wilson, factoriales, cubo, cuadrado y círculo, corona unitaria, triángulos y fase angular, pendientes tangente/secante, logaritmos, terminación binaria, reconstrucción CRT.
 
 - IX: rectángulo quietito, Wallis, fracción angular, simetría logarítmica, vecinos unimodulares, inversión y redondeo, RSA-100.
+- X: compactación de fases, volcados, extracción de cuadrados, clases de Wilson, impactos históricos, CRT y pentagonales generalizados.
 
 ## Archivos y trazabilidad
 

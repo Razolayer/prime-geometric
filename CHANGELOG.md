@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 — Prólogos y continuidad de la investigación
+
+- Se añade a cada uno de los diez manuscritos un prólogo explicativo: pregunta original o reconstruida, ecuación motivada por la geometría, ejemplo y vínculo con las demás ramas.
+- Se incorpora la ruta de lectura en README e índice. Se distingue el origen documentado de 2023 de la reconstrucción editorial y se mantienen las demostraciones y las restricciones previas.
+
 ## 2026-12-17 — Sincronización de fases y origen geométrico de los residuos
 
 - Se añade el laboratorio del Paper IV: curvas gris, azul y naranja, ventanas, máximos aproximados, FFT real, espectros superpuestos y CSV.

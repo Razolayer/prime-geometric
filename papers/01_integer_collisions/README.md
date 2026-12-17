@@ -5,6 +5,22 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
+## Prólogo — ¿Cómo empezó el problema?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+El [registro de origen del 1 de abril de 2023](../../archive/2023/origen.md) sitúa el comienzo documentado en dos familias de ecuaciones, una lineal y otra cuadrática. No se conserva una transcripción completa. Para reconstruir su nexo geométrico, partimos del problema de representar un entero como el área de un rectángulo de lados enteros.
+
+Se toma un lado $b$ y se escribe el otro como $c=b+y$. Si el área del rectángulo es $x$, entonces
+
+$$x=bc=b(b+y)\quad\Longrightarrow\quad y=\frac{x}{b}-b.$$
+
+Al fijar $b$, esta relación es una recta. Por otra parte, si se fija la suma de lados $A=b+c$, se obtiene de $(b+c)^2-(c-b)^2=4bc$ la familia $y^2=A^2-4x$. Así aparecen las dos familias originales: una lineal y otra cuadrática. Una no se introdujo para ajustar a la otra; ambas describen el mismo rectángulo por coordenadas distintas.
+
+La pregunta pasa a ser: cuando se fija una vertical $x=P$, ¿alguna intersección corresponde a dos lados enteros no triviales? En el caso impar, la diferencia de dos lados impares es par. Por eso importan los vértices de la retícula, no cualquier intersección real. Para $P=91$, los lados 7 y 13 producen diferencia 6 y suma 20, de donde $91=10^2-3^2$.
+
+Esta identificación con la diferencia de cuadrados de Fermat es clásica. El paso propio de la investigación es usar las familias para recorrer la retícula geométricamente. Ese es el origen del [PrimeWalk del Paper II](../02_geometric_walk/README.md), donde se sustituye la inspección de todo el plano por una caminata discreta.
+
 ## 2. Colisión entera y geometría de factores
 
 ### 2.1. Familias originales

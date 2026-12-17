@@ -9,6 +9,22 @@ Se presentan interpretaciones rectangulares, cuadradas, circulares y angulares d
 
 **Palabras clave:** Wilson, factorial, área, congruencia, grilla, ley de cosenos.
 
+## Prólogo — ¿Cómo se traduce una unidad que falta en una geometría?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+Los [Papers III](../03_modular_clocks/README.md) y [V](../05_primoids/README.md) interpretaban el residuo como separación respecto de una celda. En esta rama se fija una condición aritmética especialmente fuerte: el teorema clásico de Wilson. Se busca representar el defecto de una sola unidad del factorial por medio de rectángulos, grillas y ángulos, y estudiar qué información queda al cambiar la escala.
+
+Con $P=7$, el factorial $6!=720$ se dibuja como el rectángulo $6\times120$. Al agregar una unidad aparece $721=7\times103$. La comparación entre estos dos rectángulos motiva representar Wilson como una colisión que se obtiene añadiendo una unidad de área:
+
+$$P\mid (P-1)!+1.$$
+
+Si $G=(P-1)!$ se utiliza como resolución de un segmento unitario dividido en $G$ partes, el punto $1/P$ ocupa $G/P$ celdas. Para un primo, el factorial vale $Pk-1$, por lo cual la posición es $k-1/P$: falta una fracción $1/P$ de una celda, es decir $1/(PG)$ en la escala física. De aquí sale la fase angular, y no de un ángulo elegido arbitrariamente.
+
+Por ejemplo, se puede representar la posición $1/P$ como un segmento, el ancho de celda $1/G$ como otro y la siguiente longitud de grilla $1/P+1/(PG)$ como el tercer lado de un triángulo. La ley de cosenos permite despejar el ángulo o la resolución. La misma unidad de área también puede representarse con una corona circular o un cambio de altura en una homográfica.
+
+La dificultad es que las fases se repiten: 300 y 720, por ejemplo, comparten la fase $-1/7$. La geometría muestra el residuo de Wilson si se conoce la resolución factorial, pero no identifica por sí sola cuál es esa resolución. Ese problema de escala motiva las geometrías factoriales y las compactaciones de los [Papers IX](../09_factorial_geometry/README.md) y [X](../10_factorial_information_compression/README.md).
+
 ## 1. La grilla mínima y la fase
 
 Sea $P>2$ entero y $G\in\mathbb N$ la resolución de una grilla unitaria. El punto $1/P$ coincide con una división si y solo si $P\mid G$. Su posición en unidades de celda es $G/P$.

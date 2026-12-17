@@ -9,6 +9,24 @@ Se define un modelo de acumulación de direcciones racionales sobre la hipérbol
 
 **Palabras clave:** hipérbola, fracciones irreducibles, divisores unitarios, mediantes, factorización.
 
+## Prólogo — De una homográfica por entero a una historia sobre la misma curva
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+El [Paper V](../05_primoids/README.md) mostró que todas las curvas de producto pueden superponerse normalizando sus coordenadas. Esto abre una pregunta distinta de la primalidad de un único entero: si conservamos los puntos de números anteriores, ¿qué impacto aporta una dirección realmente nueva y cuál repite una que ya estaba dibujada?
+
+Un rectángulo de lados $a,b$ y área $N=ab$ se lleva a la hipérbola unitaria mediante
+
+$$\left(\frac a{\sqrt N},\frac b{\sqrt N}\right)=\left(\sqrt{\frac ab},\sqrt{\frac ba}\right).$$
+
+De ahí sale la coordenada racional $q=x^2=a/b$. Los pares $(1,7)$ y $(3,21)$, de productos 7 y 63, por ejemplo, caen en el mismo punto: la dirección es $1/7$. La segunda aparición no es un impacto nuevo. Reducir ambos factores por su MCD permite identificar la dirección exacta sin perderse en aproximaciones de raíces y longitudes.
+
+Si $a/b$ ya está reducida, cualquier otro par en esa dirección es $(ka,kb)$ y su área es $abk^2$. Por tanto, el área del par coprimo da el primer tiempo de aparición. Es este orden por producto, y no la altura ni la posición angular por sí solas, lo que define la historia de impactos.
+
+La siguiente pregunta es si un intervalo entre dos direcciones puede subdividirse sin reconstruir todos los estados anteriores. Cuando los extremos tienen determinante unitario y se combinan sus vectores enteros, la suma de ambos produce el primer candidato interior en el orden por producto: la mediante. En la retícula impar hay que imponer además paridad.
+
+Esto explica el paso de la visualización acumulativa al estudio exacto de rupturas e inserciones. La ausencia de una dirección interior nueva no separa por sí sola primos de potencias primas; por esa razón el [Paper VII](../07_modular_invariants/README.md) estudia la firma de las longitudes completas de la subdivisión.
+
 ## 1. Modelo y coordenadas
 
 Para cada entero $N\geq1$ y cada par $a,b\in\mathbb N$ con $a\leq b$ y $ab=N$, definimos

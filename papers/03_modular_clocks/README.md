@@ -6,15 +6,31 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
 
+## Prólogo — ¿Qué información queda cuando dejamos de caminar?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+El [PrimeWalk](../02_geometric_walk/README.md) entrega una posición sobre cada recta y un error de abscisa respecto al objetivo. Para comparar rectas de distinta pendiente, los desplazamientos horizontales no deben compararse como si todos tuvieran la misma escala. La pregunta de esta rama es si podemos expresar el error en unidades de una celda y convertirlo en una señal periódica.
+
+En la recta $x=b^2+by$ la pendiente de $y$ respecto de $x$ es $1/b$. Por eso dividir el error horizontal por $b$ devuelve una distancia vertical. En 907, la recta 23 corta la vertical en $y=16+10/23$, mientras que su vértice más cercano está en $y=16$. La fracción $10/23$ no es un módulo introducido externamente: es la porción de celda que separa ambos puntos. La retícula entera da el residuo ordinario; la retícula de vértices pares da el residuo firmado.
+
+La idea del reloj es transformar esa distancia firmada $\rho$ en una altura que llegue a 1 cuando se produce coincidencia y que sea periódica al repetir las celdas pares:
+
+$$W=\cos^2(\pi\rho/2).$$
+
+Al sustituir la distancia geométrica en la expresión se obtiene la señal $\sin^2(\pi P/(2b))$. Con $b$ fijo, aumentar $P$ en dos recorre las posiciones del reloj. Con $P$ fijo y $b$ variable, la fase no es uniforme en el eje $b$; el cambio $z=1/b$ explica por qué aparece una frecuencia constante. La FFT sirve para representar y medir esa periodicidad, no para certificar un máximo entero por sí sola.
+
+A continuación se detalla el cálculo de los dos residuos. La extensión al factor real complementario da la curva gris del [Paper IV](../04_phase_synchronization/README.md).
+
 ### Origen geométrico: PrimeWalk → residuo → reloj (17/12/2026)
 
 El [Paper II, §3.3.2](../02_geometric_walk/README.md) desarrolla la derivación completa. Sobre la recta $x=b^2+by$, el corte con $x=P$ está en $y_*=P/b-b$. Si $P=bq+r$, entonces su parte fraccionaria es $r/b$, el residuo normalizado original. Al restringir a los vértices de ordenada par del PrimeWalk, el más cercano tiene $x_0=b(2\lfloor P/(2b)\rfloor+1)$ e $y_0=x_0/b-b$. Así
 
-$y_*-y_0=\frac{P-x_0}{b}=\frac{(P\bmod 2b)-b}{b}.$
+$$y_*-y_0=\frac{P-x_0}{b}=\frac{(P\bmod 2b)-b}{b}.$$
 
 Llamamos $\rho_b=R_b/b$ a este desplazamiento vertical firmado. Como $y_0$ es par, una función periódica de período 2 en la coordenada de la recta representa la coincidencia con la malla:
 
-$\boxed{W_P(b)=\cos^2\left(\frac{\pi\rho_b}{2}\right)=\cos^2\left(\frac{\pi y_*}{2}\right)=\sin^2\left(\frac{\pi P}{2b}\right)}.$
+$$\boxed{W_P(b)=\cos^2\left(\frac{\pi\rho_b}{2}\right)=\cos^2\left(\frac{\pi y_*}{2}\right)=\sin^2\left(\frac{\pi P}{2b}\right)}.$$
 
 El último paso usa que $b$ es impar. La altura del reloj vale 1 en el vértice exacto; de lo contrario, expresa la magnitud del desplazamiento, pero pierde el signo. Los relojes no se introducen como una nueva prueba independiente: son una transformación periódica de la geometría del PrimeWalk. En 907, por ejemplo, $b=23$ tiene vértice cercano 897 y $\rho_b=10/23$; $b=15$ tiene vértice cercano 915 y $\rho_b=-8/15$.
 

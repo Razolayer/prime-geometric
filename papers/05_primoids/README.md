@@ -5,6 +5,22 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
+## Prólogo — ¿Qué cambia si movemos la grilla y no la curva?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+Desde el [Paper I](../01_integer_collisions/README.md) hasta el [IV](../04_phase_synchronization/README.md), las colisiones se observaban sobre una retícula implícita de enteros (o impares). La nueva pregunta del autor fue si una condición de primalidad puede pensarse de manera relativa al tamaño de la grilla. De allí proviene el nombre de trabajo «primoide», cuya interpretación se conserva de acuerdo con la aclaración del autor del 13/12/2026.
+
+Para formular el experimento, dejamos fija un área $P$ y ponemos una retícula de paso físico $G$. Los lados de un rectángulo alineado son $iG$ y $jG$. Su área cumple
+
+$$P=(iG)(jG)=G^2ij.$$
+
+La cantidad adimensional relevante es $P/G^2$, no simplemente $P/G$. Por ejemplo, un área 28 con paso 2 contiene 7 celdas de área 4; con paso 1 contiene 28 celdas. Las dos representaciones no tienen las mismas posibilidades de factorización en índices. Esto motiva la noción relativa, pero es necesario fijar la escala de forma independiente.
+
+También se puede mantener siempre la misma homográfica: al dividir ambas coordenadas de $xy=P$ por $\sqrt P$, el producto pasa a 1 y la grilla normalizada cambia a $G=1/\sqrt P$. El residuo ordinario del [Paper III](../03_modular_clocks/README.md) se interpreta ahora como una celda incompleta. Si en vez de mirar solo los vértices contamos todas las celdas enteras bajo la curva, la altura de la columna $j$ es $\lfloor P/j\rfloor$ y su suma da $C(P)$. La diferencia $C(P)-C(P-1)$ cuenta justamente las nuevas celdas de producto $P$.
+
+El conteo y su vínculo con divisores son exactos; las otras nociones históricas de rupturas y deltas necesitan especificarse según su métrica. Mantener la curva fija permite además acumular los impactos de diferentes enteros, que es la operación central del [Paper VI](../06_hyperbolic_impacts/README.md).
+
 ## 7. Primoide, grillas y deltas
 
 ### 7.1. Concepto de primoide

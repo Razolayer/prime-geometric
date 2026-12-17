@@ -6,17 +6,41 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
 
+## Prólogo — De un reloj aislado a dos fases que se encuentran
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+El [Paper III](../03_modular_clocks/README.md) transforma la separación de un vértice del PrimeWalk en una señal de altura 1 cuando hay colisión. La nueva pregunta es si podemos dejar de elegir previamente un divisor entero y describir simultáneamente los dos lados reales de un rectángulo de área $P$.
+
+Escribimos $uv=P$ y parametrizamos $u=\sqrt P e^t$, $v=\sqrt P e^{-t}$. Cada lado recibe su propio reloj de impares. Para exigir que los dos lleguen a 1 a la vez, se multiplica:
+
+$$F_P(t)=\sin^2(\pi u/2)\sin^2(\pi v/2).$$
+
+Nace así la **gris**. No basta que una fase tenga un máximo: el producto exige que ambas coincidan. Si se pregunta dónde tiene extremos positivos la gris, la derivada conduce a la condición $u\cot(\pi u/2)=v\cot(\pi v/2)$ (válida donde las fases son no nulas). Por simetría se puede renombrar $u$ como el factor menor. Al escribir $a=\sin^2(\pi u/2)$, $q=(u/v)^2$, se eleva al cuadrado la condición, se despeja la otra altura y aparece
+
+$$B=\frac{a^2}{a+q(1-a)}.$$
+
+Esta es la **azul**. Cuadrar borra signos: coincide con los extremos positivos de la gris, pero también puede coincidir fuera de la condición estacionaria original.
+
+Finalmente, se plantea trasladar ambas dimensiones una pequeña cantidad $A,C$ para pasar de un área $P$ a un área vecina $N=P-D$. Al quitar las dos franjas del rectángulo y sumar una vez su intersección, resulta $D=vA+uC-AC$. En la rama de desplazamientos positivos se parametriza $\tan(\pi A/2)=w/u$, $\tan(\pi C/2)=w/v$. Si los factores corregidos $u-A$ y $v-C$ son impares, las dos alturas originales valen $\cos^2(\pi A/2)$ y $\cos^2(\pi C/2)$. Su producto como función de los desplazamientos es
+
+$$G=\frac1{(1+w^2/u^2)(1+w^2/v^2)},$$
+
+la **naranja**, con $w$ fijado por el defecto de área. La construcción motiva comparar las tres alturas, pero no demuestra automáticamente la hipótesis de triple coincidencia. Se investigan también las ventanas, interferencias, áreas y la FFT para analizar esa dinámica.
+
+Las ecuaciones se entienden como etapas de una misma geometría: recta y vértice, residuo, reloj, dos fases y finalmente un desplazamiento de área.
+
 ### Nexo con PrimeWalk y los relojes (17/12/2026)
 
 En el [Paper II](../02_geometric_walk/README.md) el error normalizado de la recta impar es $\rho_b=(P-x_0)/b=y_*-y_0$, donde $y_0$ es el vértice de ordenada par más cercano. El [Paper III](../03_modular_clocks/README.md) transforma esa distancia vertical en $W_P(b)=\cos^2(\pi\rho_b/2)$.
 
 La curva gris amplía esa representación desde los candidatos discretos hacia un factor real positivo:
 
-$F_P(u)=\sin^2(\pi u/2)\sin^2(\pi P/(2u)).$
+$$F_P(u)=\sin^2(\pi u/2)\sin^2(\pi P/(2u)).$$
 
 En particular, para cada candidato impar entero $u=b$ del dominio no trivial, la primera fase es exactamente 1 y
 
-$\boxed{F_P(b)=W_P(b)}.$
+$$\boxed{F_P(b)=W_P(b)}.$$
 
 Así, los puntos de los relojes son muestras de la gris en las rectas impares del PrimeWalk. La segunda fase mide la proximidad del factor complementario a un impar; la primera permite extender el mismo criterio al continuo. En reciprocidad logarítmica ambas fases tienen roles simétricos. El máximo simultáneo de altura 1 equivale a una factorización no trivial; un máximo local menor que 1 o una coincidencia numérica de gris, azul y naranja no la certifica por sí mismo.
 

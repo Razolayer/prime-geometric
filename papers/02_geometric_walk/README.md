@@ -5,6 +5,24 @@ Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revis
 
 Las secciones históricas reproducen el [documento maestro v0.2](../../archive/2026/PRIME_Investigacion_v0.2.md); los añadidos editoriales están señalados. Las equivalencias exactas no implican prioridad bibliográfica ni mejoras de complejidad.
 
+## Prólogo — De las intersecciones a una caminata
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+En el [Paper I](../01_integer_collisions/README.md), un mismo rectángulo se veía como una intersección entre una recta y una parábola. El siguiente problema era operativo: en vez de dibujar toda la retícula y probar todos sus puntos, ¿se puede decidir el siguiente movimiento mirando solamente en qué lado de la vertical $x=P$ nos encontramos?
+
+Para un factor impar $n$ y el complementario $c$, la semisuma es $B=(n+c)/2$ y la diferencia es $y=c-n$. Al despejar $c$:
+
+$$c=2B-n,\qquad y=2(B-n),\qquad x=n(2B-n).$$
+
+En esta representación, fijar $n$ equivale a permanecer sobre la recta de esa familia; fijar $B$ equivale a permanecer sobre la parábola $x=B^2-y^2/4$. Aumentar $B$ en una unidad suma $2n$ a la abscisa sin cambiar de recta. Disminuir $n$ en dos mantiene la parábola y lleva a la recta impar siguiente. De esta geometría nacen las dos actualizaciones de la caminata, no de una regla elegida a posteriori.
+
+Se comienza cerca de $\sqrt P$, donde las dos dimensiones del rectángulo son aproximadamente iguales. Mientras $x<P$ se avanza sobre la recta; al sobrepasar $P$ se cambia de familia siguiendo la parábola. El error firmado $d_w=x-P$ decide el movimiento. Si el paso sobre una recta consta de muchos vértices, el primero que alcanza o supera el objetivo puede calcularse directamente despejando $B$ en la misma ecuación:
+
+$$B_n=\left\lceil\frac{P+n^2}{2n}\right\rceil.$$
+
+La compresión conserva los cruces pertinentes, aunque introduce división entera; no demuestra por sí sola una reducción del número de familias. La abscisa que sobra o falta en cada vértice conduce a la distancia vertical normalizada y a los relojes del [Paper III](../03_modular_clocks/README.md).
+
 ## 3. Prime Geometric Walk
 
 ### 3.1. Estado y movimientos
@@ -53,7 +71,7 @@ preserva el estado terminal de cada fila y reduce el costo a $O(\sqrt P)$ filas,
 
 Para una familia impar fija $n>1$, el producto geométrico es $x=2nB-n^2$. Por tanto, el primer $B$ entero que alcanza o sobrepasa $P$ es
 
-$B_n=\left\lceil\frac{n^2+P}{2n}\right\rceil,\qquad x_n=n(2B_n-n),\qquad 0\leq x_n-P<2n.$
+$$B_n=\left\lceil\frac{n^2+P}{2n}\right\rceil,\qquad x_n=n(2B_n-n),\qquad 0\leq x_n-P<2n.$$
 
 Si $x_n=P$, la intersección es una colisión no trivial. Si $x_n>P$, toda intersección anterior sobre esa recta tiene $x<P$, por lo que ninguna puede ser una colisión omitida. Para los candidatos $n\leq\sqrt P$, el valor requerido de $B$ no decrece cuando $n$ disminuye. Se conserva el estado de inicio histórico; el límite $n=1$ no se evalúa como factor. Así, los puntos superiores calculados directamente coinciden con los estados terminales de las filas de la caminata agrupada.
 
@@ -66,21 +84,21 @@ El [laboratorio interactivo publicado](https://razolayer.github.io/prime-geometr
 
 El residuo normalizado nace de la geometría de la recta, antes de introducir relojes o trigonometría. Renombramos la familia impar como $b=n$. En
 
-$x=b^2+by,\qquad y_*(P,b)=\frac{P}{b}-b$
+$$x=b^2+by,\qquad y_*(P,b)=\frac{P}{b}-b$$
 
 el corte continuo con $x=P$ tiene ordenada $y_*$. En la rama de factores positivos, los cruces de la recta con las parábolas enteras tienen ordenadas pares $y=2(B-b)$ y abscisas $x=b(2B-b)$: los múltiplos impares de $b$, separados horizontalmente por $2b$.
 
 Primero, si $P=bq+r$, $0\le r<b$, entonces
 
-$y_*=q-b+\frac rb,\qquad \boxed{y_b=\{y_*\}=\frac{P\bmod b}{b}}.$
+$$y_*=q-b+\frac rb,\qquad \boxed{y_b=\{y_*\}=\frac{P\bmod b}{b}}.$$
 
 Este es el residuo normalizado respecto de la retícula **entera** de ordenadas: la fracción que falta sobre la recta desde el entero inferior. Pero el PrimeWalk trabaja sobre ordenadas **pares**. Para medir respecto del vértice permitido más cercano, se escribe $P=2bk+s$, con $s=P\bmod 2b$ impar. El vértice más cercano es
 
-$x_0=b(2k+1),\qquad y_0=2k+1-b,\qquad R_b=P-x_0=s-b.$
+$$x_0=b(2k+1),\qquad y_0=2k+1-b,\qquad R_b=P-x_0=s-b.$$
 
 Como $P,b$ son impares, $R_b$ es par y $|R_b|<b$; el vértice es único (nunca hay un empate a distancia $b$). Se obtiene
 
-$\boxed{\frac{R_b}{b}=y_*-y_0},\qquad d_w=x_0-P=-R_b.$
+$$\boxed{\frac{R_b}{b}=y_*-y_0},\qquad d_w=x_0-P=-R_b.$$
 
 Por tanto, la normalización convierte exactamente el error horizontal del Walk en la distancia vertical firmada al vértice. El cociente $R_b/b$ está entre −1 y 1; vale cero exactamente en una colisión. En términos de $q=\lfloor P/b\rfloor$, el residuo firmado es $y_b$ si $q$ es impar y $y_b-1$ si $q$ es par.
 

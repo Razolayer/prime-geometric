@@ -7,6 +7,22 @@
 
 Se documenta la construcción del «rectángulo quietito», obtenida al intercalar productos pares e impares, normalizar los vértices consecutivos y renormalizar su punto medio. Se demuestra su convergencia mediante el producto de Wallis. Se estudian asimismo la normalización horizontal, las subdivisiones racionales de la homográfica, la inversión logarítmica y la reconstrucción factorial por divisibilidad. Los resultados son identidades geométricas y aritméticas; no constituyen un nuevo test eficiente de primalidad ni una factorización de RSA-100.
 
+## Prólogo — Del factorial como área al «rectángulo quietito»
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+En el [Paper VIII](../08_geometric_wilson/README.md) las fases de Wilson dependían de una resolución factorial que crece rápidamente. La búsqueda de una forma geométrica estable para ese crecimiento motivó separar los multiplicadores impares y pares en dos ejes en vez de multiplicarlos sucesivamente sobre una sola línea.
+
+La construcción parte de $(1,1)$. Al multiplicar el segundo eje por 2, el primero por 3 y el segundo por 4, se obtienen $(1,2)$, $(3,2)$, $(3,8)$, y así sucesivamente. Cada vértice forma un rectángulo cuyo producto es $n!$. No obstante, su dirección angular alterna al incorporar factores pares e impares. Para comparar rectángulos de áreas distintas, se normaliza cada uno a producto 1, tal como en el [Paper VI](../06_hyperbolic_impacts/README.md).
+
+Si la pendiente de un vértice normalizado es $r$, sus coordenadas son $(1/\sqrt r,\sqrt r)$. Se toma el punto medio de dos vértices sucesivos y se vuelve a normalizar su área. Su pendiente, que no cambia al reescalar isotrópicamente, queda
+
+$$\frac{\sqrt{r_{n-1}}+\sqrt{r_n}}{1/\sqrt{r_{n-1}}+1/\sqrt{r_n}}=\sqrt{r_{n-1}r_n}.$$
+
+De esta construcción nace el «rectángulo quietito»: no se postula una constante angular, sino que la media geométrica de pendientes surge al promediar coordenadas de la hipérbola. Al sustituir los productos pares e impares aparece el producto de Wallis, que explica analíticamente el límite.
+
+La estabilización geométrica no conserva necesariamente la escala factorial absoluta. De allí la segunda pregunta: cuánto puede recuperarse a través de vecinos racionales, áreas logarítmicas y restricciones de divisibilidad. Las aproximaciones de Stirling ofrecen una forma directa para el logaritmo, pero una buena aproximación relativa no garantiza un error absoluto lo bastante pequeño para recuperar un entero. Este límite motiva la búsqueda de información compacta del [Paper X](../10_factorial_information_compression/README.md).
+
 ## 1. Escalera factorial y media geométrica de pendientes
 
 Sea $V_n=(O_n,E_n)$, donde $O_n$ es el producto de los impares positivos hasta $n$ y $E_n$ el producto de los pares positivos hasta $n$ (producto vacío igual a 1). Entonces $O_n E_n=n!$. Los vértices iniciales son $(1,1),(1,2),(3,2),(3,8),(15,8),(15,48),(105,48)$.

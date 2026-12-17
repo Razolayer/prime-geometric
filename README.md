@@ -24,6 +24,10 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 
 **[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
 
+## Origen y ruta de lectura
+
+Cada manuscrito comienza con un prólogo que reconstruye la pregunta geométrica de la que surge su ecuación central y su relación con las demás ramas. Se distinguen el origen documentado de 2023, las observaciones históricas recuperadas y las deducciones editoriales. La ruta de lectura une colisiones, caminata, residuos, relojes y fases; luego grillas, impactos, subdivisiones, Wilson y compactación factorial. No presupone que todos los descubrimientos hayan ocurrido en el orden de publicación actual.
+
 ## Laboratorios interactivos
 
 El [portal publicado](https://razolayer.github.io/prime-geometric/) y su [laboratorio del Paper I](https://razolayer.github.io/prime-geometric/papers/01_integer_collisions/) están disponibles sin instalación. El [código HTML del portal](index.html) reúne los diez manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.

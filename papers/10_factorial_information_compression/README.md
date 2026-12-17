@@ -9,6 +9,26 @@ Se estudia la reducción de un área factorial sin alterar las fases aritmética
 
 **Palabras clave:** factorial, compactación modular, homográfica, impactos históricos, Wilson, CRT, números pentagonales.
 
+## Prólogo — ¿Qué información factorial necesitamos preservar?
+
+*Prólogo explicativo, 17 de diciembre de 2026. Reconstruye el hilo matemático a partir del material conservado; no es una transcripción cronológica.*
+
+Los [Papers VIII](../08_geometric_wilson/README.md) y [IX](../09_factorial_geometry/README.md) llevaron el factorial a rectángulos, ángulos y posiciones sobre la homográfica. La dificultad computacional persistía: recuperar todo el factorial para conocer una fase exige almacenar un número enorme. Esta rama cambia el objetivo: en lugar de preservar toda el área, preservar únicamente las alturas fraccionarias que se observan en determinados ejes enteros.
+
+Para $H_A(x)=A/x$, medir la parte fraccionaria en el eje $d$ es medir el residuo normalizado que surgió del [PrimeWalk](../02_geometric_walk/README.md):
+
+$$\phi_d(A)=\frac{A\bmod d}{d}.$$
+
+Dos áreas distintas presentan la misma fase en ese eje si su diferencia es un múltiplo de $d$. Para varios ejes a la vez, la diferencia debe ser múltiplo del MCM. Esto explica cuándo una operación geométrica de recorte, volcado o extracción de cuadrados conserva la información seleccionada. Quitar un rectángulo arbitrario no siempre lo hace.
+
+En el caso factorial $F=(P-1)!$, se seleccionan inicialmente los ejes $P-1$ y $P$. El primero ya contiene una altura entera y el segundo codifica Wilson. Se busca una figura mucho menor que tenga altura entera en $P-1$ y fase $-1/P$ en $P$. El producto
+
+$$C=(P-1)(P+1)=P^2-1$$
+
+tiene exactamente esas dos propiedades para todo $P$; todavía no implica primalidad. Lo que caracteriza a los primos es que el factorial pertenezca a esa misma clase módulo $T=P(P-1)$.
+
+Para $P=7$, el área factorial 720 y el área 48 difieren en $16\cdot42$. Ambas conservan las fases de los ejes 6 y 7, aunque representan magnitudes distintas. El rectángulo compacto se vincula luego con los impactos históricos coprimos del [Paper VI](../06_hyperbolic_impacts/README.md) y con familias de pendientes. Esta construcción permite preguntar qué dato seleccionar sin generar el factorial: la existencia de un representante compacto está demostrada; hallar la clase factorial de manera independiente y económica sigue abierto.
+
 ## 1. Modelo: área, fase e información
 
 Sea $A\ge0$ un área entera y $H_A(x)=A/x$, para $x>0$. En cada eje entero $d\ge1$, definimos la fase exacta
