@@ -14,7 +14,7 @@ Abrir `http://localhost:8000/`. También se puede abrir `index.html` directament
 
 ## Publicación
 
-El portal es estático y está preparado para GitHub Pages desde la carpeta raíz de la rama principal. La configuración de publicación corresponde a los ajustes del repositorio. El archivo `.nojekyll` conserva los archivos estáticos tal como se escribieron.
+El [portal publicado](https://razolayer.github.io/prime-geometric/) usa GitHub Pages desde la carpeta raíz de la rama principal. La configuración de publicación está activada en el repositorio. El archivo `.nojekyll` conserva los archivos estáticos tal como se escribieron.
 
 ## Paper I — Colisiones enteras
 

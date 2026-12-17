@@ -26,7 +26,7 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 
 ## Laboratorios interactivos
 
-El [portal (código HTML)](index.html) reúne los diez manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.
+El [portal publicado](https://razolayer.github.io/prime-geometric/) y su [laboratorio del Paper I](https://razolayer.github.io/prime-geometric/papers/01_integer_collisions/) están disponibles sin instalación. El [código HTML del portal](index.html) reúne los diez manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.
 
 Para abrir el portal localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y visitar `http://localhost:8000/`. No requiere dependencias JavaScript externas. Consultar [guía de laboratorios](LABORATORIES.md) para reproducir las pruebas y añadir nuevos experimentos.
 

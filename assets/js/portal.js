@@ -31,7 +31,7 @@ function hero() {
   ctx.font="11px Consolas, monospace";ctx.lineWidth=1;
   for(let i=0;i<=18;i++){ctx.strokeStyle=i%3===0?"#304b57":"#20343e";ctx.beginPath();ctx.moveTo(X(i),Y(0));ctx.lineTo(X(i),Y(18));ctx.stroke();ctx.beginPath();ctx.moveTo(X(0),Y(i));ctx.lineTo(X(18),Y(i));ctx.stroke();if(i%3===0){ctx.fillStyle="#91a5b9";ctx.textAlign="center";ctx.fillText(String(i),X(i),Y(0)+16);ctx.textAlign="right";ctx.fillText(String(i),X(0)-7,Y(i)+4);}}
   ctx.strokeStyle="#61778b";ctx.beginPath();ctx.moveTo(X(0),Y(18));ctx.lineTo(X(0),Y(0));ctx.lineTo(X(18),Y(0));ctx.stroke();
-  ctx.fillStyle="#b6c7d6";ctx.textAlign="right";ctx.fillText("b",X(18),Y(0)+27);ctx.textAlign="left";ctx.fillText("c",X(0)-18,Y(18)+4);
+  ctx.fillStyle="#b6c7d6";ctx.textAlign="right";ctx.fillText("b",X(18),Y(0)+27);ctx.textAlign="left";ctx.fillText("c",X(0),Y(18)-5);
   ctx.save();ctx.beginPath();ctx.rect(X(0),Y(18),pw,ph);ctx.clip();
   ctx.strokeStyle="#56dcca";ctx.lineWidth=2.5;ctx.beginPath();for(let i=0;i<=350;i++){const b=91/18+(18-91/18)*i/350,c=91/b;if(i===0)ctx.moveTo(X(b),Y(c));else ctx.lineTo(X(b),Y(c));}ctx.stroke();
   ctx.setLineDash([5,5]);ctx.strokeStyle="#74869d88";ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(0),Y(0));ctx.lineTo(X(18),Y(18));ctx.stroke();ctx.setLineDash([]);
