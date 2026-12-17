@@ -20,10 +20,15 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 | 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) |
 | 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) |
 | 9 | [Geometría factorial, convergencia de Wallis y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) |
-
 | 10 | [Compactación geométrica de información factorial e impactos históricos](papers/10_factorial_information_compression/README.md) |
 
 **[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
+
+## Laboratorios interactivos
+
+El [portal (código HTML)](index.html) reúne los diez manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.
+
+Para abrir el portal localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y visitar `http://localhost:8000/`. No requiere dependencias JavaScript externas. Consultar [guía de laboratorios](LABORATORIES.md) para reproducir las pruebas y añadir nuevos experimentos.
 
 ## Modelo unificador
 

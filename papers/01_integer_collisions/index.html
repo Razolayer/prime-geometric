@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Laboratorio interactivo de colisiones enteras y factorización geométrica de PRIME Geometric.">
+<title>Paper I · Colisiones enteras | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<script src="../../assets/js/collision-math.js" defer></script>
+<script src="../../assets/js/collision-lab.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.html" aria-label="Inicio PRIME Geometric"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a>
+  <nav class="toplinks" aria-label="Navegación principal"><a href="../../index.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a></nav>
+</header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Ruta"><a href="../../index.html">Laboratorios</a><span> / </span><span>Paper I</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper I · Laboratorio de geometría</p><h1>Colisiones enteras</h1><p>Explorá la factorización de un entero en el plano de factores y el plano de Fermat.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/01_integer_collisions/README.md">Leer manuscrito ↗</a></section>
+<section class="lab-controls" aria-label="Parámetros">
+  <form class="field" id="numberForm"><label for="numberInput">Entero P (2–1.000.000)</label><div class="actions"><input id="numberInput" class="numberinput" type="number" min="2" max="1000000" step="1" value="91" required><button type="submit" class="primary">Aplicar</button></div><p id="numberError" class="error" role="alert" hidden>Ingresá un entero entre 2 y 1.000.000.</p></form>
+  <div class="field"><span class="field-label">Ejemplos</span><div class="presets"><button type="button" data-n="7">7</button><button type="button" data-n="49">49</button><button type="button" data-n="91">91</button><button type="button" data-n="97">97</button><button type="button" data-n="221">221</button><button type="button" data-n="907">907</button></div></div>
+  <div class="field"><label for="gridMode">Retícula de candidatos</label><select id="gridMode"><option value="odd">Solo impares</option><option value="all">Todos los enteros</option></select></div>
+</section>
+<div class="lab-layout">
+  <section class="plot-panel" aria-label="Gráfico interactivo">
+    <div class="plothead"><div class="segmented" role="group" aria-label="Coordenadas"><button type="button" data-view="factors" aria-pressed="true" class="active">Plano de factores</button><button type="button" data-view="fermat" aria-pressed="false">Plano de Fermat</button></div><div class="plot-tools" role="group" aria-label="Controles del gráfico"><button type="button" id="zoomIn" aria-label="Acercar" title="Acercar">＋</button><button type="button" id="zoomOut" aria-label="Alejar" title="Alejar">−</button><button type="button" id="equalScale" class="active" aria-pressed="true" title="Misma escala en ambos ejes">1:1</button><button type="button" id="resetView" title="Volver a la zona de la raíz cuadrada">Centro</button><button type="button" id="fitAll" title="Incluir todos los impactos">Todos</button></div></div>
+    <div class="plot-wrap"><canvas id="collisionPlot" role="img" aria-label="Hipérbola de factores del entero seleccionado; los impactos se listan también en la tabla.">Gráfico de la hipérbola. Consultá la tabla de impactos y el inspector de candidatos.</canvas></div>
+    <div class="plot-note"><div class="legend"><span class="key"><span class="dot"></span> Curva exacta</span><span class="key"><span class="dot gold"></span> Colisión entera</span><span class="key"><span class="dot blue"></span> Candidato y proyección</span></div><span>Rueda: zoom · arrastrar: desplazar · clic: seleccionar</span></div>
+  </section>
+  <aside class="side-panel" aria-label="Inspector geométrico">
+    <div id="verdict" class="verdict" aria-live="polite"><span class="eyebrow">Resultado del recorrido</span><h3 id="verdictTitle">Compuesto</h3><p id="verdictDetail">Existe un impacto interior.</p></div>
+    <div><div class="candidate-value"><h2>Candidato b</h2><output id="candidateOutput" for="candidateSlider">7</output></div><input class="candidate-range" type="range" id="candidateSlider" aria-label="Candidato a divisor" min="0" max="3" value="3"><div class="range-labels"><span id="rangeStart">1</span><span id="rangeEnd">9</span></div><div class="scan-controls"><button type="button" id="prevCandidate" aria-label="Candidato anterior">←</button><button type="button" id="nextCandidate" aria-label="Candidato siguiente">→</button><button type="button" id="scanButton" class="primary">▶ Recorrer</button></div></div>
+    <div>
+      <h2>Coordenadas del punto</h2>
+      <dl class="kv">
+        <dt>b · eje horizontal</dt><dd id="valB"></dd>
+        <dt>c = P / b</dt><dd id="valC"></dd>
+        <dt>Resto entero</dt><dd id="valRemainder"></dd>
+        <dt>Vértice más cercano (c₀)</dt><dd id="valNearest"></dd>
+        <dt>Distancia |c − c₀|</dt><dd id="valDistance"></dd>
+        <dt>B = (b + c) / 2</dt><dd id="valFermatB"></dd>
+        <dt>h = (c − b) / 2</dt><dd id="valH"></dd>
+        <dt>Colisión en la retícula</dt><dd id="valHit"></dd>
+      </dl>
+      <div id="identity" class="equation"></div>
+    </div>
+  </aside>
+</div>
+<div class="lower-grid">
+  <section class="lower-panel"><div class="head"><h2>Impactos enteros</h2><button type="button" id="exportCsv">Exportar recorrido CSV ↓</button></div><p id="factorSummary"></p><div class="scrolltable"><table class="factor-table"><thead><tr><th>Tipo</th><th>b</th><th>c</th><th>B</th><th>h</th><th>Gráfico</th></tr></thead><tbody id="factorRows"></tbody></table></div></section>
+  <section class="lower-panel"><div class="head"><h2>Correspondencia geométrica</h2></div><div class="math-line">bc = P ⇔ B² − h² = P</div><p>El mismo punto se observa con coordenadas de factores (b,c) o mediante una transformación al plano (B,h). Si los dos factores son enteros y mayores que 1, P es compuesto.</p><ul class="method-list"><li>El marcador azul es el candidato; su proyección muestra la distancia hasta el vértice permitido más cercano.</li><li>El punto dorado representa un par entero. El impacto trivial (1,P) no prueba que sea compuesto.</li><li>El recorrido completo comprueba los candidatos hasta ⌊√P⌋ mediante aritmética entera. El dibujo es una visualización, no una prueba basada en píxeles.</li></ul><p id="fermatNote" class="footnote"></p></section>
+</div>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper I</span><span>Manuscrito preliminar · Identidad de factorización clásica · <a class="textlink" href="../../index.html#papers">Ver otros papers ↗</a></span></footer>
+</main>
+</body>
+</html>

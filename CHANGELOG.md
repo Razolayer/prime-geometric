@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-16 — Laboratorios interactivos
+
+- Se añade la portada HTML de PRIME Geometric con el catálogo de los diez manuscritos y los tres temas propuestos.
+- Se incorpora el laboratorio del Paper I con vistas de factores y Fermat, selección interactiva de candidatos, retículas, escala 1:1, zoom, desplazamiento y exportación CSV.
+- Se incluye un verificador exacto para P entre 2 y 2500; no se modifica el contenido matemático de los manuscritos.
+
 ## 0.5 — 2026-12-15
 
 - Se incorpora Paper X sobre compactación de información factorial, fases simultáneas, impactos históricos y números pentagonales generalizados.
