@@ -49,6 +49,18 @@ $$j=\left\lceil\frac{P-x}{2n}\right\rceil,\qquad B\leftarrow B+j,\quad x\leftarr
 
 preserva el estado terminal de cada fila y reduce el costo a $O(\sqrt P)$ filas, introduciendo división entera. Un tope de pasos excedido significa «no concluido», nunca «primo».
 
+### 3.3.1. Evaluación directa de las intersecciones superiores (17/12/2026)
+
+Para una familia impar fija $n>1$, el producto geométrico es $x=2nB-n^2$. Por tanto, el primer $B$ entero que alcanza o sobrepasa $P$ es
+
+$B_n=\left\lceil\frac{n^2+P}{2n}\right\rceil,\qquad x_n=n(2B_n-n),\qquad 0\leq x_n-P<2n.$
+
+Si $x_n=P$, la intersección es una colisión no trivial. Si $x_n>P$, toda intersección anterior sobre esa recta tiene $x<P$, por lo que ninguna puede ser una colisión omitida. Para los candidatos $n\leq\sqrt P$, el valor requerido de $B$ no decrece cuando $n$ disminuye. Se conserva el estado de inicio histórico; el límite $n=1$ no se evalúa como factor. Así, los puntos superiores calculados directamente coinciden con los estados terminales de las filas de la caminata agrupada.
+
+Para $P=907$, la caminata original realiza 137 movimientos, la agrupada 26 y la evaluación directa examina 15 familias impares no triviales (entre $n=31$ y $n=3$, incluyendo la familia inicial por encima de $\sqrt{907}$). El límite $n=1$ es un estado adicional. No se requiere recorrer todos los incrementos unitarios de $B$; se usa una división entera por familia. El número de familias sigue siendo $O(\sqrt P)$, no una reducción subraíz ni una mejora demostrada sobre división de prueba.
+
+El [laboratorio interactivo publicado](https://razolayer.github.io/prime-geometric/papers/02_geometric_walk/) compara las tres representaciones. Los segmentos que unen puntos directos son una visualización de estados examinados; no son el recorrido histórico. Las pruebas reproducibles en [verify_walk_lab.cjs](../../tests/verify_walk_lab.cjs) contrastan los modelos para los 5000 impares de 3 a 10001.
+
 ### 3.4. Diferencias locales y filtros de bits
 
 En la representación $P=B^2-h^2$, sea $e\in\{0,1\}$ el residuo permitido de $h^2$ módulo 4. Si $B^2-P\equiv e\pmod 4$, con $h=2j+e$:

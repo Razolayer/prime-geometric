@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PrimeWalk: caminata discreta entre rectas de pendiente impar y parábolas, con modos de saltos agrupados y directos.">
+<title>Paper II · PrimeWalk | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<link rel="stylesheet" href="../../assets/css/walk.css">
+<script src="../../assets/js/walk-math.js" defer></script>
+<script src="../../assets/js/walk-lab.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+ <a class="brand" href="../../index.html" aria-label="Inicio PRIME Geometric"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a>
+ <nav class="toplinks" aria-label="Navegación principal"><a href="../../index.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a></nav>
+</header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Ruta"><a href="../../index.html">Laboratorios</a><span> / </span><span>Paper II</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper II · Laboratorio de geometría</p><h1>PrimeWalk</h1><p>Caminá sobre rectas impares y parábolas, o saltá directamente a sus intersecciones.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/02_geometric_walk/README.md">Leer manuscrito ↗</a></section>
+<section class="lab-controls" aria-label="Parámetros de PrimeWalk">
+ <form class="field" id="walkForm" novalidate><label for="walkP">Entero impar P (3–99.999)</label><div class="actions"><input id="walkP" class="numberinput" type="number" min="3" max="99999" step="2" value="907" required><button type="submit" class="primary">Aplicar</button></div><p id="walkError" class="error" role="alert" hidden>Ingresá un entero impar entre 3 y 99.999.</p></form>
+ <div class="field"><span class="field-label">Ejemplos</span><div class="presets"><button type="button" data-p="31">31</button><button type="button" data-p="49">49</button><button type="button" data-p="91">91</button><button type="button" data-p="97">97</button><button type="button" data-p="907">907</button><button type="button" data-p="1807">1807</button></div></div>
+ <div class="field"><label for="walkSpeed">Velocidad de animación</label><select id="walkSpeed"><option value="650">Lenta</option><option value="230" selected>Normal</option><option value="75">Rápida</option></select></div>
+</section>
+<section class="mode-cards" aria-label="Seleccionar modalidad de recorrido">
+ <button class="mode-card active" type="button" data-mode="unit" aria-pressed="true"><span class="mode-name">Caminata unitaria</span><strong id="unitCount">137</strong><span>movimientos originales</span></button>
+ <button class="mode-card" type="button" data-mode="group" aria-pressed="false"><span class="mode-name">Saltos por recta</span><strong id="groupCount">26</strong><span>movimientos agrupados</span></button>
+ <button class="mode-card" type="button" data-mode="family" aria-pressed="false"><span class="mode-name">Directa por familia</span><strong id="familyCount">15</strong><span>familias examinadas (n &gt; 1)</span></button>
+</section>
+<div class="lab-layout">
+ <section class="plot-panel" aria-label="Plano original de PrimeWalk">
+  <div class="plothead"><div class="segmented" role="group" aria-label="Vista geométrica"><button type="button" data-view="branches" aria-pressed="true" class="active">Parábolas · dos ramas</button><button type="button" data-view="path" aria-pressed="false">Zona recorrida</button></div><div class="plot-tools" role="group" aria-label="Controles de zoom"><button type="button" id="wZoomIn" aria-label="Acercar">＋</button><button type="button" id="wZoomOut" aria-label="Alejar">−</button><button type="button" id="wFit">Ajustar vista</button><button type="button" id="wCenter">Centrar punto</button></div></div>
+  <div class="walk-options"><label><input type="checkbox" id="wFamilies" checked> Familias vecinas</label><label><input type="checkbox" id="wVertices" checked> Vértices de parábolas</label><label><input type="checkbox" id="wTrace" checked> Trayectoria completa</label><label><input type="checkbox" id="wFollow" checked> Seguir estado</label><label><input type="checkbox" id="wEqual"> Escala 1:1</label></div>
+  <div class="plot-wrap walk-plot"><canvas id="walkPlot" role="img" aria-label="Plano x,y del PrimeWalk: rectas, parábolas con vértices, objetivo x=P y trayectoria seleccionada.">Gráfico de las familias de rectas y parábolas. El estado y las coordenadas se detallan al lado.</canvas></div>
+  <div class="plot-note"><div class="legend"><span class="key"><span class="dot"></span> Rectas n impar</span><span class="key"><span class="dot gold"></span> Parábolas B entero</span><span class="key"><span class="dot pink"></span> Objetivo x = P</span><span class="key"><span class="dot white"></span> Recorrido</span></div><span>Rueda: zoom · arrastrar: desplazar · clic: seleccionar</span></div>
+  <div class="walk-controls"><div class="step-header"><span>Recorrido</span><output id="stepOutput" for="walkStep">0 / 137</output></div><input id="walkStep" type="range" min="0" max="137" value="0" class="candidate-range" aria-label="Paso de PrimeWalk"><div class="actions"><button type="button" id="wFirst" aria-label="Primer estado">⏮</button><button type="button" id="wPrev" aria-label="Estado anterior">←</button><button type="button" id="wPlay" class="primary">▶ Reproducir</button><button type="button" id="wNext" aria-label="Estado siguiente">→</button><button type="button" id="wLast" aria-label="Último estado">⏭</button><span id="stepDetail" class="muted"></span></div></div>
+ </section>
+ <aside class="side-panel" aria-label="Estado de la caminata">
+  <div id="walkVerdict" class="verdict" aria-live="polite"><span class="eyebrow">Estado del recorrido</span><h3 id="walkStatus">En curso</h3><p id="walkHint"></p></div>
+  <div class="walk-state">
+   <div><span class="muted">Familia n</span><strong id="wn" style="color:var(--accent)"></strong></div><div><span class="muted">Parábola B</span><strong id="wB" style="color:var(--gold)"></strong></div>
+   <div><span class="muted">Posición x</span><strong id="wx"></strong></div><div><span class="muted">Posición y</span><strong id="wy"></strong></div>
+   <div class="walk-errorbox"><span class="muted">Error x − P</span><strong id="wd"></strong></div>
+  </div>
+  <div><h2>Familias activas</h2><div class="walk-eq line-eq"><span>Recta</span><strong id="wLine"></strong></div><div class="walk-eq parabola-eq"><span>Parábola</span><strong id="wParabola"></strong><small id="wVertex"></small></div><div class="equation" id="wProduct"></div></div>
+  <div id="modeExplanation" class="mode-explanation"></div>
+ </aside>
+</div>
+<section class="lower-panel error-panel"><div class="head"><div><h2>Historial del error x − P</h2><p>Seleccioná un punto para volver a ese estado. El eje horizontal cuenta estados de la modalidad activa.</p></div><button type="button" id="wExport">Exportar CSV ↓</button></div><canvas id="walkErrorPlot" aria-label="Historial de error de PrimeWalk" role="img">Historial del error; la tabla siguiente contiene los estados.</canvas></section>
+<div class="lower-grid">
+ <section class="lower-panel"><div class="head"><h2>Estados cercanos</h2><span class="muted" id="windowLabel"></span></div><div class="scrolltable"><table class="factor-table"><thead><tr><th>Paso</th><th>n</th><th>B</th><th>x</th><th>y</th><th>x − P</th></tr></thead><tbody id="walkRows"></tbody></table></div></section>
+ <section class="lower-panel"><div class="head"><h2>Relación entre las tres modalidades</h2></div><div class="math-line">Bₙ = ⌈(n² + P) / (2n)⌉</div><p>Para cada familia impar n, esta es la primera parábola entera que alcanza o supera el objetivo. El punto se obtiene sin visitar las intersecciones de menor B.</p><ul class="method-list"><li>La caminata unitaria mantiene el movimiento histórico: recta si x &lt; P, parábola si x &gt; P.</li><li>El modo agrupado une varios pasos sobre la misma recta sin omitir su cruce superior.</li><li>El modo directo examina esa intersección por familia; los segmentos punteados unen estados examinados, no son los movimientos originales.</li><li>El punto n = 1 es un límite de terminación; no se considera un factor no trivial. El modo directo sigue examinando O(√P) familias y utiliza una división entera por familia.</li></ul></section>
+</div>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper II</span><span>Manuscrito preliminar · <a class="textlink" href="../../index.html#papers">Otros papers ↗</a></span></footer>
+</main>
+</body>
+</html>

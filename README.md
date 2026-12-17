@@ -30,6 +30,8 @@ El [portal publicado](https://razolayer.github.io/prime-geometric/) y su [labora
 
 Para abrir el portal localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y visitar `http://localhost:8000/`. No requiere dependencias JavaScript externas. Consultar [guía de laboratorios](LABORATORIES.md) para reproducir las pruebas y añadir nuevos experimentos.
 
+El [laboratorio del Paper II — PrimeWalk](https://razolayer.github.io/prime-geometric/papers/02_geometric_walk/) compara la caminata unitaria con los saltos agrupados y la evaluación directa por familia. Incluye las dos ramas de las envolventes parabólicas, sus vértices, el error durante el recorrido y la exportación CSV.
+
 ## Modelo unificador
 
 Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.

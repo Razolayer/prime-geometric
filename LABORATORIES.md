@@ -36,6 +36,21 @@ node tests/verify_collision_lab.cjs
 
 La prueba contrasta pares de factores, coeficientes racionales, la identidad de Fermat, restos, distancias y CSV para P entre 2 y 2500. Los valores se calculan con enteros dentro del límite seguro definido por el laboratorio. Las coordenadas de visualización se representan en punto flotante.
 
+## Paper II — PrimeWalk
+
+- Entero impar P entre 3 y 99.999. La vista de parábolas muestra las dos ramas y sus vértices; el semiplano y < 0 no forma parte de la caminata histórica.
+- Caminata unitaria, saltos agrupados sobre la misma recta, evaluación directa de las intersecciones superiores por familia.
+- Navegación temporal, reproducción, zoom, escala 1:1 opcional, seguimiento de estado, selección de puntos y CSV.
+- Historial del error, tabla de estados y comparación de cantidades. Para 907 son 137 movimientos unitarios, 26 movimientos agrupados y 15 familias examinadas (incluye la inicial n=31; n=1 es límite, no evaluación).
+
+Para verificar el modelo y la equivalencia de sus estados terminales, ejecutar:
+
+```bash
+node tests/verify_walk_lab.cjs
+```
+
+La prueba cubre los 5000 impares de 3 a 10001; la modalidad directa usa división entera por familia, y no demuestra una mejora asintótica frente a la división de prueba.
+
 ## Plantilla para laboratorios sucesivos
 
 - `papers/NN_tema/index.html`: interfaz y explicación del experimento.

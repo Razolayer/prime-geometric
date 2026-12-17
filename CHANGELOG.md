@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-17 — PrimeWalk interactivo
+
+- Se añade el laboratorio del Paper II con rectas impares, parábolas de dos ramas, vértices y recorrido animado.
+- Se incorporan las modalidades unitaria, agrupada y directa por familia, comparadas mediante aritmética exacta; se explicita el caso P=907 y el límite n=1.
+- Se añade una verificación reproducible de equivalencia para 5000 impares y se actualiza la portada y el Paper II. No se afirma complejidad subraíz.
+
 ## 2026-12-16 — Laboratorios interactivos
 
 - Se añade la portada HTML de PRIME Geometric con el catálogo de los diez manuscritos y los tres temas propuestos.
