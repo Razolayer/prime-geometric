@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PRIME Geometric — research and interactive laboratories in arithmetic geometry.">
+<title>PRIME Geometric · Laboratories</title>
+<link rel="stylesheet" href="assets/css/prime.css">
+<script src="assets/js/portal.js" defer></script>
+<script src="assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.en.html" aria-label="PRIME Geometric home"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a>
+  <nav class="toplinks" aria-label="Main navigation"><a href="#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric/blob/main/RESEARCH_INDEX.en.md">Research index</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Language / Idioma"><a href="index.html" lang="es">ES</a><a href="index.en.html" lang="en" aria-current="page">EN</a></span></nav>
+</header>
+<main class="wrap">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">Research · Geometry of numbers</p>
+    <h1>Arithmetic,<br><span>made geometric.</span></h1>
+    <p class="lead">Explore integer structures through curves, collisions, lattices and interactive experiments. Each laboratory accompanies a research manuscript by Ariel Lugones (Razolayer).</p>
+    <div class="hero-actions"><a class="btn primary" href="papers/01_integer_collisions/index.en.html">Open first laboratory →</a><a class="btn ghost" href="#papers">Explore papers</a></div>
+  </div>
+  <div class="hero-chart" aria-label="Geometric example of the factors of 91">
+    <header><strong>Integer collision</strong><span class="mono">P = 91 · bc = 91</span></header>
+    <canvas id="heroPlot" role="img" aria-label="Hyperbola bc equals 91; integer points 7,13 and 13,7 are nontrivial collisions.">Hyperbola bc=91: collisions (7,13) and (13,7).</canvas>
+    <div class="chartfoot"><span class="key"><span class="dot"></span> Hyperbola</span><span class="key"><span class="dot gold"></span> Impact (7, 13)</span><span class="mono">7 × 13 = 91</span></div>
+  </div>
+</section>
+<section id="papers">
+  <div class="section-title"><div><h2>Research library</h2><p>11 preliminary manuscripts · 5 interactive laboratories available</p></div><div class="filters"><input type="search" id="paperSearch" class="search" placeholder="Search by topic…" aria-label="Search papers"><button id="availableFilter" type="button" aria-pressed="false">Interactive only</button></div></div>
+  <div id="papersGrid" class="papers-grid">
+    <article class="paper-card featured" data-live="true"><div class="paper-top"><span class="paper-num">PAPER I</span><span class="status live"><span class="dot"></span> Laboratory available</span></div><h3>Integer collisions</h3><p>The factor hyperbola, lattice and Fermat's geometric representation.</p><footer><a class="btn primary" href="papers/01_integer_collisions/index.en.html">Experiment →</a><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/01_integer_collisions/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card featured" data-live="true"><div class="paper-top"><span class="paper-num">PAPER II</span><span class="status live"><span class="dot"></span> Laboratory available</span></div><h3>PrimeWalk</h3><p>Walk between lines and parabolas, grouped jumps and direct evaluation by family.</p><footer><a class="btn primary" href="papers/02_geometric_walk/index.en.html">Experiment →</a><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/02_geometric_walk/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card featured" data-live="true"><div class="paper-top"><span class="paper-num">PAPER III</span><span class="status live"><span class="dot"></span> Laboratory available</span></div><h3>Modular clocks</h3><p>Signed residues, periodic signatures, bands and reciprocal frequency.</p><footer><a class="btn primary" href="papers/03_modular_clocks/index.en.html">Experiment →</a><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/03_modular_clocks/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card featured" data-live="true"><div class="paper-top"><span class="paper-num">PAPER IV</span><span class="status live"><span class="dot"></span> Laboratory available</span></div><h3>Spectral prime sieve</h3><p>Selectable clocks, rejection combs and FFT in natural bands between prime squares.</p><footer><a class="btn primary" href="papers/04_spectral_sieve/index.en.html">Experiment →</a><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/04_spectral_sieve/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card featured" data-live="true"><div class="paper-top"><span class="paper-num">PAPER V</span><span class="status live"><span class="dot"></span> Laboratory available</span></div><h3>Phase synchronization</h3><p>Gray, blue and orange curves, coincidences, windows and FFT spectra.</p><footer><a class="btn primary" href="papers/05_phase_synchronization/index.en.html">Experiment →</a><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/05_phase_synchronization/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER VI</span><span class="status">Manuscript</span></div><h3>Primoids and grids</h3><p>Scale-relative primality, transformable lattices and discrete areas.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/06_primoids/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER VII</span><span class="status">Manuscript</span></div><h3>Historical impacts</h3><p>Accumulation of coprime directions and subdivision of the unit hyperbola.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/07_hyperbolic_impacts/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER VIII</span><span class="status">Manuscript</span></div><h3>Modular invariants</h3><p>Subdivision signatures and classification of primes and prime powers.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/08_modular_invariants/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER IX</span><span class="status">Manuscript</span></div><h3>Wilson geometry</h3><p>Wilson's congruence represented through areas and angular phases.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/09_geometric_wilson/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER X</span><span class="status">Manuscript</span></div><h3>Factorial geometry</h3><p>Factorial rectangles, Wallis convergence and logarithmic reconstruction.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/10_factorial_geometry/README.en.md">Manuscript ↗</a></footer></article>
+    <article class="paper-card" data-live="false"><div class="paper-top"><span class="paper-num">PAPER XI</span><span class="status">Manuscript</span></div><h3>Factorial compression</h3><p>Modular equivalences, area transfers and historical impacts.</p><footer><a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/11_factorial_information_compression/README.en.md">Manuscript ↗</a></footer></article>
+  </div>
+  <p id="emptyResults" class="empty" hidden>No papers match your search.</p>
+</section>
+<section style="margin-top:35px"><div class="section-title"><div><h2>Future research</h2><p>Proposed topics, with no published manuscript yet.</p></div></div><div class="roadmap"><div><span class="paper-num">PAPER XII · PROPOSED</span><strong>Reduced hyperbola</strong><p>Condensed representation of collisions and candidate reduction.</p></div><div><span class="paper-num">PAPER XIII · PROPOSED</span><strong>Tangents and normals</strong><p>Intersections and geometric relationships between hyperbolic families.</p></div><div><span class="paper-num">PAPER XIV · PROPOSED</span><strong>Sawtooth transition</strong><p>Changes in regularity along the discrete walk.</p></div></div></section>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Argentina</span><span>Preliminary research · <a class="textlink" href="https://github.com/Razolayer/prime-geometric/blob/main/notes/open_questions.md">Open questions ↗</a></span></footer>
+</main>
+</body>
+</html>
+
+

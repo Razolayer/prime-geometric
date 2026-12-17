@@ -4,7 +4,7 @@ const S=window.SpectralMath,$=id=>document.getElementById(id),all=q=>[...documen
 if(!S||!$("specBand"))return;
 const C={text:"#edf3f8",muted:"#92a5ba",grid:"#253449",prime:"#56dcca",comp:"#f1bc76",collision:"#fa8396",blocked:"#6b7890",blue:"#7aa7ff"};
 let last=19,selected=S.naturalBand(19).eligible.slice(),axis="f",m=null,j=3,chartBoxes={};
-const fmt=(x,n=3)=>Number(x).toLocaleString("es-AR",{maximumFractionDigits:n});
+const fmt=(x,n=3)=>Number(x).toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"),{maximumFractionDigits:n});
 const fine=x=>Math.abs(x)<1e-12?"≈ 0":fmt(x,9);
 const csvNumber=x=>x.toExponential(2);
 function say(id,v){$(id).textContent=v;}
@@ -29,7 +29,7 @@ function drawFFT(){
   line(c,x,t,x,bot,C.grid);text(c,fmt(labelAt(k),1),x,bot+14,C.muted,"center",10);
  }
  text(c,"|FFT|",l,9,C.muted,"left",11);
- text(c,axis==="f"?"Frecuencia f=P/2 (ciclos/z)":"P (entero impar)",r,bot+28,C.muted,"right",11);
+ text(c,axis==="f"?((document.documentElement.lang==="en")?"Frequency f=P/2 (cycles/z)":"Frecuencia f=P/2 (ciclos/z)"):((document.documentElement.lang==="en")?"P (odd integer)":"P (entero impar)"),r,bot+28,C.muted,"right",11);
  const dx=(r-l)/(m.count-1);
  for(const b of m.bins){
   const x=xx(b.j),y=yy(Math.min(1.08,b.amplitude)),color=b.allowed?(b.prime?C.prime:C.comp):C.blocked;
@@ -49,7 +49,7 @@ function drawCombs(){
  n=m.combs.length+1,rh=(h-24)/n,dx=(r-l)/(m.count-1),xx=k=>l+k*dx,
  cell=Math.max(1,Math.min(dx*.76,10));
  chartBoxes.combPlot={l,r,t,bot:h-12,xx,rh};
- if(!m.combs.length)text(c,"Sin relojes activos",l+3,t+6,C.muted,"left",11);
+ if(!m.combs.length)text(c,((document.documentElement.lang==="en")?"No active clocks":"Sin relojes activos"),l+3,t+6,C.muted,"left",11);
  for(let i=0;i<n;i++){
   const cy=t+rh*(i+.5),lastRow=i===n-1,comb=m.combs[i],y=cy-5;
   text(c,lastRow?"TOTAL":String(comb.b),l-8,cy,lastRow?C.prime:C.muted,"right",10);
@@ -71,34 +71,34 @@ function drawWave(){
   c.beginPath();c.strokeStyle=color;c.lineWidth=1.45;
   for(let i=0;i<m.size;i++){const x=xx(i),y=yy(values[i]);if(i)c.lineTo(x,y);else c.moveTo(x,y);}c.stroke();
  }
- text(c,"z=0",l,bot+14,C.muted);text(c,"z≈1",r,bot+14,C.muted,"right");text(c,"envolvente compleja, base local",r,t+7,C.muted,"right",10);
+ text(c,"z=0",l,bot+14,C.muted);text(c,"z≈1",r,bot+14,C.muted,"right");text(c,((document.documentElement.lang==="en")?"complex envelope, local base":"envolvente compleja, base local"),r,t+7,C.muted,"right",10);
 }
 function select(index){
  j=Math.max(0,Math.min(m.count-1,Math.round(index)));const b=m.bins[j];
  $("specSelect").value=j;say("specSelected","P = "+b.p+" · f = "+fmt(b.f,1));
- say("specAmp",fine(b.amplitude));say("specBlockers",b.blockers.length?b.blockers.join(", "):"Ninguno");
- say("specTruth",b.prime?"Primo":b.divisor+" × "+b.p/b.divisor);
+ say("specAmp",fine(b.amplitude));say("specBlockers",b.blockers.length?b.blockers.join(", "):((document.documentElement.lang==="en")?"None":"Ninguno"));
+ say("specTruth",b.prime?((document.documentElement.lang==="en")?"Prime":"Primo"):b.divisor+" × "+b.p/b.divisor);
  $("specTruth").style.color=b.prime?C.prime:C.comp;
  all("#specRows tr").forEach(el=>el.classList.toggle("selected",Number(el.dataset.specP)===b.p));
  drawFFT();drawCombs();
 }
 function renderClocks(){
- $("specClocks").innerHTML=m.eligible.map(b=>'<label><input type="checkbox" data-spec-clock="'+b+'"'+(m.selected.includes(b)?" checked":"")+' aria-label="Reloj '+b+'"> '+b+'</label>').join("");
+ $("specClocks").innerHTML=m.eligible.map(b=>'<label><input type="checkbox" data-spec-clock="'+b+'"'+(m.selected.includes(b)?" checked":"")+((document.documentElement.lang==="en")?" aria-label=\"Clock ":' aria-label="Reloj ')+b+'"> '+b+'</label>').join("");
 }
 function rebuild(rebuildChecks=true){
  m=S.model(last,selected);if(j>=m.count)j=m.count-1;if(rebuildChecks)renderClocks();$("specBand").value=String(last);
  say("specPRange","["+m.lower+", "+m.upper+")");say("specFRange","["+fmt(m.f0,1)+"; "+fmt(m.f1,1)+")");
- say("specSurvive",m.survivors.length+" / "+m.count);say("specCount",m.selected.length+" relojes activos · FFT de "+m.size+" puntos");
+ say("specSurvive",m.survivors.length+" / "+m.count);say("specCount",m.selected.length+((document.documentElement.lang==="en")?" active clocks · FFT of ":" relojes activos · FFT de ")+m.size+((document.documentElement.lang==="en")?" points":" puntos"));
  say("specPrimeCount",m.primes.length+" / "+m.falsePositives.length);$("specPrimeCount").classList.toggle("spec-warn",m.falsePositives.length>0);
- say("specCoverage",m.coverage?"Cobertura completa":"Primer primo omitido: "+m.firstMissing);
+ say("specCoverage",m.coverage?((document.documentElement.lang==="en")?"Complete coverage":"Cobertura completa"):((document.documentElement.lang==="en")?"First omitted prime: ":"Primer primo omitido: ")+m.firstMissing);
  $("specStatus").classList.toggle("incomplete",!m.coverage);
  say("specStatus",m.coverage?
-  "Cobertura completa: el menor primo omitido es "+m.next+". Por debajo de "+m.upper+" = "+m.next+"², todo compuesto tiene un factor primo cubierto. En esta banda, los tonos supervivientes son exactamente los primos.":
-  "Cobertura incompleta: falta el reloj "+m.firstMissing+". La garantía general termina antes de "+m.horizon+" = "+m.firstMissing+"². Los tonos dorados son compuestos que el filtro actual dejó pasar.");
+  ((document.documentElement.lang==="en")?"Complete coverage: the smallest omitted prime is ":"Cobertura completa: el menor primo omitido es ")+m.next+((document.documentElement.lang==="en")?". Below ":". Por debajo de ")+m.upper+" = "+m.next+((document.documentElement.lang==="en")?"², every composite has a covered prime factor. In this band, the surviving tones are exactly the primes.":"², todo compuesto tiene un factor primo cubierto. En esta banda, los tonos supervivientes son exactamente los primos."):
+  ((document.documentElement.lang==="en")?"Incomplete coverage: missing clock ":"Cobertura incompleta: falta el reloj ")+m.firstMissing+((document.documentElement.lang==="en")?". The general guarantee ends before ":". La garantía general termina antes de ")+m.horizon+" = "+m.firstMissing+((document.documentElement.lang==="en")?"². Gold tones are composites that passed the current filter.":"². Los tonos dorados son compuestos que el filtro actual dejó pasar."));
  $("specSelect").max=m.count-1;
- say("specTableTitle","Tonos recuperados ("+m.survivors.length+")");
- $("specRows").innerHTML=m.survivors.map(b=>'<tr data-spec-p="'+b.p+'" class="'+(b.prime?"":"nonprime")+'"><td><button type="button" data-spec-p="'+b.p+'">'+b.p+'</button></td><td>'+fmt(b.f,1)+'</td><td>'+fmt(b.amplitude,9)+'</td><td>'+(b.prime?"Primo":b.divisor+" × "+b.p/b.divisor)+'</td></tr>').join("")||'<tr><td colspan="4">No quedan tonos.</td></tr>';
- say("specError","IFFT de "+m.size+" bins; FFT de la señal recuperada. Error numérico máximo de reconstrucción: "+csvNumber(m.maxError)+". Desplazamiento físico f₀ = "+fmt(m.f0,1)+".");
+ say("specTableTitle",((document.documentElement.lang==="en")?"Recovered tones (":"Tonos recuperados (")+m.survivors.length+")");
+ $("specRows").innerHTML=m.survivors.map(b=>'<tr data-spec-p="'+b.p+'" class="'+(b.prime?"":"nonprime")+'"><td><button type="button" data-spec-p="'+b.p+'">'+b.p+'</button></td><td>'+fmt(b.f,1)+'</td><td>'+fmt(b.amplitude,9)+'</td><td>'+(b.prime?((document.documentElement.lang==="en")?"Prime":"Primo"):b.divisor+" × "+b.p/b.divisor)+'</td></tr>').join("")||((document.documentElement.lang==="en")?"<tr><td colspan=\"4\">No tones remain.</td></tr>":'<tr><td colspan="4">No quedan tonos.</td></tr>');
+ say("specError",((document.documentElement.lang==="en")?"IFFT of ":"IFFT de ")+m.size+((document.documentElement.lang==="en")?" bins; FFT of the recovered signal. Maximum numerical reconstruction error: ":" bins; FFT de la señal recuperada. Error numérico máximo de reconstrucción: ")+csvNumber(m.maxError)+((document.documentElement.lang==="en")?". Physical frequency offset f₀ = ":". Desplazamiento físico f₀ = ")+fmt(m.f0,1)+".");
  drawWave();select(j);
 }
 function setBand(b,focus){
@@ -106,12 +106,10 @@ function setBand(b,focus){
  rebuild(true);if(focus===undefined&&m.primes.length)select(m.primes[0].j);
 }
 function inspect(){
- const b=m.bins[j];$("clockP").value=b.p;
- $("clockForm").requestSubmit();
- $("clockForm").scrollIntoView({behavior:"smooth",block:"center"});
+ const b=m.bins[j];location.href="../03_modular_clocks/"+(document.documentElement.lang==="en"?"index.en.html":"index.html")+"?p="+b.p;
 }
 function download(){
- const a=document.createElement("a"),url=URL.createObjectURL(new Blob([S.csv(m)],{type:"text/csv;charset=utf-8;"}));a.href=url;a.download="prime-espectro-"+m.lower+"-"+m.upper+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([S.csv(m)],{type:"text/csv;charset=utf-8;"}));a.href=url;a.download=((document.documentElement.lang==="en")?"prime-spectrum-":"prime-espectro-")+m.lower+"-"+m.upper+".csv";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 $("specBand").innerHTML=S.BANDS.map(b=>{const a=S.naturalBand(b);return '<option value="'+b+'">'+b+' → '+a.next+' · ['+a.lower+', '+a.upper+')</option>';}).join("");
 $("specBand").onchange=e=>setBand(Number(e.target.value));

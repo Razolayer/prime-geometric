@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PRIME Geometric interactive laboratory for integer collisions and geometric factorization.">
+<title>Paper I · Integer collisions | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<script src="../../assets/js/collision-math.js" defer></script>
+<script src="../../assets/js/collision-lab.js" defer></script>
+<script src="../../assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../index.en.html" aria-label="PRIME Geometric home"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a>
+  <nav class="toplinks" aria-label="Main navigation"><a href="../../index.en.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Language / Idioma"><a href="index.html" lang="es">ES</a><a href="index.en.html" lang="en" aria-current="page">EN</a></span></nav>
+</header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.en.html">Laboratories</a><span> / </span><span>Paper I</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper I · Geometry laboratory</p><h1>Integer collisions</h1><p>Explore integer factorization in the factor plane and Fermat plane.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/01_integer_collisions/README.en.md">Read manuscript ↗</a></section>
+<section class="lab-controls" aria-label="Parameters">
+  <form class="field" id="numberForm"><label for="numberInput">Integer P (2–1,000,000)</label><div class="actions"><input id="numberInput" class="numberinput" type="number" min="2" max="1000000" step="1" value="91" required><button type="submit" class="primary">Apply</button></div><p id="numberError" class="error" role="alert" hidden>Enter an integer between 2 and 1,000,000.</p></form>
+  <div class="field"><span class="field-label">Examples</span><div class="presets"><button type="button" data-n="7">7</button><button type="button" data-n="49">49</button><button type="button" data-n="91">91</button><button type="button" data-n="97">97</button><button type="button" data-n="221">221</button><button type="button" data-n="907">907</button></div></div>
+  <div class="field"><label for="gridMode">Candidate lattice</label><select id="gridMode"><option value="odd">Odd integers only</option><option value="all">All integers</option></select></div>
+</section>
+<div class="lab-layout">
+  <section class="plot-panel" aria-label="Interactive plot">
+    <div class="plothead"><div class="segmented" role="group" aria-label="Coordinates"><button type="button" data-view="factors" aria-pressed="true" class="active">Factor plane</button><button type="button" data-view="fermat" aria-pressed="false">Fermat plane</button></div><div class="plot-tools" role="group" aria-label="Plot controls"><button type="button" id="zoomIn" aria-label="Zoom in" title="Zoom in">＋</button><button type="button" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="equalScale" class="active" aria-pressed="true" title="Same scale on both axes">1:1</button><button type="button" id="resetView" title="Return to the square-root region">Center</button><button type="button" id="fitAll" title="Include all impacts">All</button></div></div>
+    <div class="plot-wrap"><canvas id="collisionPlot" role="img" aria-label="Factor hyperbola of the selected integer; impacts are also listed in the table.">Hyperbola plot. See the impact table and candidate inspector.</canvas></div>
+    <div class="plot-note"><div class="legend"><span class="key"><span class="dot"></span> Exact curve</span><span class="key"><span class="dot gold"></span> Integer collision</span><span class="key"><span class="dot blue"></span> Candidate and projection</span></div><span>Scroll: zoom · drag: pan · click: select</span></div>
+  </section>
+  <aside class="side-panel" aria-label="Geometric inspector">
+    <div id="verdict" class="verdict" aria-live="polite"><span class="eyebrow">Walk result</span><h3 id="verdictTitle">Composite</h3><p id="verdictDetail">An interior impact exists.</p></div>
+    <div><div class="candidate-value"><h2>Candidate b</h2><output id="candidateOutput" for="candidateSlider">7</output></div><input class="candidate-range" type="range" id="candidateSlider" aria-label="Divisor candidate" min="0" max="3" value="3"><div class="range-labels"><span id="rangeStart">1</span><span id="rangeEnd">9</span></div><div class="scan-controls"><button type="button" id="prevCandidate" aria-label="Previous candidate">←</button><button type="button" id="nextCandidate" aria-label="Next candidate">→</button><button type="button" id="scanButton" class="primary">▶ Scan</button></div></div>
+    <div>
+      <h2>Point coordinates</h2>
+      <dl class="kv">
+        <dt>b · horizontal axis</dt><dd id="valB"></dd>
+        <dt>c = P / b</dt><dd id="valC"></dd>
+        <dt>Integer remainder</dt><dd id="valRemainder"></dd>
+        <dt>Nearest vertex (c₀)</dt><dd id="valNearest"></dd>
+        <dt>Distance |c − c₀|</dt><dd id="valDistance"></dd>
+        <dt>B = (b + c) / 2</dt><dd id="valFermatB"></dd>
+        <dt>h = (c − b) / 2</dt><dd id="valH"></dd>
+        <dt>Lattice collision</dt><dd id="valHit"></dd>
+      </dl>
+      <div id="identity" class="equation"></div>
+    </div>
+  </aside>
+</div>
+<div class="lower-grid">
+  <section class="lower-panel"><div class="head"><h2>Integer impacts</h2><button type="button" id="exportCsv">Export walk CSV ↓</button></div><p id="factorSummary"></p><div class="scrolltable"><table class="factor-table"><thead><tr><th>Type</th><th>b</th><th>c</th><th>B</th><th>h</th><th>Plot</th></tr></thead><tbody id="factorRows"></tbody></table></div></section>
+  <section class="lower-panel"><div class="head"><h2>Geometric correspondence</h2></div><div class="math-line">bc = P ⇔ B² − h² = P</div><p>The same point can be viewed in factor coordinates (b,c) or transformed to the (B,h) plane. If both factors are integers greater than 1, P is composite.</p><ul class="method-list"><li>The blue marker is the candidate; its projection shows the distance to the nearest allowed vertex.</li><li>The gold point represents an integer pair. The trivial impact (1,P) does not establish compositeness.</li><li>The complete walk checks candidates up to ⌊√P⌋ using integer arithmetic. The plot is a visualization, not a pixel-based proof.</li></ul><p id="fermatNote" class="footnote"></p></section>
+</div>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper I</span><span>Preliminary manuscript · Classical factorization identity · <a class="textlink" href="../../index.en.html#papers">See other papers ↗</a></span></footer>
+</main>
+</body>
+</html>

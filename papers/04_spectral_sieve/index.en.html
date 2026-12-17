@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Natural-band spectral sieve: prime-clock rejection combs and FFT.">
+<title>Paper IV · Spectral sieve | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<link rel="stylesheet" href="../../assets/css/spectral.css">
+<script src="../../assets/js/spectral-math.js" defer></script>
+<script src="../../assets/js/spectral-lab.js" defer></script>
+<script src="../../assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../index.en.html"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a><nav class="toplinks"><a href="../../index.en.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Language / Idioma"><a href="index.html" lang="es">ES</a><a href="index.en.html" lang="en" aria-current="page">EN</a></span></nav></header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.en.html">Laboratories</a><span> / </span><span>Paper IV</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper IV · Geometry laboratory</p><h1>Spectral prime sieve</h1><p>From modular clocks to surviving tones in each natural band.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/04_spectral_sieve/README.en.md">Read manuscript ↗</a></section>
+<section class="lower-panel spectral-panel" id="fft-bandas" aria-label="Natural-band FFT">
+ <div class="head"><div><p class="eyebrow">Experiment 007 · Spectral reconstruction</p><h2>Prime FFT by natural bands</h2><p>Activate clocks and observe the tones that survive their rejection combs in the selected band.</p></div><button type="button" id="specExport">Export CSV ↓</button></div>
+ <div class="spec-controls">
+  <div class="field"><label for="specBand">Natural band · last clock and next prime</label><select id="specBand"></select></div>
+  <div class="actions"><button type="button" id="specComplete" class="primary">Enable all clocks</button><button type="button" id="specClear">Disable all</button><button type="button" id="spec907">Band of 907</button><button type="button" id="spec367">Band of 367</button></div>
+ </div>
+ <div class="spec-clocks" id="specClocks" role="group" aria-label="Select band clocks"></div>
+ <div class="spec-stats" aria-live="polite">
+  <div><span>Integer band P</span><strong id="specPRange"></strong><small>Upper endpoint excluded</small></div>
+  <div><span>Frequency band f=P/2</span><strong id="specFRange"></strong><small>Cycles per unit z</small></div>
+  <div><span>Tones recovered by FFT</span><strong id="specSurvive"></strong><small id="specCount"></small></div>
+  <div><span>Verified primes / false positives</span><strong id="specPrimeCount"></strong><small id="specCoverage"></small></div>
+ </div>
+ <div id="specStatus" class="spec-status" role="status"></div>
+ <div class="spec-chart">
+  <div class="plothead"><div class="segmented" role="group" aria-label="Spectrum axis"><button type="button" data-spec-axis="f" class="active" aria-pressed="true">Frequency f</button><button type="button" data-spec-axis="p" aria-pressed="false">Integer P</button></div><div class="spec-legend"><span class="key"><span class="dot"></span> Recovered prime</span><span class="key"><span class="dot false-tone"></span> Escaped composite</span><span class="key"><span class="dot rejected"></span> Rejected tone</span></div></div>
+  <canvas id="specPlot" role="img" aria-label="Reconstructed FFT with tones at f=P/2 or P and exact classification"></canvas>
+  <div class="spec-comb-label"><strong>Individual clock combs</strong><span>Red: rejected by this clock · teal: survives all</span></div>
+  <canvas id="combPlot" role="img" aria-label="Clock collision rows and resulting frequency mask"></canvas>
+  <div class="spec-selector"><div><label for="specSelect">Selected tone</label><output id="specSelected"></output><input id="specSelect" type="range" class="candidate-range" aria-label="Select an odd integer in the band" min="0" max="83" value="3" step="1"></div><button type="button" id="specInspect">Inspect in clocks ↗</button></div>
+ </div>
+ <div class="spec-detail"><div><span>Recovered FFT amplitude</span><strong id="specAmp"></strong></div><div><span>Rejecting clocks</span><strong id="specBlockers"></strong></div><div><span>Integer verification</span><strong id="specTruth"></strong></div></div>
+ <div class="spec-lower">
+  <div><h3>Synthesized signal in local coordinates</h3><canvas id="specWave" role="img" aria-label="Real and imaginary parts of the complex IFFT signal"></canvas><div class="spec-legend"><span class="key"><span class="dot"></span> Re</span><span class="key"><span class="dot blue"></span> Im</span></div><p id="specError" class="footnote"></p></div>
+  <div><h3 id="specTableTitle">Recovered tones</h3><div class="scrolltable"><table class="factor-table"><thead><tr><th>P</th><th>f=P/2</th><th>FFT</th><th>Verification</th></tr></thead><tbody id="specRows"></tbody></table></div></div>
+ </div>
+ <div class="spec-equation">For P=2k+1, clock b removes k ≡ (b−1)/2 (mod b).<br>Mask M(k)=∏<sub>active b</sub> (1−indicator of clock b collision).</div>
+ <p class="spec-footer"><strong>What is calculated:</strong> Combs are constructed from their exact periods; the signal is synthesized by IFFT of the joint mask and tones are recovered by FFT with frequency offset f₀=Pmin/2. The primality guarantee comes from covering every prime clock through the lower band limit (sieve), not the FFT alone. This is a reproducible reconstruction of the band model, not a claim to reproduce a missing historical script.</p>
+</section><section class="lower-panel"><h2>Geometric origin</h2><p>PrimeWalk (Paper II) gives the normalized signed residue. Clocks (Paper III) convert it to a periodic wave of frequency P/2 in z = 1/b. This laboratory combines rejection combs from several clocks to synthesize and reconstruct their frequency-domain sieve. <a class="textlink" href="../03_modular_clocks/index.en.html">See modular clocks ↗</a></p><p>The FFT of the three hyperbolic curves is a different experiment, available in <a class="textlink" href="../05_phase_synchronization/index.en.html">Paper V ↗</a>.</p></section>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper IV</span><span>Preliminary manuscript · <a class="textlink" href="../../index.en.html#papers">Other papers ↗</a></span></footer></main></body></html>

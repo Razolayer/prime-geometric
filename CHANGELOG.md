@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Edición bilingüe y Paper IV independiente
+
+- Experimento 007 separado del Paper III: nuevo Paper IV y Laboratorio IV de criba espectral por bandas naturales.
+- Los anteriores IV–X pasan a V–XI; las rutas antiguas conservan enlaces de traslado.
+- Once manuscritos completos en español e inglés, selector ES/EN en el portal y en los cinco laboratorios, textos y resultados dinámicos localizados. Se conservan fuentes históricas originales.
+- Las pruebas numéricas originales siguen siendo aplicables; el botón de inspección FFT lleva al candidato correspondiente en el Laboratorio III.
+
 ## 2026-12-17 — FFT de primos por bandas naturales
 
 - Se añade al Laboratorio III una reconstrucción del experimento 007: 24 bandas entre cuadrados de primos consecutivos, selección de relojes, peines de exclusión, síntesis IFFT y espectro FFT recuperado.

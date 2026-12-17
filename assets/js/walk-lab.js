@@ -2,14 +2,14 @@
 const M=WalkMath,$=id=>document.getElementById(id),canvas=$("walkPlot"),errorCanvas=$("walkErrorPlot");
 const ui={p:$("walkP"),view:$("wFollow"),slider:$("walkStep")};
 const S={model:null,mode:"unit",view:"branches",i:0,domain:null,drawn:null,timer:null,drag:null,geo:null};
-const fmt=x=>Number.isInteger(x)?x.toLocaleString("es-AR"):Number(x.toPrecision(6)).toLocaleString("es-AR",{maximumSignificantDigits:6});
+const fmt=x=>Number.isInteger(x)?x.toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR")):Number(x.toPrecision(6)).toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"),{maximumSignificantDigits:6});
 const states=()=>S.model[S.mode],current=()=>states()[S.i];
 const explanation={
- unit:"Movimiento histórico: si x < P, avanzar una intersección en la recta n; si x > P, avanzar por la parábola B hasta la siguiente familia impar.",
- group:"Los incrementos sucesivos de B en una recta se agrupan en un solo salto. Los extremos coinciden con estados del recorrido unitario.",
- family:"Cada estado es la primera intersección con la parábola entera Bₙ que alcanza o supera x=P. Los saltos punteados no representan arcos de la caminata original. La trayectoria unitaria en gris sirve de referencia."
+ unit:((document.documentElement.lang==="en")?"Historical motion: if x < P, advance one intersection along line n; if x > P, follow parabola B to the next odd family.":"Movimiento histórico: si x < P, avanzar una intersección en la recta n; si x > P, avanzar por la parábola B hasta la siguiente familia impar."),
+ group:((document.documentElement.lang==="en")?"Successive increments of B along a line are grouped into one jump. Endpoints coincide with states of the unit-step walk.":"Los incrementos sucesivos de B en una recta se agrupan en un solo salto. Los extremos coinciden con estados del recorrido unitario."),
+ family:((document.documentElement.lang==="en")?"Each state is the first intersection with integer parabola Bₙ that reaches or exceeds x=P. Dotted jumps are not arcs of the original walk. The gray unit-step path serves as a reference.":"Cada estado es la primera intersección con la parábola entera Bₙ que alcanza o supera x=P. Los saltos punteados no representan arcos de la caminata original. La trayectoria unitaria en gris sirve de referencia.")
 };
-function stop(){if(S.timer!==null){clearInterval(S.timer);S.timer=null;}$("wPlay").textContent="▶ Reproducir";}
+function stop(){if(S.timer!==null){clearInterval(S.timer);S.timer=null;}$("wPlay").textContent=((document.documentElement.lang==="en")?"▶ Play":"▶ Reproducir");}
 function fitBranches(){
  const a=current(),bmax=a.B+3,vertex=bmax*bmax,span=Math.max(S.model.p,vertex,a.x,4);
  const x0=-span*.075,x1=span*1.09,y=2*Math.sqrt(Math.max(1,vertex-x0))*1.03;
@@ -53,21 +53,21 @@ function refresh(){
  $("wd").textContent=(a.d>0?"+":"")+fmt(a.d);$("wd").style.color=a.d===0?"var(--accent)":a.d>0?"#ff8ea8":"var(--blue)";
  $("wLine").textContent="x = "+fmt(a.n*a.n)+" + "+fmt(a.n)+"y";
  $("wParabola").textContent="x = "+fmt(a.B*a.B)+" − y²/4";
- $("wVertex").textContent="Vértice: ("+fmt(a.B*a.B)+", 0)";
+ $("wVertex").textContent=((document.documentElement.lang==="en")?"Vertex: (":"Vértice: (")+fmt(a.B*a.B)+", 0)";
  $("wProduct").textContent=fmt(a.n)+" × "+fmt(a.n+a.y)+" = "+fmt(a.x);
  $("modeExplanation").textContent=explanation[S.mode];
  let verdict=$("walkVerdict");verdict.className="verdict";
  if(end){
-  if(a.n>1){verdict.classList.add("composite");$("walkStatus").textContent=fmt(p)+" es compuesto";$("walkHint").textContent="Colisión: "+fmt(a.n)+" × "+fmt(a.n+a.y)+" = "+fmt(p)+".";}
-  else{verdict.classList.add("prime");$("walkStatus").textContent=fmt(p)+" es primo";$("walkHint").textContent="Se alcanzó n = 1 sin colisión no trivial.";}
+  if(a.n>1){verdict.classList.add("composite");$("walkStatus").textContent=fmt(p)+((document.documentElement.lang==="en")?" is composite":" es compuesto");$("walkHint").textContent=((document.documentElement.lang==="en")?"Collision: ":"Colisión: ")+fmt(a.n)+" × "+fmt(a.n+a.y)+" = "+fmt(p)+".";}
+  else{verdict.classList.add("prime");$("walkStatus").textContent=fmt(p)+((document.documentElement.lang==="en")?" is prime":" es primo");$("walkHint").textContent=((document.documentElement.lang==="en")?"Reached n = 1 without a nontrivial collision.":"Se alcanzó n = 1 sin colisión no trivial.");}
  }else{
-  $("walkStatus").textContent="En curso";
+  $("walkStatus").textContent=((document.documentElement.lang==="en")?"In progress":"En curso");
   const next=list[S.i+1];
-  if(S.mode==="family")$("walkHint").textContent=next.n===1?"Próximo estado: límite n = 1.":"Saltar a la intersección superior de n = "+fmt(next.n)+" y B = "+fmt(next.B)+".";
-  else if(next.move==="parabola")$("walkHint").textContent="x > P: seguir la parábola B = "+fmt(a.B)+" hacia n = "+fmt(next.n)+".";
-  else $("walkHint").textContent="x < P: avanzar por la recta n = "+fmt(a.n)+"; ΔB = "+fmt(next.B-a.B)+".";
+  if(S.mode==="family")$("walkHint").textContent=next.n===1?((document.documentElement.lang==="en")?"Next state: boundary n = 1.":"Próximo estado: límite n = 1."):((document.documentElement.lang==="en")?"Jump to the upper intersection of n = ":"Saltar a la intersección superior de n = ")+fmt(next.n)+((document.documentElement.lang==="en")?" and B = ":" y B = ")+fmt(next.B)+".";
+  else if(next.move==="parabola")$("walkHint").textContent=((document.documentElement.lang==="en")?"x > P: follow parabola B = ":"x > P: seguir la parábola B = ")+fmt(a.B)+((document.documentElement.lang==="en")?" toward n = ":" hacia n = ")+fmt(next.n)+".";
+  else $("walkHint").textContent=((document.documentElement.lang==="en")?"x < P: advance along line n = ":"x < P: avanzar por la recta n = ")+fmt(a.n)+"; ΔB = "+fmt(next.B-a.B)+".";
  }
- $("stepDetail").textContent=S.mode==="family"?(a.n===1?"Límite, no evaluado":"Intersección superior"):(S.i===0?"Estado inicial":a.move==="parabola"?"Cambio de familia":"ΔB = "+fmt(a.units)+" sobre la recta");
+ $("stepDetail").textContent=S.mode==="family"?(a.n===1?((document.documentElement.lang==="en")?"Boundary, not evaluated":"Límite, no evaluado"):((document.documentElement.lang==="en")?"Upper intersection":"Intersección superior")):(S.i===0?((document.documentElement.lang==="en")?"Initial state":"Estado inicial"):a.move==="parabola"?((document.documentElement.lang==="en")?"Change family":"Cambio de familia"):"ΔB = "+fmt(a.units)+((document.documentElement.lang==="en")?" along the line":" sobre la recta"));
  renderRows();draw();drawErrors();
 }
 function renderRows(){
@@ -75,7 +75,7 @@ function renderRows(){
  $("windowLabel").textContent=fmt(lo)+"–"+fmt(hi-1);
  for(let k=lo;k<hi;k++){
   const a=list[k],tr=document.createElement("tr");tr.className="walk-row"+(k===S.i?" selected":"");
-  const first=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent=fmt(k);btn.setAttribute("aria-label","Ver estado "+k);btn.addEventListener("click",e=>{e.stopPropagation();stop();select(k);});first.append(btn);tr.append(first);
+  const first=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent=fmt(k);btn.setAttribute("aria-label",((document.documentElement.lang==="en")?"View state ":"Ver estado ")+k);btn.addEventListener("click",e=>{e.stopPropagation();stop();select(k);});first.append(btn);tr.append(first);
   for(const value of [a.n,a.B,a.x,a.y,a.d]){const td=document.createElement("td");td.textContent=fmt(value);tr.append(td);}
   tr.addEventListener("click",()=>{stop();select(k);});body.append(tr);
  }
@@ -105,7 +105,7 @@ function draw(){
  ticks(d.xmin,d.xmax,sx,v=>{ctx.strokeStyle=v===0?"#54708b":"#26394c";ctx.beginPath();ctx.moveTo(X(v),m.t);ctx.lineTo(X(v),h-m.b);ctx.stroke();ctx.fillStyle="#9db3c8";ctx.textAlign="center";ctx.fillText(fmt(v),X(v),h-m.b+17);});
  ticks(d.ymin,d.ymax,sy,v=>{ctx.strokeStyle=v===0?"#8198ad":"#26394c";ctx.beginPath();ctx.moveTo(m.l,Y(v));ctx.lineTo(w-m.r,Y(v));ctx.stroke();ctx.fillStyle="#9db3c8";ctx.textAlign="right";ctx.fillText(fmt(v),m.l-8,Y(v)+3);});
  if(d.ymin<=0&&d.ymax>=0){ctx.strokeStyle="#69869f";ctx.beginPath();ctx.moveTo(m.l,Y(0));ctx.lineTo(w-m.r,Y(0));ctx.stroke();}
- ctx.strokeStyle="#435f78";ctx.strokeRect(m.l,m.t,pw,ph);ctx.fillStyle="#b8ccdc";ctx.textAlign="left";ctx.fillText("y",m.l-19,m.t-9);ctx.textAlign="right";ctx.fillText("x",w-m.r,h-9);ctx.textAlign="left";ctx.fillText($("wEqual").checked?"Escala geométrica 1:1":"Ejes ajustados por separado",m.l,h-9);
+ ctx.strokeStyle="#435f78";ctx.strokeRect(m.l,m.t,pw,ph);ctx.fillStyle="#b8ccdc";ctx.textAlign="left";ctx.fillText("y",m.l-19,m.t-9);ctx.textAlign="right";ctx.fillText("x",w-m.r,h-9);ctx.textAlign="left";ctx.fillText($("wEqual").checked?((document.documentElement.lang==="en")?"1:1 geometric scale":"Escala geométrica 1:1"):((document.documentElement.lang==="en")?"Axes fitted separately":"Ejes ajustados por separado"),m.l,h-9);
  ctx.save();ctx.beginPath();ctx.rect(m.l,m.t,pw,ph);ctx.clip();
  const a=current(),p=S.model.p,showNeighbors=$("wFamilies").checked;
  function label(x,y,s,color,opts={}){
@@ -136,7 +136,7 @@ function draw(){
  if($("wVertices").checked){
   let last=-Infinity;
   for(const b of bs)if(b!==a.B&&visible(b*b,0)){mark(b*b,0,3.1,"#f1bc76bf");const px=X(b*b);if(px-last>45&&(px<X(a.B*a.B)-50||px>X(a.B*a.B)+132)){label(b*b,0,"B="+fmt(b),"#e2b67d",{dx:-13,dy:d.ymin<0?18:-9});last=px;}}
-  mark(a.B*a.B,0,5.8,"#ffd28d","#0a1521");label(a.B*a.B,0,"B="+fmt(a.B)+" · vértice","#ffd28d",{bold:true,dx:9,dy:d.ymin<0?19:-19});
+  mark(a.B*a.B,0,5.8,"#ffd28d","#0a1521");label(a.B*a.B,0,"B="+fmt(a.B)+((document.documentElement.lang==="en")?" · vertex":" · vértice"),"#ffd28d",{bold:true,dx:9,dy:d.ymin<0?19:-19});
  }
  function trace(list,end,color,width,dashed=false,direct=false){
   if(end<1||!list.length)return;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.setLineDash(dashed?[5,4]:[]);ctx.beginPath();ctx.moveTo(X(list[0].x),Y(list[0].y));
@@ -159,7 +159,7 @@ function draw(){
  mark(a.x,a.y,10,"#edf5ff2b");mark(a.x,a.y,5.6,a.d===0&&a.n>1?"#ffd28d":"#f3f8ff","#0b1521");
  label(a.x,a.y,"("+fmt(a.x)+", "+fmt(a.y)+")","#f3f8ff",{bold:true,dx:11,dy:-12});
  if(p>=d.xmin&&p<=d.xmax){ctx.font="bold 11px Consolas,monospace";ctx.fillStyle="#ff9ab8";ctx.textAlign="left";ctx.fillText("P = "+fmt(p),Math.min(w-m.r-60,Math.max(m.l+3,X(p)+6)),m.t+14);}
- if(d.ymin<0&&d.ymax>=0){ctx.fillStyle="#0b1521ec";ctx.fillRect(m.l+3,h-m.b-22,Math.min(pw-8,315),19);ctx.fillStyle="#92a5ba";ctx.font="11px Consolas,monospace";ctx.textAlign="left";ctx.fillText("y < 0 · rama espejo, no recorrida",m.l+6,h-m.b-8);}
+ if(d.ymin<0&&d.ymax>=0){ctx.fillStyle="#0b1521ec";ctx.fillRect(m.l+3,h-m.b-22,Math.min(pw-8,315),19);ctx.fillStyle="#92a5ba";ctx.font="11px Consolas,monospace";ctx.textAlign="left";ctx.fillText(((document.documentElement.lang==="en")?"y < 0 · mirrored branch, not walked":"y < 0 · rama espejo, no recorrida"),m.l+6,h-m.b-8);}
  ctx.restore();
 }
 function drawErrors(){
@@ -178,7 +178,7 @@ document.querySelectorAll("[data-mode]").forEach(btn=>btn.addEventListener("clic
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{S.view=btn.dataset.view;document.querySelectorAll("[data-view]").forEach(other=>{const on=other===btn;other.classList.toggle("active",on);other.setAttribute("aria-pressed",String(on));});$("wFollow").checked=true;fit();draw();}));
 $("wFirst").addEventListener("click",()=>{stop();select(0);});$("wLast").addEventListener("click",()=>{stop();select(states().length-1);});$("wPrev").addEventListener("click",()=>{stop();select(S.i-1);});$("wNext").addEventListener("click",()=>{stop();select(S.i+1);});
 ui.slider.addEventListener("input",()=>{stop();select(Number(ui.slider.value));});
-$("wPlay").addEventListener("click",()=>{if(S.timer!==null){stop();return;}if(S.i===states().length-1)select(0);$("wPlay").textContent="■ Detener";S.timer=setInterval(()=>{if(S.i<states().length-1)select(S.i+1);if(S.i===states().length-1)stop();},Number($("walkSpeed").value));});
+$("wPlay").addEventListener("click",()=>{if(S.timer!==null){stop();return;}if(S.i===states().length-1)select(0);$("wPlay").textContent=((document.documentElement.lang==="en")?"■ Stop":"■ Detener");S.timer=setInterval(()=>{if(S.i<states().length-1)select(S.i+1);if(S.i===states().length-1)stop();},Number($("walkSpeed").value));});
 $("walkSpeed").addEventListener("change",()=>{if(S.timer!==null){stop();$("wPlay").click();}});
 $("wZoomIn").addEventListener("click",()=>zoom(.7));$("wZoomOut").addEventListener("click",()=>zoom(1.42));$("wFit").addEventListener("click",()=>{$("wFollow").checked=true;fit();draw();});$("wCenter").addEventListener("click",center);
 for(const id of ["wFamilies","wVertices","wTrace","wEqual"])$(id).addEventListener("change",draw);

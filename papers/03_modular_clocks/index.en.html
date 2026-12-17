@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="PRIME Geometric odd clocks, signed residues, bands and reciprocal frequency.">
+<title>Paper III · Modular clocks | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<link rel="stylesheet" href="../../assets/css/clocks.css">
+<script src="../../assets/js/clock-math.js" defer></script>
+<script src="../../assets/js/clock-lab.js" defer></script>
+<script src="../../assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../index.en.html"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a><nav class="toplinks"><a href="../../index.en.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Language / Idioma"><a href="index.html" lang="es">ES</a><a href="index.en.html" lang="en" aria-current="page">EN</a></span></nav></header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Breadcrumb"><a href="../../index.en.html">Laboratories</a><span> / </span><span>Paper III</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper III · Geometry laboratory</p><h1>Modular clocks</h1><p>Observe collisions, signed residues and frequency in reciprocal space.</p></div><div class="actions"><a class="btn primary" href="../04_spectral_sieve/index.en.html#fft-bandas">Natural-band FFT ↓</a><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/03_modular_clocks/README.en.md">Read manuscript ↗</a></div></section>
+<section class="lab-controls" aria-label="Clock parameters">
+<form id="clockForm" class="field" novalidate><label for="clockP">Odd integer P (3–99,999)</label><div class="actions"><input class="numberinput" id="clockP" type="number" min="3" max="99999" step="2" value="907" required><button class="primary" type="submit">Apply</button></div><p class="error" id="clockError" role="alert" hidden>Enter an odd integer between 3 and 99,999.</p></form>
+<div class="field"><span class="field-label">Examples</span><div class="presets"><button type="button" data-p="7">7</button><button type="button" data-p="49">49</button><button type="button" data-p="91">91</button><button type="button" data-p="907">907</button><button type="button" data-p="1807">1807</button><button type="button" data-p="2707">2707</button></div></div>
+<div class="field"><span class="field-label">Advance P through the clocks</span><div class="actions"><button id="pPrev" type="button">−2</button><button id="pPlay" type="button">▶ Animate</button><button id="pNext" type="button">+2</button></div></div>
+</section>
+
+<div class="clock-stats" aria-live="polite">
+ <div><span>Result from divisors up to √P</span><strong id="cVerdict"></strong><small id="cVerdictDetail"></small></div>
+ <div><span>Candidate clocks</span><strong id="cCount"></strong><small id="cBound"></small></div>
+ <div><span>Reciprocal frequency f</span><strong id="cFrequency"></strong><small id="cPeriod"></small></div>
+</div>
+<div class="lab-layout">
+ <section class="plot-panel">
+  <div class="plothead"><div class="segmented" role="group" aria-label="Horizontal axis"><button type="button" data-axis="b" aria-pressed="true" class="active">Candidate b</button><button type="button" data-axis="z" aria-pressed="false">Reciprocal z = 1/b</button></div><div class="plot-tools"><button type="button" id="cZoomIn" aria-label="Zoom into clock">＋</button><button type="button" id="cZoomOut" aria-label="Zoom out">−</button><button type="button" id="cFit">Fit view</button></div></div>
+  <div class="clock-options"><label><input type="checkbox" id="cSignal" checked> Continuous signal</label><label><input type="checkbox" id="cBands" checked> Bands |R| = 2, 4, 6, 8</label><label for="cRange">Explore</label><select id="cRange"><option value="root">Up to √P</option><option value="99">Up to 99</option><option value="299">Up to 299</option><option value="999">Up to 999</option></select></div>
+  <div class="clock-plot"><canvas id="clockPlot" role="img" aria-label="Height W of odd clocks, fixed-residue bands and continuous signal">Clock heights are listed in the table.</canvas></div>
+  <div class="plot-note"><div class="legend"><span class="key"><span class="dot"></span> Integer clock</span><span class="key"><span class="dot gold"></span> Exact collision</span><span class="key">Bands |R|:</span><span class="key"><span class="dot" style="background:#7aa7ff;box-shadow:none"></span> 2</span><span class="key"><span class="dot" style="background:#648ae0;box-shadow:none"></span> 4</span><span class="key"><span class="dot" style="background:#957bde;box-shadow:none"></span> 6</span><span class="key"><span class="dot" style="background:#b68be4;box-shadow:none"></span> 8</span><span class="key"><span class="dot gray"></span> Continuous signal</span></div><span>Click: select clock · +/−: centered zoom</span></div>
+  <p id="plotStatus" class="clock-notice"></p>
+  <div class="signed-panel"><div class="plothead"><strong>Signed residue R / b</strong><span class="muted">The sign that height W does not retain</span></div><canvas id="signedPlot" role="img" aria-label="Normalized signed clock residue">Signed residues in the table.</canvas></div>
+ </section>
+ <aside class="side-panel clock-side">
+  <div class="candidate-value"><div><h2>Selected clock</h2><span class="muted">odd b</span></div><output id="cSelected">7</output></div>
+  <input type="range" id="cSelect" min="3" max="29" step="2" value="7" class="candidate-range" aria-label="Select odd clock">
+  <div class="clock-dial"><canvas id="clockDial" role="img" aria-label="Circular signed-phase clock, with collision at twelve o&#x27;clock">Selected geometric clock.</canvas></div>
+  <div class="clock-readout"><div><small>Residue R</small><strong id="cR"></strong></div><div><small>Height W</small><strong id="cW"></strong></div><div><small>Phase modulo b²</small><strong id="cFine"></strong></div><div><small>Period in P</small><strong id="cLocalPeriod"></strong></div></div>
+  <div id="cHitBox" class="verdict"><h3 id="cHit"></h3><p id="cHitHint"></p></div>
+  <div class="equation">R = (P mod 2b) − b<br>W = cos²(πR / 2b)<br>θ = πR / b</div>
+ </aside>
+</div>
+
+<section class="lower-panel" id="fft-bandas"><h2>Prime FFT by natural bands</h2><p>This experiment now has its own manuscript and laboratory.</p><a class="btn primary" href="../04_spectral_sieve/index.en.html#fft-bandas">Open Paper IV · Spectral sieve →</a></section>
+
+<section class="lower-panel cycle-panel">
+ <div class="head"><div><h2>Clock period: advance P by two</h2><p>A cycle of b steps. The vertical line marks the current P; gold points are exact coincidences.</p></div><button type="button" id="cRepeat">Next cycle (+2b)</button></div>
+ <canvas id="cyclePlot" role="img" aria-label="One period of the selected clock as P varies">The selected clock period is shown above.</canvas>
+</section>
+
+<section class="lower-panel signature-panel">
+ <div class="head"><div><h2>Joint signature of several clocks</h2><p>Compare the minimum period with the fine phase modulo b² (includes modulo 4).</p></div></div>
+ <div class="signature-options" role="group" aria-label="Signature clocks">
+  <label><input type="checkbox" data-clock="3" checked> 3</label><label><input type="checkbox" data-clock="5" checked> 5</label><label><input type="checkbox" data-clock="7"> 7</label><label><input type="checkbox" data-clock="11"> 11</label><label><input type="checkbox" data-clock="13"> 13</label>
+ </div>
+ <div class="signature-stats"><div><span>Signed signature · period in P</span><strong id="sPeriod"></strong></div><div><span>Period in odd steps</span><strong id="sSteps"></strong></div><div><span>Fine signature · period in P</span><strong id="sFine"></strong></div></div>
+ <div id="signatureDials" class="signature-dials"></div>
+ <div class="actions"><button id="sStep" type="button">Advance signed period</button><button id="sFineStep" type="button">Advance fine period</button></div>
+ <div class="scrolltable"><table class="factor-table"><thead id="signatureHead"></thead><tbody id="signatureRows"></tbody></table></div>
+ <p id="signatureNote" class="footnote"></p>
+</section>
+<div class="lower-grid">
+ <section class="lower-panel"><div class="head"><h2>Clocks in view</h2><button type="button" id="cExport">Export CSV ↓</button></div><div class="scrolltable"><table class="factor-table clock-table"><thead><tr><th>b</th><th>R</th><th>R/b</th><th>W</th><th>Impact</th></tr></thead><tbody id="cRows"></tbody></table></div></section>
+ <section class="lower-panel"><h2>From PrimeWalk to clocks</h2><div class="math-line">R / b = y* − y₀</div><p>On the line x=b²+by, the intersection x=P has y*=P/b−b. Subtracting the even ordinate y₀ of the nearest vertex gives the normalized signed residue. The clock converts that vertical distance into W=cos²(πR/(2b)). <a class="textlink" href="../02_geometric_walk/index.en.html">PrimeWalk laboratory ↗</a></p><h2>The geometry of peaks</h2><div class="math-line">W(1/z) = ½ − ½ cos(πPz)</div><p>The coordinate z = 1/b turns the signal into a sinusoid of frequency P/2. Its maxima are at z = (2j+1)/P. Only exact coincidences with the reciprocal of an odd integer candidate b count.</p><div class="math-line">W = 1 ⇔ R = 0 ⇔ b divides P</div><p>For odd P and odd b, height does not distinguish R and −R. Fixed-residue bands are plotted separately. Certification checks only nontrivial divisors up to √P using integer residues; the continuous signal and phases are visualizations, not an FFT proof.</p></section>
+</div>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper III</span><span>Preliminary manuscript · <a class="textlink" href="../../index.en.html#papers">Other papers ↗</a></span></footer>
+</main>
+</body>
+</html>
+
+

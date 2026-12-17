@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Gray, blue and orange hyperbolic phase synchronization curves, interactive window and real FFT.">
+<title>Paper V · Phase synchronization | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css"><link rel="stylesheet" href="../../assets/css/phase.css">
+<script src="../../assets/js/phase-math.js" defer></script><script src="../../assets/js/phase-lab.js" defer></script>
+<script src="../../assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../index.en.html"><span class="mark">π</span><span>PRIME <span>Geometric</span></span></a><nav class="toplinks"><a href="../../index.en.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Language / Idioma"><a href="index.html" lang="es">ES</a><a href="index.en.html" lang="en" aria-current="page">EN</a></span></nav></header>
+<main class="wrap">
+<nav class="breadcrumb"><a href="../../index.en.html">Laboratories</a><span> / </span><span>Paper V</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper V · Geometry laboratory</p><h1>Phase synchronization</h1><p>Explore the three hyperbolic curves, their coincidences and frequency spectrum.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/05_phase_synchronization/README.en.md">Read manuscript ↗</a></section>
+<section class="lab-controls">
+<form id="phaseForm" class="field" novalidate><label for="phaseP">Odd base P (11–99,999)</label><div class="actions"><input class="numberinput" id="phaseP" type="number" min="11" max="99999" step="2" value="93"><button type="submit" class="primary">Apply</button></div><p id="phaseError" class="error" role="alert" hidden>Enter an odd integer between 11 and 99,999.</p></form>
+<div class="field"><label for="phaseD">Offset D</label><select id="phaseD"><option value="0">0</option><option selected value="2">2</option><option value="4">4</option></select></div>
+<div class="field"><span class="field-label">Examples (base P)</span><div class="presets"><button data-p="91">91</button><button data-p="93">93</button><button data-p="97">97</button><button data-p="121">121</button><button data-p="907">907</button><button data-p="909">909</button><button data-p="1809">1809</button></div></div>
+</section>
+<div class="phase-stats" aria-live="polite">
+ <div><span>Gray curve base · P</span><strong id="baseP"></strong><small id="baseStatus"></small></div>
+ <div><span>Orange candidate · N=P−D</span><strong id="targetN" class="orange-text"></strong><small id="targetStatus"></small></div>
+ <div><span>Nontrivial domain by symmetry</span><strong id="domainU"></strong><small>3 ≤ u ≤ √P · v=P/u</small></div>
+</div>
+<section class="plot-panel phase-main">
+ <div class="plothead">
+  <div class="segmented" role="group" aria-label="Plot coordinate"><button data-axis="u" type="button" class="active" aria-pressed="true">Smaller factor u</button><button data-axis="t" type="button" aria-pressed="false">Logarithmic |t|</button></div>
+  <div class="plot-tools"><button id="phaseZoom" type="button">＋ Center point</button><button id="phaseUnzoom" type="button">− Zoom out</button><button id="phaseFull" type="button">Full window</button></div>
+ </div>
+ <div class="phase-window">
+  <form id="windowForm" novalidate><label for="umin">Minimum u</label><input id="umin" type="number" min="3" step="any" value="3" required><label for="umax">Maximum u</label><input id="umax" type="number" min="3" step="any" required><button type="submit">Apply window</button></form>
+  <div class="actions"><button id="window35" type="button">[3, 5]</button><button id="window355" type="button">[3, 5,5]</button><button id="windowNear" type="button">Near √P</button></div>
+  <p id="windowError" class="error" hidden role="alert">The window must satisfy 3 ≤ u min &lt; u max ≤ √P.</p>
+ </div>
+ <div class="phase-legend" role="group" aria-label="Visible curves">
+  <label><input type="checkbox" data-series="F" checked><span class="swatch gray"></span> Gray · F</label><label><input type="checkbox" data-series="B" checked><span class="swatch blue"></span> Blue · B</label><label><input type="checkbox" data-series="G" checked><span class="swatch orange"></span> Orange · G</label><label><input type="checkbox" data-series="slow"><span class="swatch teal"></span> S₋</label><label><input type="checkbox" data-series="fast"><span class="swatch pink"></span> S₊</label>
+  <label><input type="checkbox" id="showClocks" checked><span class="swatch clock-dot"></span> Clock samples (odd u)</label><label><input type="checkbox" id="showFactors" checked><span class="swatch gold"></span> Exact factors of P</label>
+ </div>
+ <canvas id="phasePlot" role="img" aria-label="Gray, blue and orange curves of Paper V">Values of the three curves in the selected-point panel.</canvas>
+ <div class="plot-note"><span id="phaseWindowLabel"></span><span>Click: select · zoom centered on point</span></div>
+ <div class="phase-selector">
+  <div><label for="pointRange">Selected point</label><output id="pointX"></output></div>
+  <input id="pointRange" type="range" min="0" max="2048" step="1" value="0" class="candidate-range">
+ </div>
+</section>
+
+<section class="phase-readout" aria-label="Selected-point values">
+ <div><span>u · v</span><strong id="pointUV"></strong><small id="pointT"></small></div>
+ <div><span>Gray · F</span><strong id="pointF" class="gray-text"></strong><small>phase product</small></div>
+ <div><span>Blue · B</span><strong id="pointB" class="blue-text"></strong><small>stationary envelope</small></div>
+ <div><span>Orange · G</span><strong id="pointG" class="orange-text"></strong><small id="pointW"></small></div>
+ <div><span>Separation of the three heights</span><strong id="pointGap"></strong><small id="pointDeriv"></small></div>
+ <div><span>Corrected branch (u−A, v−C)</span><strong id="pointCorrected"></strong><small id="pointProduct"></small></div>
+</section>
+
+<section class="lower-panel fft-panel">
+ <div class="head"><div><h2>Interactive FFT</h2><p>Discrete transform of uniform samples in the selected window and coordinate.</p></div><button id="exportFFT" type="button">Spectrum CSV ↓</button></div>
+ <div class="fft-controls">
+  <div class="field"><label for="fftSignal">Signal to transform</label><select id="fftSignal"><option value="F">Gray · F</option><option value="B">Blue · B</option><option value="G">Orange · G</option><option value="slow">Phase S₋</option><option value="fast">Phase S₊</option><option value="FB">Gray − blue</option><option value="BG">Blue − orange</option></select></div>
+  <div class="field"><label for="fftN">Samples</label><select id="fftN"><option>512</option><option>1024</option><option selected>2048</option><option>4096</option><option>8192</option></select></div>
+  <div class="field"><label for="fftWindow">Spectral window</label><select id="fftWindow"><option value="hann">Hann</option><option value="rect">Rectangular</option></select></div>
+  <div class="field"><label for="fftScale">Vertical scale</label><select id="fftScale"><option value="amp">Amplitude</option><option value="db">dB (amplitude)</option></select></div>
+  <label class="fft-dc"><input type="checkbox" id="fftDC" checked> Remove mean before FFT</label><label class="fft-dc"><input type="checkbox" id="fftOverlay"> Overlay FFT of F, B and G</label>
+ </div>
+ <div class="fft-stats"><div><span>Dominant peak (excluding DC)</span><strong id="fftDominant"></strong></div><div><span>Resolution Δf</span><strong id="fftDf"></strong></div><div><span>Nyquist</span><strong id="fftNyquist"></strong></div><div><span>Signal mean</span><strong id="fftMean"></strong></div></div>
+ <div class="fft-tools"><div class="actions"><button id="fftCenter" type="button">View dominant peak</button><button id="fftAll" type="button">Full spectrum</button><button id="fftIn" type="button">＋</button><button id="fftOut" type="button">−</button></div><span id="fftSelected" class="mono"></span></div>
+ <canvas id="fftPlot" role="img" aria-label="Amplitude FFT spectrum of the selected signal">FFT peaks are listed in the table.</canvas>
+ <div class="plot-note"><span id="fftSampling"></span><span>Single-sided FFT · amplitude corrected for coherent window gain · not PSD</span></div>
+ <p id="fftWarning" class="sampling-warning"></p>
+ <div class="fft-lower"><div><h3>Signal sent to FFT</h3><canvas id="fftWave" role="img" aria-label="Original signal and signal after mean removal and windowing">Signal in the window.</canvas><p class="footnote"><span class="key"><span class="swatch gray"></span> Original</span> · <span class="key"><span class="swatch teal"></span> Prepared for FFT</span></p></div><div><h3>Local spectral peaks</h3><table class="factor-table"><thead><tr><th>Bin</th><th>Frequency</th><th>Amplitude</th></tr></thead><tbody id="fftPeaks"></tbody></table></div></div>
+</section>
+
+<div class="lower-grid phase-extras">
+ <section class="lower-panel"><div class="head"><div><h2>Interior maxima of the gray curve</h2><p>Ordered by separation F, B and G. Click to inspect.</p></div><button id="peakRefresh" type="button">Search</button></div><div class="scrolltable"><table class="factor-table"><thead><tr><th>u</th><th>F</th><th>Gap</th></tr></thead><tbody id="curvePeaks"></tbody></table></div><p id="curvePeakNote" class="footnote">Numerical search in the window: excludes endpoints and does not certify exact coincidences.</p></section>
+ <section class="lower-panel"><div class="head"><h2>Equations of the three curves</h2><button id="exportCurves" type="button">Curves CSV ↓</button></div>
+  <div class="phase-equation gray-text">F = sin²(πu/2) sin²(πv/2)</div><div class="phase-equation blue-text">B = a²/[a+q(1−a)], a=sin²(πu/2), q=u⁴/P²</div><div class="phase-equation orange-text">G = 1/[(1+(w/u)²)(1+(w/v)²)]</div>
+  <p><strong>From PrimeWalk to gray:</strong> for odd u=b, phase S₋ is 1 and F(b)=W(b). The teal points are the clocks of the odd lines; gray extends those points to the continuum. <a class="textlink" href="../03_modular_clocks/index.en.html">See clocks ↗</a></p><p>Solve w ≥ 0 for D=vA+uC−AC, with A=(2/π)atan(w/u) and C=(2/π)atan(w/v). The corrected factors satisfy (u−A)(v−C)=P−D by construction; an integer product does not imply integer factors.</p>
+  <p>The triple coincidence, tentatively called Lugones' Law, remains a hypothesis. The spectrum depends on the signal, window, horizontal scale and sampling: it does not certify primality.</p>
+ </section>
+</div>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper V</span><span>Preliminary manuscript · <a class="textlink" href="../../index.en.html#papers">Other papers ↗</a></span></footer>
+</main>
+</body>
+</html>

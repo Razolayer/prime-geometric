@@ -1,5 +1,7 @@
 # Paper I — Colisiones enteras y factorización geométrica
 
+[Español](README.md) · [English](README.en.md)
+
 **Ariel Lugones (Razolayer) · PRIME Geometric**  
 Manuscrito de trabajo, consolidación 0.3 · 13 de diciembre de 2026 · No revisado por pares.
 
@@ -56,3 +58,4 @@ En el plano de factores, la hipérbola $bc=P$ contiene infinitos puntos reales. 
 ## Registro de procedencia
 
 Las primeras conversaciones recuperadas del 1 de abril de 2023 planteaban las ecuaciones $y=x/b-b$ y $y^2=A^2-4x$. El repositorio [Integer Collision Method](https://github.com/Razolayer/razolayer-integer-collision-method) conserva la compresión de mayo de 2026 y la constante de desplazamiento visual C. Es importante distinguir el rango original de las variables de los rangos corregidos en esta derivación. La identidad de Fermat es clásica; no se atribuye al proyecto su descubrimiento.
+

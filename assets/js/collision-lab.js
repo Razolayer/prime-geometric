@@ -5,12 +5,12 @@ const state={p:91,odd:true,view:"factors",equal:true,list:[],pairs:[],idx:0,doma
 const canvas=elements.plot,ctx=canvas.getContext("2d");
 const colors={bg:"#0c1622",grid:"#26374a",minor:"#1c2a3a",axis:"#6d879f",text:"#9fb4c7",curve:"#56dcca",hit:"#f1bc76",candidate:"#7aa7ff",selected:"#dcecff"};
 let geometry=null;
-const formatNumber=x=>Number.isInteger(x)?x.toLocaleString("es-AR"):x.toLocaleString("es-AR",{maximumSignificantDigits:7});
+const formatNumber=x=>Number.isInteger(x)?x.toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR")):x.toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"),{maximumSignificantDigits:7});
 const exact=q=>q.d===1?formatNumber(q.n):M.fmt(q)+" ≈ "+formatNumber(q.value);
 const fmt=M.fmt;
 const current=()=>M.inspect(state.p,state.list[state.idx],state.odd);
 const point=(b,c)=>M.inView(b,c,state.view);
-function stopScan(){if(state.scan!==null){clearInterval(state.scan);state.scan=null;}$("scanButton").textContent="▶ Recorrer";}
+function stopScan(){if(state.scan!==null){clearInterval(state.scan);state.scan=null;}$("scanButton").textContent=((document.documentElement.lang==="en")?"▶ Scan":"▶ Recorrer");}
 function setNumber(n){if(!M.valid(n)){$("numberError").hidden=false;return;}stopScan();$("numberError").hidden=true;state.p=n;elements.n.value=n;
   elements.grid.options[0].disabled=n%2===0;if(n%2===0)elements.grid.value="all";else if(state.odd===false&&elements.grid.dataset.manual!=="true")elements.grid.value="odd";
   state.odd=elements.grid.value==="odd";state.list=M.candidates(n,state.odd);state.pairs=M.pairs(n);const interior=state.pairs.filter(a=>a.nontrivial);const pick=interior[interior.length-1]?.b??state.list[state.list.length-1];state.idx=Math.max(0,state.list.indexOf(pick));state.domain=null;refresh(true);
@@ -42,18 +42,18 @@ function refresh(autopan=false){
   $("candidateOutput").value=String(a.b);$("candidateOutput").textContent=formatNumber(a.b);elements.slider.max=String(state.list.length-1);elements.slider.value=String(state.idx);elements.slider.disabled=state.list.length===1;
   $("rangeStart").textContent="1";$("rangeEnd").textContent=formatNumber(state.list.at(-1));$("prevCandidate").disabled=state.idx===0;$("nextCandidate").disabled=state.idx===state.list.length-1;$("scanButton").disabled=state.list.length===1;
   $("valB").textContent=formatNumber(a.b);$("valC").textContent=exact(a.c);$("valRemainder").textContent=formatNumber(a.rem);$("valNearest").textContent=formatNumber(a.nearest);$("valDistance").textContent=exact(a.distance);$("valFermatB").textContent=exact(a.B);$("valH").textContent=exact(a.h);
-  $("valHit").textContent=a.hit?(a.nontrivial?"Sí · no trivial":"Sí · trivial"):"No";$("valHit").className=a.hit?"yes":"no";
-  $("identity").textContent=a.hit?`${a.b} × ${fmt(a.c)} = ${state.p} · (${fmt(a.B)})² − (${fmt(a.h)})² = ${state.p}`:`b × c = ${state.p}; b × c₀ = ${a.b*a.nearest}. Diferencia de producto: ${state.p-a.b*a.nearest}.`;
-  $("verdict").className="verdict "+(interior.length?"composite":"prime");$("verdictTitle").textContent=interior.length?`${formatNumber(state.p)} es compuesto`:`${formatNumber(state.p)} es primo`; $("verdictDetail").textContent=interior.length?`${interior.length} par(es) no trivial(es) de factores. ${interior[0].b} × ${fmt(interior[0].c)} = ${state.p}.`:"No hay impactos no triviales en el recorrido completo.";
-  $("factorSummary").textContent=`${state.pairs.length} par(es) ordenados b ≤ c, incluyendo (1, P).`;
-  $("fermatNote").textContent=state.odd?"Para P impar y b,c impares, B y h pertenecen a la retícula entera.":"En la retícula completa B y h pueden ser semienteros; solo son impactos válidos si B − h y B + h son enteros positivos.";
+  $("valHit").textContent=a.hit?(a.nontrivial?((document.documentElement.lang==="en")?"Yes · nontrivial":"Sí · no trivial"):((document.documentElement.lang==="en")?"Yes · trivial":"Sí · trivial")):"No";$("valHit").className=a.hit?"yes":"no";
+  $("identity").textContent=a.hit?`${a.b} × ${fmt(a.c)} = ${state.p} · (${fmt(a.B)})² − (${fmt(a.h)})² = ${state.p}`:((document.documentElement.lang==="en")?`b × c = ${state.p}; b × c₀ = ${a.b*a.nearest}. Product difference: ${state.p-a.b*a.nearest}.`:`b × c = ${state.p}; b × c₀ = ${a.b*a.nearest}. Diferencia de producto: ${state.p-a.b*a.nearest}.`);
+  $("verdict").className="verdict "+(interior.length?"composite":"prime");$("verdictTitle").textContent=interior.length?((document.documentElement.lang==="en")?`${formatNumber(state.p)} is composite`:`${formatNumber(state.p)} es compuesto`):((document.documentElement.lang==="en")?`${formatNumber(state.p)} is prime`:`${formatNumber(state.p)} es primo`); $("verdictDetail").textContent=interior.length?((document.documentElement.lang==="en")?`${interior.length} nontrivial factor pair(s). ${interior[0].b} × ${fmt(interior[0].c)} = ${state.p}.`:`${interior.length} par(es) no trivial(es) de factores. ${interior[0].b} × ${fmt(interior[0].c)} = ${state.p}.`):((document.documentElement.lang==="en")?"There are no nontrivial impacts in the complete walk.":"No hay impactos no triviales en el recorrido completo.");
+  $("factorSummary").textContent=((document.documentElement.lang==="en")?`${state.pairs.length} ordered pair(s) b ≤ c, including (1, P).`:`${state.pairs.length} par(es) ordenados b ≤ c, incluyendo (1, P).`);
+  $("fermatNote").textContent=state.odd?((document.documentElement.lang==="en")?"For odd P and odd b,c, B and h belong to the integer lattice.":"Para P impar y b,c impares, B y h pertenecen a la retícula entera."):((document.documentElement.lang==="en")?"In the full lattice B and h may be half-integers; impacts are valid only when B − h and B + h are positive integers.":"En la retícula completa B y h pueden ser semienteros; solo son impactos válidos si B − h y B + h son enteros positivos.");
   renderRows();draw();
 }
 function renderRows(){
  const root=$("factorRows");root.replaceChildren();
  for(const a of state.pairs){const tr=document.createElement("tr");tr.dataset.b=String(a.b);if(a.b===state.list[state.idx])tr.className="selected";
-   for(const item of [a.nontrivial?"No trivial":"Trivial",fmt(M.frac(a.b)),fmt(a.c),fmt(a.B),fmt(a.h)]){const td=document.createElement("td");td.textContent=item;tr.append(td);}
-   const last=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent="Ver";btn.setAttribute("aria-label",`Ver impacto ${a.b}, ${fmt(a.c)}`);btn.addEventListener("click",e=>{e.stopPropagation();stopScan();setCandidate(nearestIndex(a.b));});last.append(btn);tr.append(last);tr.addEventListener("click",()=>{stopScan();setCandidate(nearestIndex(a.b));});root.append(tr);
+   for(const item of [a.nontrivial?((document.documentElement.lang==="en")?"Nontrivial":"No trivial"):"Trivial",fmt(M.frac(a.b)),fmt(a.c),fmt(a.B),fmt(a.h)]){const td=document.createElement("td");td.textContent=item;tr.append(td);}
+   const last=document.createElement("td"),btn=document.createElement("button");btn.type="button";btn.textContent=((document.documentElement.lang==="en")?"View":"Ver");btn.setAttribute("aria-label",((document.documentElement.lang==="en")?`View impact ${a.b}, ${fmt(a.c)}`:`Ver impacto ${a.b}, ${fmt(a.c)}`));btn.addEventListener("click",e=>{e.stopPropagation();stopScan();setCandidate(nearestIndex(a.b));});last.append(btn);tr.append(last);tr.addEventListener("click",()=>{stopScan();setCandidate(nearestIndex(a.b));});root.append(tr);
  }
 }
 function gridStep(span,pixelLength,idealStep){
@@ -85,7 +85,7 @@ function draw(){
  grid(d.xmin,d.xmax,sx,offset,v=>{const x=X(v);ctx.strokeStyle=colors.grid;ctx.beginPath();ctx.moveTo(x,m.t);ctx.lineTo(x,h-m.b);ctx.stroke();ctx.fillStyle=colors.text;ctx.textAlign="center";ctx.fillText(formatNumber(v),x,h-m.b+17);});
  grid(d.ymin,d.ymax,sy,offset,v=>{const y=Y(v);ctx.strokeStyle=colors.grid;ctx.beginPath();ctx.moveTo(m.l,y);ctx.lineTo(w-m.r,y);ctx.stroke();ctx.fillStyle=colors.text;ctx.textAlign="right";ctx.fillText(formatNumber(v),m.l-8,y+3);});
  ctx.strokeStyle=colors.axis;ctx.strokeRect(m.l,m.t,pw,ph);ctx.fillStyle=colors.text;ctx.textAlign="left";ctx.font="bold 12px Consolas, monospace";ctx.fillText(factor?"c":"h",m.l-22,m.t-8);ctx.textAlign="right";ctx.fillText(factor?"b":"B",w-m.r,h-10);
- ctx.font="10px Consolas, monospace";ctx.textAlign="left";ctx.fillText((sx>lattice||sy>lattice)?"Malla agrupada · paso "+formatNumber(sx)+" × "+formatNumber(sy):"Malla de paso "+formatNumber(lattice)+(factor&&state.odd?" (impares)":""),m.l,h-10);
+ ctx.font="10px Consolas, monospace";ctx.textAlign="left";ctx.fillText((sx>lattice||sy>lattice)?((document.documentElement.lang==="en")?"Grouped grid · step ":"Malla agrupada · paso ")+formatNumber(sx)+" × "+formatNumber(sy):((document.documentElement.lang==="en")?"Grid step ":"Malla de paso ")+formatNumber(lattice)+(factor&&state.odd?((document.documentElement.lang==="en")?" (odd)":" (impares)"):""),m.l,h-10);
  ctx.save();ctx.beginPath();ctx.rect(m.l,m.t,pw,ph);ctx.clip();
  // Draw exact curve as a sampled visual. Hit classification never uses these samples.
  ctx.strokeStyle=colors.curve;ctx.lineWidth=2.4;ctx.beginPath();
@@ -126,7 +126,7 @@ elements.grid.addEventListener("change",updateGrid);
 elements.slider.addEventListener("input",()=>{stopScan();setCandidate(Number(elements.slider.value));});
 $("prevCandidate").addEventListener("click",()=>{stopScan();setCandidate(state.idx-1);});
 $("nextCandidate").addEventListener("click",()=>{stopScan();setCandidate(state.idx+1);});
-$("scanButton").addEventListener("click",()=>{if(state.scan!==null){stopScan();return;}setCandidate(0);$("scanButton").textContent="■ Detener";state.scan=setInterval(()=>{if(state.idx>=state.list.length-1){stopScan();return;}setCandidate(state.idx+1);if(state.idx===state.list.length-1)stopScan();},180);});
+$("scanButton").addEventListener("click",()=>{if(state.scan!==null){stopScan();return;}setCandidate(0);$("scanButton").textContent=((document.documentElement.lang==="en")?"■ Stop":"■ Detener");state.scan=setInterval(()=>{if(state.idx>=state.list.length-1){stopScan();return;}setCandidate(state.idx+1);if(state.idx===state.list.length-1)stopScan();},180);});
 document.querySelectorAll("[data-view]").forEach(btn=>btn.addEventListener("click",()=>{stopScan();state.view=btn.dataset.view;for(const other of document.querySelectorAll("[data-view]")){const on=other===btn;other.classList.toggle("active",on);other.setAttribute("aria-pressed",String(on));}state.domain=baseDomain();panToCandidate();draw();}));
 $("equalScale").addEventListener("click",()=>{state.equal=!state.equal;$("equalScale").setAttribute("aria-pressed",String(state.equal));$("equalScale").classList.toggle("active",state.equal);draw();});
 $("zoomIn").addEventListener("click",()=>zoom(.75));$("zoomOut").addEventListener("click",()=>zoom(1.33));$("resetView").addEventListener("click",()=>{state.domain=baseDomain();draw();});$("fitAll").addEventListener("click",()=>{state.domain=baseDomain(true);draw();});
@@ -139,6 +139,6 @@ canvas.addEventListener("pointerup",e=>{if(!state.down)return;const moved=state.
  setCandidate(nearestIndex(b));
 });
 canvas.addEventListener("pointercancel",()=>{state.down=null;});
-$("exportCsv").addEventListener("click",()=>{const blob=new Blob([M.csv(state.p,state.odd)],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`prime-colisiones-${state.p}-${state.odd?"impares":"completa"}.csv`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
+$("exportCsv").addEventListener("click",()=>{const blob=new Blob([M.csv(state.p,state.odd)],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=((document.documentElement.lang==="en")?`prime-collisions-${state.p}-${state.odd?"odd":"full"}.csv`:`prime-colisiones-${state.p}-${state.odd?"impares":"completa"}.csv`);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 new ResizeObserver(draw).observe(canvas);
 setNumber(91);

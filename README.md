@@ -1,5 +1,7 @@
 # PRIME Geometric
 
+[Español](README.md) · [English](README.en.md) · [Portal / Web](https://razolayer.github.io/prime-geometric/)
+
 **Geometric exploration of prime numbers and integer structures**
 
 Autor del proyecto: **Ariel Lugones (Razolayer)** · Argentina  
@@ -13,24 +15,25 @@ PRIME Geometric investiga representaciones geométricas y aritméticas de la pri
 |---|---|
 | 1 | [Colisiones enteras y factorización geométrica](papers/01_integer_collisions/README.md) |
 | 2 | [Caminata discreta y bandas racionales](papers/02_geometric_walk/README.md) |
-| 3 | [Relojes modulares, bandas y espectros](papers/03_modular_clocks/README.md) |
-| 4 | [Sincronización de fases y envolventes](papers/04_phase_synchronization/README.md) |
-| 5 | [Primoides y grillas transformables](papers/05_primoids/README.md) |
-| 6 | [Impactos históricos en la homográfica](papers/06_hyperbolic_impacts/README.md) |
-| 7 | [Invariante modular de subdivisiones](papers/07_modular_invariants/README.md) |
-| 8 | [Geometría de Wilson](papers/08_geometric_wilson/README.md) |
-| 9 | [Geometría factorial, convergencia de Wallis y reconstrucción logarítmica](papers/09_factorial_geometry/README.md) |
-| 10 | [Compactación geométrica de información factorial e impactos históricos](papers/10_factorial_information_compression/README.md) |
+| 3 | [Relojes modulares, residuos y periodicidades](papers/03_modular_clocks/README.md) |
+| 4 | [Representación espectral de primos en bandas naturales](papers/04_spectral_sieve/README.md) |
+| 5 | [Sincronización de fases y envolventes](papers/05_phase_synchronization/README.md) |
+| 6 | [Primoides y grillas transformables](papers/06_primoids/README.md) |
+| 7 | [Impactos históricos en la homográfica](papers/07_hyperbolic_impacts/README.md) |
+| 8 | [Invariante modular de subdivisiones](papers/08_modular_invariants/README.md) |
+| 9 | [Geometría de Wilson](papers/09_geometric_wilson/README.md) |
+| 10 | [Geometría factorial, convergencia de Wallis y reconstrucción logarítmica](papers/10_factorial_geometry/README.md) |
+| 11 | [Compactación geométrica de información factorial e impactos históricos](papers/11_factorial_information_compression/README.md) |
 
 **[Índice completo de investigación](RESEARCH_INDEX.md)** · [Hipótesis y resultados negativos](notes/open_questions.md) · [Historial y fuentes](archive/) · [Cambios](CHANGELOG.md)
 
 ## Origen y ruta de lectura
 
-Cada manuscrito comienza con un prólogo que reconstruye la pregunta geométrica de la que surge su ecuación central y su relación con las demás ramas. Se distinguen el origen documentado de 2023, las observaciones históricas recuperadas y las deducciones editoriales. La ruta de lectura une colisiones, caminata, residuos, relojes y fases; luego grillas, impactos, subdivisiones, Wilson y compactación factorial. No presupone que todos los descubrimientos hayan ocurrido en el orden de publicación actual.
+Cada manuscrito comienza con un prólogo que reconstruye la pregunta geométrica de la que surge su ecuación central y su relación con las demás ramas. Se distinguen el origen documentado de 2023, las observaciones históricas recuperadas y las deducciones editoriales. La ruta de lectura une colisiones, caminata, residuos, relojes, criba espectral y fases; luego grillas, impactos, subdivisiones, Wilson y compactación factorial. No presupone que todos los descubrimientos hayan ocurrido en el orden de publicación actual.
 
 ## Laboratorios interactivos
 
-El [portal publicado](https://razolayer.github.io/prime-geometric/) y su [laboratorio del Paper I](https://razolayer.github.io/prime-geometric/papers/01_integer_collisions/) están disponibles sin instalación. El [código HTML del portal](index.html) reúne los diez manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.
+El [portal publicado](https://razolayer.github.io/prime-geometric/) y su [laboratorio del Paper I](https://razolayer.github.io/prime-geometric/papers/01_integer_collisions/) están disponibles sin instalación. El [código HTML del portal](index.html) reúne los once manuscritos y permite experimentar con el [laboratorio del Paper I](papers/01_integer_collisions/index.html): colisiones enteras, plano de factores, transformación de Fermat, escalas, recorrido y exportación CSV.
 
 Para abrir el portal localmente, ejecutar `python -m http.server 8000` en la raíz del repositorio y visitar `http://localhost:8000/`. No requiere dependencias JavaScript externas. Consultar [guía de laboratorios](LABORATORIES.md) para reproducir las pruebas y añadir nuevos experimentos.
 
@@ -38,25 +41,25 @@ El [laboratorio del Paper II — PrimeWalk](https://razolayer.github.io/prime-ge
 
 El [laboratorio del Paper III — Relojes modulares](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/) muestra los relojes circulares, las bandas de residuo fijo, la señal en b y en 1/b, el residuo firmado y la repetición de firmas. Distingue los máximos de la curva continua de las colisiones enteras y permite explorar 907 y 1807.
 
-El [laboratorio del Paper IV — Sincronización de fases](https://razolayer.github.io/prime-geometric/papers/04_phase_synchronization/) explora las curvas gris, azul y naranja, las ventanas en u y |t|, la FFT unilateral y la comparación de espectros. El vínculo entre vértices del PrimeWalk, residuos normalizados, relojes y la curva gris se deriva explícitamente en los Papers II–IV.
+El [laboratorio del Paper V — Sincronización de fases](https://razolayer.github.io/prime-geometric/papers/05_phase_synchronization/) explora las curvas gris, azul y naranja, las ventanas en u y |t|, la FFT unilateral y la comparación de espectros. El vínculo entre vértices del PrimeWalk, residuos normalizados, relojes y la curva gris se deriva explícitamente en los Papers II, III y V.
 
-El [modo FFT por bandas naturales del Paper III](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/#fft-bandas) recupera la idea histórica del experimento 007: seleccionar relojes primos, combinar sus peines de exclusión y visualizar los tonos supervivientes en bandas entre cuadrados consecutivos. La IFFT/FFT reconstruye la máscara de una criba, no un criterio independiente de primalidad.
+El [laboratorio del Paper IV — Criba espectral](https://razolayer.github.io/prime-geometric/papers/04_spectral_sieve/#fft-bandas) recupera la idea histórica del experimento 007: seleccionar relojes primos, combinar sus peines de exclusión y visualizar los tonos supervivientes en bandas entre cuadrados consecutivos. La IFFT/FFT reconstruye la máscara de una criba, no un criterio independiente de primalidad.
 
 ## Modelo unificador
 
 Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.
 
-El invariante modular del Paper VII, calculado a partir de todos los numeradores reducidos de las subdivisiones escaladas salvo la mínima, satisface D(N)=N si N es primo, D(N)=p si N=p^e con e>1, y D(N)=1 si N tiene varios factores primos distintos. Es una caracterización exacta; su relación con el MCM se documenta y no se afirma una aceleración de la primalidad.
+El invariante modular del Paper VIII, calculado a partir de todos los numeradores reducidos de las subdivisiones escaladas salvo la mínima, satisface D(N)=N si N es primo, D(N)=p si N=p^e con e>1, y D(N)=1 si N tiene varios factores primos distintos. Es una caracterización exacta; su relación con el MCM se documenta y no se afirma una aceleración de la primalidad.
 
 ## Geometría factorial (v0.4)
 
-El Paper IX desarrolla el «rectángulo quietito»: la media geométrica de las pendientes de vértices factoriales consecutivos normalizados converge a $\sqrt{\pi/2}$, mediante el producto de Wallis. También estudia la normalización horizontal, las interpolaciones racionales y la invariancia $P/(P-1)!=P^2/P!$.
+El Paper X desarrolla el «rectángulo quietito»: la media geométrica de las pendientes de vértices factoriales consecutivos normalizados converge a $\sqrt{\pi/2}$, mediante el producto de Wallis. También estudia la normalización horizontal, las interpolaciones racionales y la invariancia $P/(P-1)!=P^2/P!$.
 
 La reconstrucción logarítmica y el redondeo a múltiplos conocidos del factorial requieren una cota de error absoluta. Se documentan experimentos de alcance limitado y el problema de precisión para RSA-100. No se ha demostrado un nuevo test eficiente de primalidad.
 
 ## Compactación factorial (v0.5)
 
-El Paper X formaliza equivalencias de fase mediante MCM, áreas cuadráticas, volcados, extracción de cuadrados corregidos e impactos históricos. La equivalencia con Wilson es exacta; el selector factorial independiente sigue abierto.
+El Paper XI formaliza equivalencias de fase mediante MCM, áreas cuadráticas, volcados, extracción de cuadrados corregidos e impactos históricos. La equivalencia con Wilson es exacta; el selector factorial independiente sigue abierto.
 
 ## Reproducibilidad
 

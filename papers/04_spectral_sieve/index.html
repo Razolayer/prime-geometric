@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Criba espectral por bandas naturales: peines de exclusión de relojes primos y FFT.">
+<title>Paper IV · Criba espectral | PRIME Geometric</title>
+<link rel="stylesheet" href="../../assets/css/prime.css">
+<link rel="stylesheet" href="../../assets/css/spectral.css">
+<script src="../../assets/js/spectral-math.js" defer></script>
+<script src="../../assets/js/spectral-lab.js" defer></script>
+<script src="../../assets/js/language.js" defer></script>
+<link rel="alternate" hreflang="es" href="index.html"><link rel="alternate" hreflang="en" href="index.en.html">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="../../index.html"><span class="mark" aria-hidden="true">π</span><span>PRIME <span>Geometric</span></span></a><nav class="toplinks"><a href="../../index.html#papers">Papers</a><a href="https://github.com/Razolayer/prime-geometric">GitHub ↗</a><span class="language-switch" aria-label="Idioma / Language"><a href="index.html" lang="es" aria-current="page">ES</a><a href="index.en.html" lang="en">EN</a></span></nav></header>
+<main class="wrap">
+<nav class="breadcrumb" aria-label="Ruta"><a href="../../index.html">Laboratorios</a><span> / </span><span>Paper IV</span></nav>
+<section class="lab-heading"><div><p class="eyebrow">Paper IV · Laboratorio de geometría</p><h1>Criba espectral de primos</h1><p>De los relojes modulares a los tonos supervivientes de cada banda natural.</p></div><a class="btn ghost" href="https://github.com/Razolayer/prime-geometric/blob/main/papers/04_spectral_sieve/README.md">Leer manuscrito ↗</a></section>
+<section class="lower-panel spectral-panel" id="fft-bandas" aria-label="FFT por bandas naturales">
+ <div class="head"><div><p class="eyebrow">Experimento 007 · Reconstrucción espectral</p><h2>FFT de primos por bandas naturales</h2><p>Activá los relojes y observá los tonos que sobreviven a sus peines de exclusión en la banda elegida.</p></div><button type="button" id="specExport">Exportar CSV ↓</button></div>
+ <div class="spec-controls">
+  <div class="field"><label for="specBand">Banda natural · último reloj y siguiente primo</label><select id="specBand"></select></div>
+  <div class="actions"><button type="button" id="specComplete" class="primary">Completar relojes</button><button type="button" id="specClear">Desactivar todos</button><button type="button" id="spec907">Banda de 907</button><button type="button" id="spec367">Banda de 367</button></div>
+ </div>
+ <div class="spec-clocks" id="specClocks" role="group" aria-label="Seleccionar relojes de la banda"></div>
+ <div class="spec-stats" aria-live="polite">
+  <div><span>Banda de enteros P</span><strong id="specPRange"></strong><small>Extremo superior excluido</small></div>
+  <div><span>Banda de frecuencia f=P/2</span><strong id="specFRange"></strong><small>Ciclos por unidad de z</small></div>
+  <div><span>Tonos recuperados por FFT</span><strong id="specSurvive"></strong><small id="specCount"></small></div>
+  <div><span>Primos verificados / falsos positivos</span><strong id="specPrimeCount"></strong><small id="specCoverage"></small></div>
+ </div>
+ <div id="specStatus" class="spec-status" role="status"></div>
+ <div class="spec-chart">
+  <div class="plothead"><div class="segmented" role="group" aria-label="Eje del espectro"><button type="button" data-spec-axis="f" class="active" aria-pressed="true">Frecuencia f</button><button type="button" data-spec-axis="p" aria-pressed="false">Entero P</button></div><div class="spec-legend"><span class="key"><span class="dot"></span> Primo recuperado</span><span class="key"><span class="dot false-tone"></span> Compuesto que escapó</span><span class="key"><span class="dot rejected"></span> Tono eliminado</span></div></div>
+  <canvas id="specPlot" role="img" aria-label="FFT reconstruida con tonos en f=P/2 o P, y clasificación exacta"></canvas>
+  <div class="spec-comb-label"><strong>Peines individuales de los relojes</strong><span>Rojo: ese reloj descarta el tono · turquesa: sobrevive a todos</span></div>
+  <canvas id="combPlot" role="img" aria-label="Filas de colisiones de los relojes y máscara de frecuencias resultante"></canvas>
+  <div class="spec-selector"><div><label for="specSelect">Tono seleccionado</label><output id="specSelected"></output><input id="specSelect" type="range" class="candidate-range" aria-label="Seleccionar entero impar de la banda" min="0" max="83" value="3" step="1"></div><button type="button" id="specInspect">Inspeccionar en los relojes ↑</button></div>
+ </div>
+ <div class="spec-detail"><div><span>Amplitud recuperada por FFT</span><strong id="specAmp"></strong></div><div><span>Relojes que lo descartan</span><strong id="specBlockers"></strong></div><div><span>Comprobación entera</span><strong id="specTruth"></strong></div></div>
+ <div class="spec-lower">
+  <div><h3>Señal sintetizada en la coordenada local</h3><canvas id="specWave" role="img" aria-label="Partes real e imaginaria de la señal compleja IFFT"></canvas><div class="spec-legend"><span class="key"><span class="dot"></span> Re</span><span class="key"><span class="dot blue"></span> Im</span></div><p id="specError" class="footnote"></p></div>
+  <div><h3 id="specTableTitle">Tonos recuperados</h3><div class="scrolltable"><table class="factor-table"><thead><tr><th>P</th><th>f=P/2</th><th>FFT</th><th>Verificación</th></tr></thead><tbody id="specRows"></tbody></table></div></div>
+ </div>
+ <div class="spec-equation">Para P=2k+1, un reloj b elimina k ≡ (b−1)/2 (mod b).<br>Máscara M(k)=∏<sub>b activo</sub> (1−indicador de colisión del reloj b).</div>
+ <p class="spec-footer"><strong>Qué calcula:</strong> se construyen los peines por sus períodos exactos; se sintetiza la señal por IFFT de la máscara conjunta y se recuperan los tonos mediante FFT, con desplazamiento de frecuencia f₀=Pmín/2. La garantía de primalidad proviene de cubrir todos los relojes primos hasta el límite de la banda (criba), no de la FFT por sí sola. Esta es una reconstrucción reproducible del modelo de bandas; no pretende reproducir un script histórico no recuperado.</p>
+</section><section class="lower-panel"><h2>Origen geométrico</h2><p>El PrimeWalk (Paper II) da el residuo firmado normalizado. Los relojes (Paper III) lo convierten en una onda periódica de frecuencia P/2 en z = 1/b. Este laboratorio combina los peines de exclusión de varios relojes para sintetizar y reconstruir su criba en frecuencia. <a class="textlink" href="../03_modular_clocks/">Ver relojes modulares ↗</a></p><p>La FFT de las tres curvas hiperbólicas es un experimento diferente, disponible en el <a class="textlink" href="../05_phase_synchronization/">Paper V ↗</a>.</p></section>
+<footer class="pagefooter"><span>PRIME Geometric · Ariel Lugones (Razolayer) · Paper IV</span><span>Manuscrito preliminar · <a class="textlink" href="../../index.html#papers">Otros papers ↗</a></span></footer></main></body></html>

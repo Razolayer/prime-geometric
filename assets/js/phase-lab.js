@@ -3,12 +3,12 @@
 const M=window.PhaseMath,$=id=>document.getElementById(id),all=s=>[...document.querySelectorAll(s)];
 const C={F:"#d3dbe5",B:"#76aaff",G:"#f6ab60",slow:"#56dcca",fast:"#d58cbd",FB:"#56dcca",BG:"#f6ab60",grid:"#253449",muted:"#92a5ba",white:"#edf3f8",gold:"#ffdb84",accent:"#56dcca"};
 let p=93,d=2,axis="u",umin=3,umax=Math.sqrt(p),selectedU=7.1182738,N=2048,data=null,fft=null,peaks=[],spectrumView=null,bin=0,plotBox=null,fftBox=null;
-const number=(x,n=5)=>Number(x).toLocaleString("es-AR",{maximumFractionDigits:n});
+const number=(x,n=5)=>Number(x).toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"),{maximumFractionDigits:n});
 const concise=x=>!Number.isFinite(x)?"—":x!==0&&Math.abs(x)<.000001?x.toExponential(3):number(x,7);
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const xName=()=>axis==="u"?"u":"|t|";
 function say(id,s){$(id).textContent=s;}
-function factorText(v){const f=M.factors(v);return f.length?"Compuesto · "+f[0][0]+" × "+f[0][1]:"Primo · por divisores enteros";}
+function factorText(v){const f=M.factors(v);return f.length?((document.documentElement.lang==="en")?"Composite · ":"Compuesto · ")+f[0][0]+" × "+f[0][1]:((document.documentElement.lang==="en")?"Prime · by integer divisors":"Primo · por divisores enteros");}
 function cv(el){const box=el.getBoundingClientRect(),w=Math.max(1,box.width),h=Math.max(1,box.height),scale=Math.min(devicePixelRatio||1,2),W=Math.round(w*scale),H=Math.round(h*scale);
  if(el.width!==W||el.height!==H){el.width=W;el.height=H;}const c=el.getContext("2d");c.setTransform(scale,0,0,scale,0,0);c.clearRect(0,0,w,h);c.fillStyle="#0b1521";c.fillRect(0,0,w,h);return {c,w,h};}
 function line(c,x1,y1,x2,y2,color,width=1,dash=[]){c.beginPath();c.strokeStyle=color;c.lineWidth=width;c.setLineDash(dash);c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke();c.setLineDash([]);}
@@ -27,13 +27,13 @@ function updateReadout(){
  say("pointUV",number(s.u,6)+" · "+number(s.v,6));say("pointT","|t| = "+concise(s.t));
  say("pointF",concise(s.F));say("pointB",concise(s.B));say("pointG",concise(s.G));say("pointW","w = "+concise(s.w));
  say("pointGap",concise(Math.max(s.F,s.B,s.G)-Math.min(s.F,s.B,s.G)));say("pointDeriv","F′(t) = "+concise(s.deriv));
- say("pointCorrected",number(s.correctedU,7)+" · "+number(s.correctedV,7));say("pointProduct","Producto = "+number(s.correctedU*s.correctedV,9)+" · N = "+(p-d));
+ say("pointCorrected",number(s.correctedU,7)+" · "+number(s.correctedV,7));say("pointProduct",((document.documentElement.lang==="en")?"Product = ":"Producto = ")+number(s.correctedU*s.correctedV,9)+" · N = "+(p-d));
 }
 function drawMain(){
  const {c,w,h}=cv($("phasePlot")),{min,max,rows}=data;
- const g=grid(c,w,h,min,max,0,1,x=>number(x,axis==="u"?3:4),y=>number(y,2),axis==="u"?"u (factor menor)":"|t| = ln(√P/u)");
+ const g=grid(c,w,h,min,max,0,1,x=>number(x,axis==="u"?3:4),y=>number(y,2),axis==="u"?((document.documentElement.lang==="en")?"u (smaller factor)":"u (factor menor)"):"|t| = ln(√P/u)");
  const {l,r,t,bot,xx,yy}=g;plotBox={...g,min,max};
- text(c,"Altura",l,9,C.muted,"left",10);
+ text(c,((document.documentElement.lang==="en")?"Height":"Altura"),l,9,C.muted,"left",10);
  c.save();c.beginPath();c.rect(l-1,t-4,r-l+2,bot-t+8);c.clip();
  for(const key of ["slow","fast","F","B","G"]){
   if(!$("phasePlot")||!document.querySelector('[data-series="'+key+'"]').checked)continue;
@@ -46,7 +46,7 @@ function drawMain(){
  line(c,x,t,x,bot,C.white,1.1,[4,4]);
  for(const key of ["F","B","G","slow","fast"])if(document.querySelector('[data-series="'+key+'"]').checked)dot(c,x,yy(s[key]),key==="F"?5:4,C[key],"#0b1521");
  c.restore();
- say("phaseWindowLabel",xName()+" ∈ ["+number(min,5)+", "+number(max,5)+"] · "+N.toLocaleString("es-AR")+" muestras FFT");
+ say("phaseWindowLabel",xName()+" ∈ ["+number(min,5)+", "+number(max,5)+"] · "+N.toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"))+((document.documentElement.lang==="en")?" FFT samples":" muestras FFT"));
 }
 function selected(v){selectedU=clamp(v,umin,umax);updateReadout();drawMain();}
 function getFFT(){
@@ -55,11 +55,11 @@ function getFFT(){
  bin=fft.dominant?.k??0;spectrumView=[0,fft.nyquist]; // default to low-frequency region if the relevant signal is well below Nyquist
  const maxPeak=fft.dominant?.f??0,signalRange=M.freqScale(p,umin,axis);
  spectrumView[1]=Math.min(fft.nyquist,Math.max(12*fft.df,2.25*maxPeak,1.15*signalRange));
- say("fftDominant",fft.dominant?number(fft.dominant.f,6):"Sin pico");say("fftDf",number(fft.df,7));say("fftNyquist",number(fft.nyquist,5));say("fftMean",concise(fft.mean));
+ say("fftDominant",fft.dominant?number(fft.dominant.f,6):((document.documentElement.lang==="en")?"No peak":"Sin pico"));say("fftDf",number(fft.df,7));say("fftNyquist",number(fft.nyquist,5));say("fftMean",concise(fft.mean));
  const alias=fft.nyquist<signalRange*1.25;
- say("fftSampling",N.toLocaleString("es-AR")+" puntos · Δ"+xName()+" = "+concise(data.dx)+" · frecuencia en ciclos por "+xName());
- say("fftWarning",alias?"Muestreo limitado para esta ventana: Nyquist se acerca o cae por debajo de la frecuencia instantánea estimada de F. Aumentá N o reducí la ventana; podrían perderse oscilaciones.":"");
- $("fftPeaks").innerHTML=fft.peaks.slice(0,7).map(v=>'<tr><td><button type="button" data-bin="'+v.k+'">'+v.k+'</button></td><td>'+number(v.f,6)+'</td><td>'+concise(v.amplitude)+'</td></tr>').join("")||'<tr><td colspan="3">Sin picos distintos de DC</td></tr>';
+ say("fftSampling",N.toLocaleString(((document.documentElement.lang==="en")?"en-US":"es-AR"))+((document.documentElement.lang==="en")?" points · Δ":" puntos · Δ")+xName()+" = "+concise(data.dx)+((document.documentElement.lang==="en")?" · frequency in cycles per ":" · frecuencia en ciclos por ")+xName());
+ say("fftWarning",alias?((document.documentElement.lang==="en")?"Sampling is limited for this window: Nyquist is close to or below the estimated instantaneous frequency of F. Increase N or narrow the window; oscillations may be missed.":"Muestreo limitado para esta ventana: Nyquist se acerca o cae por debajo de la frecuencia instantánea estimada de F. Aumentá N o reducí la ventana; podrían perderse oscilaciones."):"");
+ $("fftPeaks").innerHTML=fft.peaks.slice(0,7).map(v=>'<tr><td><button type="button" data-bin="'+v.k+'">'+v.k+'</button></td><td>'+number(v.f,6)+'</td><td>'+concise(v.amplitude)+'</td></tr>').join("")||((document.documentElement.lang==="en")?"<tr><td colspan=\"3\">No peaks other than DC</td></tr>":'<tr><td colspan="3">Sin picos distintos de DC</td></tr>');
  drawFFT();drawWave();
 }
 function db(a){return Math.max(-100,20*Math.log10(Math.max(1e-5,a)));}
@@ -68,8 +68,8 @@ function drawFFT(){
  const {c,w,h}=cv($("fftPlot")),[min,max]=spectrumView,showDb=$("fftScale").value==="db",
  spectra={...fft.overlay,[fft.key]:fft},visibleByKey=Object.fromEntries(Object.entries(spectra).map(([k,v])=>[k,v.bins.filter(b=>b.f>=min-fft.df&&b.f<=max+fft.df)]));
  let highest=Math.max(1e-8,...Object.values(visibleByKey).flatMap(a=>a.map(v=>v.amplitude)));if(highest<1e-8*1.01)highest=.001;const top=showDb?Math.max(-60,Math.ceil(db(highest)/10)*10+10):highest*1.1;
- const g=grid(c,w,h,min,max,showDb?-100:0,top,x=>number(x,3),y=>showDb?number(y,0):number(y,top<.001?6:4),"Frecuencia · ciclos / "+xName());
- const {l,r,t,bot,xx,yy}=g;fftBox={...g,min,max};text(c,showDb?"dB ref. 1":"Amplitud",l,9,C.muted,"left",10);
+ const g=grid(c,w,h,min,max,showDb?-100:0,top,x=>number(x,3),y=>showDb?number(y,0):number(y,top<.001?6:4),((document.documentElement.lang==="en")?"Frequency · cycles / ":"Frecuencia · ciclos / ")+xName());
+ const {l,r,t,bot,xx,yy}=g;fftBox={...g,min,max};text(c,showDb?"dB ref. 1":((document.documentElement.lang==="en")?"Amplitude":"Amplitud"),l,9,C.muted,"left",10);
  c.save();c.beginPath();c.rect(l-1,t-4,r-l+2,bot-t+8);c.clip();
  for(const [key,visible] of Object.entries(visibleByKey)){const points=visible.map(v=>({x:v.f,y:showDb?db(v.amplitude):v.amplitude})),col=C[key]||C.accent,active=key===fft.key;
  if(Object.keys(visibleByKey).length===1&&visible.length<Math.max(120,w/2)){for(const v of points){line(c,xx(v.x),bot,xx(v.x),yy(v.y),col+"90",1.3);dot(c,xx(v.x),yy(v.y),2.4,col);}}
@@ -84,8 +84,8 @@ function drawWave(){
 }
 function searchPeaks(choose=false){
  peaks=M.maxima(p,d,axis,data);
- $("curvePeaks").innerHTML=peaks.slice(0,9).map((s,i)=>'<tr><td><button type="button" data-peak="'+i+'">'+number(s.u,7)+'</button></td><td>'+number(s.F,7)+'</td><td>'+concise(s.gap)+'</td></tr>').join("")||'<tr><td colspan="3">No se detectaron máximos interiores.</td></tr>';
- say("curvePeakNote",peaks.length+" máximos interiores detectados numéricamente. No se examinan extremos en esta tabla ni se certifica la triple coincidencia.");
+ $("curvePeaks").innerHTML=peaks.slice(0,9).map((s,i)=>'<tr><td><button type="button" data-peak="'+i+'">'+number(s.u,7)+'</button></td><td>'+number(s.F,7)+'</td><td>'+concise(s.gap)+'</td></tr>').join("")||((document.documentElement.lang==="en")?"<tr><td colspan=\"3\">No interior maxima detected.</td></tr>":'<tr><td colspan="3">No se detectaron máximos interiores.</td></tr>');
+ say("curvePeakNote",peaks.length+((document.documentElement.lang==="en")?" interior maxima detected numerically. This table excludes endpoints and does not certify triple coincidence.":" máximos interiores detectados numéricamente. No se examinan extremos en esta tabla ni se certifica la triple coincidencia."));
  if(choose&&peaks.length)selected(peaks[0].u);
 }
 function refresh(computePeaks=true,chooseBest=false){
@@ -126,8 +126,8 @@ $("fftPlot").addEventListener("click",e=>{const b=$("fftPlot").getBoundingClient
 $("fftPeaks").addEventListener("click",e=>{const btn=e.target.closest("[data-bin]");if(btn)chooseBin(Number(btn.dataset.bin));});
 $("curvePeaks").addEventListener("click",e=>{const btn=e.target.closest("[data-peak]");if(btn)selected(peaks[Number(btn.dataset.peak)].u);});
 $("peakRefresh").onclick=()=>searchPeaks(true);
-$("exportCurves").onclick=()=>download("prime-phase-"+p+"-"+axis+".csv",["P,D,N_objetivo,coordenada,x,u,v,t,F,B,G,S_menor,S_mayor,F_menos_B,B_menos_G,w,A,C,u_corregido,v_corregido,F_derivada_t",...data.rows.map(q=>[p,d,p-d,axis,q.x,q.u,q.v,q.t,q.F,q.B,q.G,q.slow,q.fast,q.FB,q.BG,q.w,q.A,q.C,q.correctedU,q.correctedV,q.deriv].join(","))].join("\n"));
-$("exportFFT").onclick=()=>download("prime-fft-"+p+"-"+fft.key+"-"+axis+".csv",["P,D,coordenada,senal,ventana,quitar_media,muestras,dx,bin,frecuencia,amplitud",...fft.bins.map(q=>[p,d,axis,fft.key,fft.win,fft.remove?1:0,N,data.dx,q.k,q.f,q.amplitude].join(","))].join("\n"));
+$("exportCurves").onclick=()=>download("prime-phase-"+p+"-"+axis+".csv",[((document.documentElement.lang==="en")?"P,D,target_N,coordinate,x,u,v,t,F,B,G,S_lower,S_upper,F_minus_B,B_minus_G,w,A,C,corrected_u,corrected_v,F_t_derivative":"P,D,N_objetivo,coordenada,x,u,v,t,F,B,G,S_menor,S_mayor,F_menos_B,B_menos_G,w,A,C,u_corregido,v_corregido,F_derivada_t"),...data.rows.map(q=>[p,d,p-d,axis,q.x,q.u,q.v,q.t,q.F,q.B,q.G,q.slow,q.fast,q.FB,q.BG,q.w,q.A,q.C,q.correctedU,q.correctedV,q.deriv].join(","))].join("\n"));
+$("exportFFT").onclick=()=>download("prime-fft-"+p+"-"+fft.key+"-"+axis+".csv",[((document.documentElement.lang==="en")?"P,D,coordinate,signal,window,remove_mean,samples,dx,bin,frequency,amplitude":"P,D,coordenada,senal,ventana,quitar_media,muestras,dx,bin,frecuencia,amplitud"),...fft.bins.map(q=>[p,d,axis,fft.key,fft.win,fft.remove?1:0,N,data.dx,q.k,q.f,q.amplitude].join(","))].join("\n"));
 let pending=false;window.addEventListener("resize",()=>{if(pending)return;pending=true;requestAnimationFrame(()=>{pending=false;drawMain();drawFFT();drawWave();});});
 refresh(true,true);
 })();
