@@ -38,7 +38,6 @@ function axisPlot(id,isSigned){
   if($("cBands").checked)for(const ar of [2,4,6,8]){
    const pts=[];for(let i=0;i<=500;i++){const v=min+(max-min)*i/500,bb=axis==="b"?v:1/v;pts.push([v,M.band(bb,ar)]);}
    drawCurve(c,pts,xx,yy,["#7aa7ff","#648ae0","#957bde","#b68be4"][ar/2-1]+"b9",1.25);
-   const rightmost=pts.filter(q=>Number.isFinite(q[1])).pop();if(rightmost)txt(c,"|R|="+ar,Math.min(r-38,xx(rightmost[0])-5),Math.max(t+9,yy(rightmost[1])-8),["#7aa7ff","#648ae0","#957bde","#b68be4"][ar/2-1],"right",10);
   }
   notice="";
   if($("cSignal").checked){
