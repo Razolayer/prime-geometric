@@ -4,7 +4,7 @@
 
 **Autor:** Ariel Lugones (Razolayer). Corte documental: 17/12/2026. Versión 0.5 (ampliación editorial).
 
-La colección reúne las líneas recuperadas, no todos los chats literales. Los nombres de los once papers son una organización editorial actual, no los números históricos de documentos.
+La colección reúne las líneas recuperadas, no todos los chats literales. Los nombres de los doce papers son una organización editorial actual, no los números históricos de documentos.
 
 | Paper | Rama | Estado |
 |---|---|---|
@@ -19,14 +19,16 @@ La colección reúne las líneas recuperadas, no todos los chats literales. Los 
 | 9 | [Geometría de Wilson](papers/09_geometric_wilson/README.md) | Equivalencia con Wilson; selector independiente abierto |
 | 10 | [Geometría factorial y reconstrucción logarítmica](papers/10_factorial_geometry/README.md) | Wallis, normalizaciones, interpolación exacta; escala y precisión abiertas |
 | 11 | [Compactación geométrica de información factorial](papers/11_factorial_information_compression/README.md) | Equivalencias modulares, impactos cuadráticos, Euler; selector abierto |
+| 12 | [Aliases de frecuencia y criba parabólica](papers/12_aliasing_parabolic_sieve/README.md) | Familias exactas, clasificación de tonos, criba equivalente y obstrucción local; selector factorial abierto |
 
 ## Ruta de lectura: de la geometría al residuo y de la escala a la información
 
-Los prólogos de los once papers reconstruyen el camino matemático a partir de las fuentes conservadas. No son una cronología literal de los chats ni atribuyen al autor descubrimientos clásicos.
+Los prólogos de los doce papers reconstruyen el camino matemático a partir de las fuentes conservadas. No son una cronología literal de los chats ni atribuyen al autor descubrimientos clásicos.
 
 - **I → II → III → (IV, V):** el rectángulo de factores produce recta y parábola; sus vértices forman el PrimeWalk; el error horizontal dividido por el coeficiente b de la recta x=b²+by produce el residuo normalizado. La función periódica lo transforma en reloj. El Paper IV combina los peines de rechazo en bandas naturales; el Paper V extiende los puntos de los relojes mediante la curva gris y permite comparar las dos fases; azul y naranja surgen de la estacionariedad y del desplazamiento de área.
 - **VI → VII → VIII:** cambiar la resolución conduce a la homográfica unitaria; acumular puntos revela las direcciones coprimas; medir los intervalos en una unidad mínima motiva la firma modular ampliada.
 - **IX → X → XI:** el residuo factorial de Wilson se convierte en un defecto geométrico de una unidad. Los productos pares e impares y su normalización explican el rectángulo quietito y su límite de Wallis. Los límites de reconstrucción de escala motivan conservar fases seleccionadas en vez de todo el factorial.
+- **III → IV → V → XI → XII:** los relojes y las fases motivan aliases compactos; la corrección angular produce familias indexadas por ciclos. Interpolar esos índices, en vez de la magnitud factorial, conduce a grupos de parábolas centrados en cuadrados de primos y a una obstrucción exacta para la parábola única.
 
 El recorrido no es una cadena de pruebas de primalidad independientes. Se preservan las diferencias entre teorema, representación, observación experimental y pregunta abierta.
 
@@ -44,6 +46,7 @@ El recorrido no es una cadena de pruebas de primalidad independientes. Se preser
 
 - X: rectángulo quietito, Wallis, fracción angular, simetría logarítmica, vecinos unimodulares, inversión y redondeo, RSA-100.
 - XI: compactación de fases, volcados, extracción de cuadrados, clases de Wilson, impactos históricos, CRT y pentagonales generalizados.
+- XII: alias temporal, firma de Wilson, seno al cuadrado, arco seno, armónicos, primo base, interpolación racional, criba parabólica y límites locales.
 
 ## Archivos y trazabilidad
 
@@ -52,6 +55,7 @@ El recorrido no es una cadena de pruebas de primalidad independientes. Se preser
 - [Ramas visuales recuperadas](notes/visualization_branches.md).
 - [Preguntas abiertas y resultados negativos](notes/open_questions.md).
 - [Verificador de invariantes](tests/verify_geometric_invariants.py).
+- [Verificador de aliases y criba parabólica](tests/verify_spectral_parabolic_sieve.py).
 - [Resultados reproducidos](benchmarks/2026-12-13.md) y [geometría factorial](benchmarks/2026-12-13-factorial.md).
 - [Borrador original de la caminata](paper/draft.md) y [repositorio de colisión entera](https://github.com/Razolayer/razolayer-integer-collision-method).
 

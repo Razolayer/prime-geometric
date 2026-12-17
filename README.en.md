@@ -24,6 +24,7 @@ PRIME Geometric investigates primality through integer collisions, hyperbolas, d
 | IX | [Wilson geometry](papers/09_geometric_wilson/README.en.md) |
 | X | [Factorial geometry, Wallis convergence and logarithmic reconstruction](papers/10_factorial_geometry/README.en.md) |
 | XI | [Geometric compression of factorial information](papers/11_factorial_information_compression/README.en.md) |
+| XII | [From frequency aliases to the parabolic sieve in natural bands](papers/12_aliasing_parabolic_sieve/README.en.md) |
 
 Each manuscript opens with a prologue explaining how its central equation emerges from the geometric question and its connection with other branches. The documented 2023 origin, historical observations and editorial deductions are distinguished. The English editions follow the corresponding Spanish manuscripts; archival documents remain unchanged.
 
@@ -51,6 +52,8 @@ Paper X's quiet rectangle takes geometric means of successive normalized factori
 
 Paper XI formalizes phase equivalences via LCM, quadratic areas, corrected square extraction, transfers and historical impacts. Wilson equivalence is exact; a low-cost independent selector of the factorial class remains open.
 
+Paper XII derives phase-alias families, studies positive superpositions, and transforms cycle indices into parabolic sieve groups in natural bands. It proves an obstruction to confirming an entire band with one parabola; no complexity improvement is asserted.
+
 ## Reproducibility
 
 ```bash
@@ -64,6 +67,8 @@ python tests/verify_geometric_invariants.py --max-n 500
 python tests/verify_geometric_invariants.py --max-n 500 --arcos 998
 # mpmath is required for factorial geometry:
 python tests/verify_factorial_geometry.py
+# Alias families and parabolic sieve (standard library only):
+python tests/verify_spectral_parabolic_sieve.py
 ```
 
 [Benchmarks](benchmarks/) · [Original walk code](src/prime_walk.py) · [Historical draft](paper/draft.md) · [Integer Collision Method repository](https://github.com/Razolayer/razolayer-integer-collision-method).

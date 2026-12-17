@@ -19,6 +19,7 @@ The collection organizes recovered research branches rather than every historica
 | IX | [Wilson geometry](papers/09_geometric_wilson/README.en.md) | Wilson equivalence; independent selector open |
 | X | [Factorial geometry and logarithmic reconstruction](papers/10_factorial_geometry/README.en.md) | Wallis, normalizations and exact interpolation; scale and precision open |
 | XI | [Geometric compression of factorial information](papers/11_factorial_information_compression/README.en.md) | Modular equivalences, quadratic impacts, Euler; selector open |
+| XII | [Frequency aliases and the parabolic sieve](papers/12_aliasing_parabolic_sieve/README.en.md) | Exact families, tone classification, equivalent sieve and local obstruction; factorial selector open |
 
 ## Reading path: geometry to residue, scale to information
 
@@ -27,6 +28,7 @@ The prologues reconstruct the mathematical thread rather than literal chronology
 - **I → II → III → (IV, V):** the factor rectangle produces lines and parabolas. Their vertices form PrimeWalk; horizontal error divided by the coefficient b of x=b²+by yields normalized residue. Periodicity makes it a clock. IV combines clock rejection combs in natural frequency bands; V extends clock samples to gray, compares the two phases and derives blue from stationarity and orange from area displacement.
 - **VI → VII → VIII:** changing resolution gives the unit hyperbola; accumulated points reveal coprime directions; measuring intervals using a minimum unit motivates the extended modular signature.
 - **IX → X → XI:** Wilson's factorial residue becomes a geometric one-unit defect. Even/odd products and normalization explain the quiet rectangle and its Wallis limit. Scale recovery limitations motivate retaining selected phases rather than the whole factorial.
+- **III → IV → V → XI → XII:** clocks and phases motivate compact aliases; angular correction yields cycle-indexed families. Interpolating those indices rather than factorial magnitude leads to parabola groups centered at prime squares and an exact single-parabola obstruction.
 
 The sequence is not a chain of independent primality tests. Theorems, representations, finite observations and open questions remain distinct.
 
@@ -43,6 +45,7 @@ The sequence is not a chain of independent primality tests. Theorems, representa
 - IX: Wilson, factorial cube/square/circle, unit annulus, angular phase, tangent/secant, logarithms, binary endings, CRT reconstruction.
 - X: quiet rectangle, Wallis, angular fraction, logarithmic symmetry, unimodular neighbors, inversion and rounding, RSA-100.
 - XI: phase compression, transfers, square extraction, Wilson classes, historical impacts, CRT and generalized pentagonal numbers.
+- XII: temporal alias, Wilson signature, squared sine, inverse sine, harmonics, prime base, rational interpolation, parabolic sieve and local limitations.
 
 ## Sources and traceability
 

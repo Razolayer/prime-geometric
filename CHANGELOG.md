@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-17 — Paper XII: aliases de frecuencia y criba parabólica
+
+- Manuscrito independiente ES/EN con prólogo desde PrimeWalk, relojes y aliases hasta índices de ciclos y criba parabólica por bandas naturales.
+- Se documentan representantes compactos, restricciones de fase, mezclas de tonos positivos, potencias primas, interpolaciones y contraejemplos, incluida la imposibilidad de una única parábola local en [25,49).
+- Verificador reproducible con aritmética exacta: 175 ajustes locales y 2500 impares de 3 a 5001 sin discrepancias en la criba frente a división por tanteo. No se afirma un nuevo test eficiente.
+- Catálogo e índices actualizados a doce manuscritos; las tres propuestas posteriores pasan a XIII–XV.
+
 ## 2026-12-17 — Edición bilingüe y Paper IV independiente
 
 - Experimento 007 separado del Paper III: nuevo Paper IV y Laboratorio IV de criba espectral por bandas naturales.
