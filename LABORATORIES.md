@@ -51,6 +51,19 @@ node tests/verify_walk_lab.cjs
 
 La prueba cubre los 5000 impares de 3 a 10001; la modalidad directa usa división entera por familia, y no demuestra una mejora asintótica frente a la división de prueba.
 
+## Paper III — Relojes modulares
+
+- P impar de 3 a 99.999; relojes impares hasta la raíz o rangos de exploración hasta 999. La clasificación se calcula únicamente con candidatos hasta la raíz y residuos exactos.
+- Vistas en b y z=1/b, bandas de residuos de magnitud 2, 4, 6 y 8, señal continua con límite de densidad visual y gráfico del residuo firmado.
+- Reloj circular seleccionado, avance de P de dos en dos, un período del reloj y firma conjunta con períodos mínimos y finos diferenciados. La firma fina incluye módulo 4 y los módulos b² seleccionados; 1807 y 907 comparten firma fina para 2, 3 y 5, pero no primalidad.
+- Zoom centrado, selección de reloj, ejemplos y CSV. Los gráficos de onda no sustituyen la comprobación entera.
+
+```bash
+node tests/verify_clock_lab.cjs
+```
+
+Verifica 5000 enteros impares (161.749 relojes), períodos, simetrías de amplitud, frecuencias y contraejemplos de firmas.
+
 ## Plantilla para laboratorios sucesivos
 
 - `papers/NN_tema/index.html`: interfaz y explicación del experimento.
@@ -60,3 +73,4 @@ La prueba cubre los 5000 impares de 3 a 10001; la modalidad directa usa divisió
 - `index.html`: añadir enlace al laboratorio cuando esté disponible.
 
 Un laboratorio debe distinguir los resultados demostrados, resultados experimentales e hipótesis; no sustituye el manuscrito ni una prueba matemática.
+

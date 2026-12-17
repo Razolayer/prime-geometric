@@ -69,3 +69,9 @@ En la homográfica impar, la primera aparición de $q=1/7$ está en $N=7$, y el 
 ## Alcance de la criba periódica
 
 Para un conjunto de relojes de primos pequeños, evitar los ceros equivale a ser coprimo con su producto (rueda de criba). Si se cubren todos los primos menores que el siguiente primo r, ningún compuesto menor que r² puede escapar por falta de un divisor probado, excepto que los propios primos usados como divisores deben tratarse aparte. El período de fases y el horizonte de certificación son cantidades distintas. En la banda C1 del reloj impar, el residuo firmado tiene magnitud 2, no 1. La amplitud pierde el signo. Los experimentos FFT y reconstrucción de frecuencias no justifican un nuevo test de primalidad.
+
+
+## Laboratorio interactivo
+
+El [laboratorio del Paper III](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/) permite alternar las coordenadas b y z=1/b, explorar las bandas y el residuo firmado, inspeccionar el reloj circular y comparar períodos mínimos y finos. La clasificación usa divisibilidad exacta hasta la raíz; ni las muestras de la función continua ni las firmas finitas certifican por sí mismas la primalidad. El caso 1807 frente a 907 permite comprobar esa distinción. El verificador de 5000 impares está en [verify_clock_lab.cjs](../../tests/verify_clock_lab.cjs).
+

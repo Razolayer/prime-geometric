@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 — Relojes modulares interactivos
+
+- Se añade el laboratorio del Paper III con relojes circulares, vistas b y 1/b, bandas, residuos firmados y comparación de firmas mínimas y finas.
+- Se verifica el modelo para 5000 impares y se distingue la colisión entera del máximo de la señal continua.
+
 ## 2026-12-17 — PrimeWalk interactivo
 
 - Se añade el laboratorio del Paper II con rectas impares, parábolas de dos ramas, vértices y recorrido animado.
@@ -41,3 +46,4 @@ Consolidación de colisiones, caminata, relojes, fases, primoide, grillas, facto
 ## 0.1 — 2026-11-28
 
 Primer manuscrito de colisiones enteras y fases hiperbólicas. Estado histórico documentado en la consolidación v0.2 y el repositorio original.
+
