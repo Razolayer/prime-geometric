@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17 — FFT de primos por bandas naturales
+
+- Se añade al Laboratorio III una reconstrucción del experimento 007: 24 bandas entre cuadrados de primos consecutivos, selección de relojes, peines de exclusión, síntesis IFFT y espectro FFT recuperado.
+- Se incorpora comprobación de cobertura, tonos falsos positivos, casos 367 y 907, inspección y CSV. Se distingue la criba exacta de su representación espectral y del script histórico no recuperado.
+
 ## 2026-12-17 — Prólogos y continuidad de la investigación
 
 - Se añade a cada uno de los diez manuscritos un prólogo explicativo: pregunta original o reconstruida, ecuación motivada por la geometría, ejemplo y vínculo con las demás ramas.
@@ -57,5 +62,6 @@ Consolidación de colisiones, caminata, relojes, fases, primoide, grillas, facto
 ## 0.1 — 2026-11-28
 
 Primer manuscrito de colisiones enteras y fases hiperbólicas. Estado histórico documentado en la consolidación v0.2 y el repositorio original.
+
 
 

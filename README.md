@@ -40,6 +40,8 @@ El [laboratorio del Paper III — Relojes modulares](https://razolayer.github.io
 
 El [laboratorio del Paper IV — Sincronización de fases](https://razolayer.github.io/prime-geometric/papers/04_phase_synchronization/) explora las curvas gris, azul y naranja, las ventanas en u y |t|, la FFT unilateral y la comparación de espectros. El vínculo entre vértices del PrimeWalk, residuos normalizados, relojes y la curva gris se deriva explícitamente en los Papers II–IV.
 
+El [modo FFT por bandas naturales del Paper III](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/#fft-bandas) recupera la idea histórica del experimento 007: seleccionar relojes primos, combinar sus peines de exclusión y visualizar los tonos supervivientes en bandas entre cuadrados consecutivos. La IFFT/FFT reconstruye la máscara de una criba, no un criterio independiente de primalidad.
+
 ## Modelo unificador
 
 Para factores positivos a,b con ab=N, la normalización x=a/√N, y=b/√N lleva todos los impactos a xy=1. La coordenada racional q=x²=a/b permite tratar comparaciones y subdivisiones exactamente, sin punto flotante. La primera aparición de una dirección irreducible ocurre en el producto ab; contar solamente direcciones nuevas no distingue primos de potencias primas.
@@ -78,5 +80,6 @@ python tests/verify_factorial_geometry.py
 El proyecto distingue identidades algebraicas, teoremas con prueba, experimentos finitos e hipótesis abiertas. No se reivindica prioridad sobre resultados clásicos ni una mejora de complejidad sobre métodos conocidos. Los manuscritos son borradores abiertos a revisión. El archivo histórico conserva formulaciones anteriores, incluidas las que luego se corrigieron.
 
 Licencia: [MIT](LICENSE), conservada del repositorio original.
+
 
 

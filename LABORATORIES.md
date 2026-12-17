@@ -64,6 +64,16 @@ node tests/verify_clock_lab.cjs
 
 Verifica 5000 enteros impares (161.749 relojes), períodos, simetrías de amplitud, frecuencias y contraejemplos de firmas.
 
+### Modo FFT por bandas naturales (Paper III)
+
+- 24 bandas entre cuadrados de primos consecutivos, desde 3→5 hasta 97→101; 5096 posiciones impares. Cada reloj primo activo elimina un peine de período b en el índice de frecuencia.
+- Selección de relojes, cobertura de la banda, máscara de supervivencia, síntesis compleja por IFFT, recuperación de tonos por FFT, inspección de candidato, verificación entera y CSV. Las frecuencias físicas se recuperan por desplazamiento desde la banda base; no se confunde este espectro con la FFT de las curvas del Paper IV.
+- Ejemplos 367 y 907; al omitir el 19 en la banda 19→23 aparecen los compuestos 361 y 437. La certificación depende de la cobertura de los relojes, no de los picos FFT por sí solos.
+
+```bash
+node tests/verify_spectral_lab.cjs
+```
+
 ## Paper IV — Sincronización de fases
 
 - P impar de 11 a 99.999 y D=0,2,4. Se distingue P base de N=P−D; dominio no trivial 3≤u≤√P, mitad por simetría. No se incluye P=9 porque su ventana tiene longitud cero para FFT.
@@ -87,5 +97,6 @@ Prueba 15.045 puntos geométricos, restricciones de la naranja, colisiones exact
 - `index.html`: añadir enlace al laboratorio cuando esté disponible.
 
 Un laboratorio debe distinguir los resultados demostrados, resultados experimentales e hipótesis; no sustituye el manuscrito ni una prueba matemática.
+
 
 

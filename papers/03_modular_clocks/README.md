@@ -74,6 +74,41 @@ $$P=\frac{2abm+bR_a-aR_b}{b-a},\qquad m=k_a-k_b.$$
 
 Las soluciones se organizan en familias indexadas por $m$ y restringidas por congruencias. Es necesario determinar el índice y verificar los residuos originales. El documento histórico «004 — Bandas de pendiente racional» se menciona en los registros de la investigación; su texto íntegro no fue recuperado para esta compilación. La fórmula anterior es la parte respaldada por el paper v0.1.
 
+## 4.4. Reconstrucción de primos mediante FFT: bandas naturales (17/12/2026)
+
+**Procedencia.** La rama histórica «007 — Reconstrucción de primos mediante FFT» se discutió con relojes combinados el 27–28 de noviembre de 2026. Se recuperó el caso de los relojes $3,5,7,11,13,17,19$ y el intervalo $361\le P<529$, correspondiente a frecuencias $180,5\le f<264,5$ bajo $f=P/2$, incluyendo el ejemplo $P=367$, $f=183,5$. El script original de reconstrucción en una grilla común no está conservado; la implementación de este apartado es una reconstrucción explícita y reproducible del modelo de bandas y peines.
+
+### De los relojes a las bandas naturales
+
+Sean $p$ y $q$ primos consecutivos impares. La banda natural del último reloj $p$ es
+
+$$\boxed{p^2\le P<q^2,\qquad p^2/2\le f=P/2<q^2/2}.$$
+
+Si $P$ impar dentro de esa banda es compuesto, tiene un factor primo menor o igual que $\sqrt P<q$; por consiguiente es uno de los relojes primos hasta $p$. Recíprocamente, un primo de la banda es mayor que todos los relojes cubiertos, y no colisiona con ninguno. Por lo tanto la ausencia simultánea de colisiones en **todos los relojes primos hasta $p$** caracteriza exactamente los primos de la banda. Esta es la condición de cobertura de la criba clásica; la FFT es su representación espectral.
+
+| Último reloj $p$ | Siguiente $q$ | Banda de $P$ | Banda de $f$ |
+|---:|---:|---:|---:|
+| 3 | 5 | [9,25) | [4,5;12,5) |
+| 7 | 11 | [49,121) | [24,5;60,5) |
+| 19 | 23 | [361,529) | [180,5;264,5) |
+| 29 | 31 | [841,961) | [420,5;480,5) |
+
+### Formación del peine y reconstrucción espectral
+
+Si $P=2k+1$, el reloj $b$ colisiona cuando $P\equiv b\pmod{2b}$, es decir, cuando $k\equiv(b-1)/2\pmod b$. Cada reloj genera entonces un peine de exclusión de período $b$ en el índice de tonos (o en la frecuencia $f=k+1/2$). Para un conjunto de relojes activos $S$ se define
+
+$$M(k)=\prod_{b\in S}\left(1-\mathbf 1_{\,k\equiv(b-1)/2\pmod b}\right).$$
+
+La máscara es 1 para los tonos que sobreviven y 0 para los que colisionan. Para una reconstrucción local en la banda $p^2\le P<q^2$, hacemos $k_0=(p^2-1)/2$, $J=(q^2-p^2)/2$ y $L$ la menor potencia de dos mayor o igual que $J$. La secuencia $M_j=M(k_0+j)$, $0\le j<J$, se completa con ceros hasta $L$. Su señal compleja es
+
+$$s_n=\frac1L\sum_{j=0}^{L-1}M_j e^{2\pi i jn/L},\qquad 0\le n<L.$$
+
+Esta IFFT sintetiza el peine conjunto en banda base. La FFT de $s_n$ recupera $M_j$ (hasta precisión numérica); a cada bin se le asigna la frecuencia física $f_j=p^2/2+j$ y el entero $P_j=p^2+2j$. Es importante explicitar el desplazamiento de frecuencia y el sentido de la reconstrucción: las restricciones de los relojes construyen la máscara. La FFT no descubre primos independientemente de ellas ni reemplaza la criba. No se afirma que esta implementación sea idéntica al experimento histórico de grilla común.
+
+Si se desactiva un reloj anterior a $q$, los compuestos que solo colisionaban con ese reloj pueden sobrevivir. Con los siete relojes hasta 19, aparecen los 27 primos de [361,529). Al desactivar el 19, sobreviven también 361 y 437; estos son falsos positivos de la firma incompleta. La garantía general termina antes del cuadrado del primer primo omitido. El ejemplo 907 cae en [841,961) y se muestra en $f=453,5$.
+
+El [laboratorio interactivo, modo FFT por bandas](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/#fft-bandas) permite elegir 24 bandas hasta la del reloj 97, activar o desactivar cada reloj, observar los peines, consultar la señal sintetizada, su FFT y los tonos verificados. El verificador contrasta 5096 posiciones impares, omisiones individuales y la transformada contra una DFT directa. La clasificación exacta de los tonos se comprueba por divisibilidad, y la reconstrucción visual se evalúa aparte.
+
 ## 1. Dos nociones de reloj
 
 La señal original de colisión para un entero $N$ impar y un candidato impar $b$ es
@@ -103,5 +138,6 @@ Para un conjunto de relojes de primos pequeños, evitar los ceros equivale a ser
 ## Laboratorio interactivo
 
 El [laboratorio del Paper III](https://razolayer.github.io/prime-geometric/papers/03_modular_clocks/) permite alternar las coordenadas b y z=1/b, explorar las bandas y el residuo firmado, inspeccionar el reloj circular y comparar períodos mínimos y finos. La clasificación usa divisibilidad exacta hasta la raíz; ni las muestras de la función continua ni las firmas finitas certifican por sí mismas la primalidad. El caso 1807 frente a 907 permite comprobar esa distinción. El verificador de 5000 impares está en [verify_clock_lab.cjs](../../tests/verify_clock_lab.cjs).
+
 
 
