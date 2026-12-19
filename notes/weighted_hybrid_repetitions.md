@@ -55,3 +55,14 @@ Prueba de reanudación ejecutada en ChatGPT: dos corridas de presupuesto 1,8 s, 
 Primero ejecutar baseline contra Q07 y subir Q08.json y detalles por núcleo. Así quedan resultados disponibles mientras luego se ejecuta frontier durante tres horas. Subir los resúmenes y JSONL de frontera al terminar. Si el proceso se interrumpe, reanudar con el mismo comando; si se quiere prolongar otra sesión, el mismo comando continúa desde los checkpoints. No se ejecutó aquí la frontera completa ni se garantiza su tiempo exacto o consumo de disco: se mide en el PC local. No hay límite superior explícito en q, solo en r, k y e y presupuesto temporal.
 
 Dirección posterior: aprovechar el rechazo modular de una clase CRT para excluir múltiples r a la vez (sin volver a la potencia modular por candidato); investigar periodos de r de la congruencia restante, y centros no enteros. La frontera observará qué familias escalan y dará datos para esa deducción; no establece una conexión con factorización ordinaria.
+
+## 5. Baseline local confirmado (Q08)
+
+[Q08.json](../local-test/results/local/Q08.json), Windows/Python, ocho procesos, PASS contra los 24 archivos Q07. Tiempo total 24,409 s, de los cuales 19,701 s corresponden al índice de órdenes. Los autotests repiten 135.168 casos de valuaciones, seis núcleos contra Q06 y coherencia de doce núcleos. Se reproducen 692 y 7946 impactos de media familia; la unión de ambos perfiles es exactamente la de Q07: 8299 (16598 con complementos).
+
+| Perfil | Pares Q07 | Pares Q08 | Potencias modulares Q08 | Tiempo Q07 (s) | Tiempo Q08 (s) |
+|---|---:|---:|---:|---:|---:|
+| Profundo | 2489952 | 1133999 | 74070 | 1,097 | 0,992 |
+| Ancho | 141505199 | 48514071 | 430935 | 5,155 | 3,021 |
+
+Tiempo de búsqueda conjunto 4,013 s frente a 6,252 s en Q07 (aprox. 1,56×, una ejecución de cada método en el mismo PC, no un benchmark repetido). El tiempo total baja de 26,268 a 24,409 s: domina la construcción del índice. La frontera de tres horas no usa tal índice. El selector eligió árbol para k=1..6 (profundo) y k=1..5 (ancho); progresión para los restantes. La frontera está en ejecución según el usuario, aún sin resultados finales confirmados en GitHub.
