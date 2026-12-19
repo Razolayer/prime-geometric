@@ -66,3 +66,26 @@ Dirección posterior: aprovechar el rechazo modular de una clase CRT para exclui
 | Ancho | 141505199 | 48514071 | 430935 | 5,155 | 3,021 |
 
 Tiempo de búsqueda conjunto 4,013 s frente a 6,252 s en Q07 (aprox. 1,56×, una ejecución de cada método en el mismo PC, no un benchmark repetido). El tiempo total baja de 26,268 a 24,409 s: domina la construcción del índice. La frontera de tres horas no usa tal índice. El selector eligió árbol para k=1..6 (profundo) y k=1..5 (ancho); progresión para los restantes. La frontera está en ejecución según el usuario, aún sin resultados finales confirmados en GitHub.
+
+## 6. Frontera local confirmada (tres horas)
+
+[Q08_frontier.json](../local-test/results/local/Q08_frontier.json), estado time_budget_checkpointed, tiempo 10800,696 s. No agotó el dominio. Ocho núcleos procesados, con cobertura distinta según densidad de clases. Los recuentos corresponden a ventanas completas registradas.
+
+| k | r cubierto hasta | Pares CRT evaluados, mitad | Impactos, mitad |
+|---:|---:|---:|---:|
+| 8 | 717973380811 | 11101999983 | 1390 |
+| 9 | 945428178000 | 36499999336 | 4756 |
+| 10 | 2675662575844 | 35827999786 | 4612 |
+| 11 | 10633391460830 | 26836000064 | 1449 |
+| 12 | 23635292887516 | 36451999927 | 1639 |
+| 13 | 88838403647136 | 26104000005 | 321 |
+| 14 | 228921745579968 | 33151999808 | 331 |
+| 15 | 669043769260685 | 11829999988 | 100 |
+
+Total: 217803998897 pares CRT, 14598 impactos de media familia (29196 contando complementos), distintos por dominio (k,r,e) y sin solapamiento con el baseline. El horizonte común previsto de 10^15 no se alcanzó; se puede reanudar. No se auditaron individualmente los archivos JSONL en esta revisión; los conteos proceden del resumen.
+
+Récord de k=15: a/d=7174453/14348907, t=4782969, r=624801801638630, e=−213, c=−4, A₀=−6784822420. Longitud primitiva l=2988407648381716492470, A=-4239169271814169562084604.
+
+$$q=\frac{24619582939976831(4^{2988407648381716492470}-1)}{33142134068627154082034973121496060775}.$$
+
+Se revalidó independientemente el récord por división larga del núcleo, cola modular (ΔU=0, ΔS=−4), identidad de momentos, cociente y congruencia exacta, usando enteros arbitrarios. No se materializaron q ni lq. Aproximadamente 1,8·10^21 cifras decimales de q. La frontera confirma la escalabilidad de las familias de firmas, pero no resuelve la inversión del índice ni la factorización ordinaria. Conviene estudiar esas cuestiones antes de dedicar otra corrida larga a aumentar el récord.
