@@ -33,3 +33,31 @@ Smoke test en ChatGPT hasta l=40 con R=64 y R=2048: ambos reprodujeron exactamen
 Nueva prueba local solicitada, todavía pendiente: barrido profundo l=1..4096, R=64; barrido ancho l=1..512, R=2048; ocho procesos, sin límite q; resultados segmentados por lotes de 64 longitudes. Se preserva la verificación contra Q04. Las dos búsquedas se solapan, por lo que sus conteos no deben sumarse como impactos únicos.
 
 Código: [small_offsets.py](../local-test/small_offsets.py). Datos previos: [Q04 local](../local-test/results/local/Q04.json). El nexo con factorización permanece abierto.
+
+## Ejecución local confirmada (Q05)
+
+[Q05.json](../local-test/results/local/Q05.json): Windows, ocho procesos, 11,6265 s globales; ambos perfiles reproducen el subconjunto exacto esperado de Q04 (40 longitudes) y la enumeración independiente de l=1..6.
+
+| Perfil | Longitud máxima | Radio | Direcciones en media ventana | Bloques compatibles comprobados | Impactos finitos primitivos |
+|---|---:|---:|---:|---:|---:|
+| Profundo | 4096 | 64 | 1611402473 | 359291 | 20 |
+| Ancho | 512 | 2048 | 807318653 | 1186737 | 50 |
+
+La reducción de direcciones a bloques compatibles es ≈4484,95× y ≈680,28× respectivamente; no es una aceleración temporal contra una implementación ingenua medida. Los perfiles se solapan y no se suman directamente como impactos únicos.
+
+Longitudes profundas con impactos primitivos: 10,27,110,330,1197,1971,2030,2418,2436,3690.
+Longitudes anchas: 10,27,30,42,63,110,189,210,234,310,330,342,378,406,410.
+
+## Nueva observación exacta: núcleo racional del récord de l=3690
+
+En el resultado profundo de mayor número de columnas, $l=3690$, $U=5330$, $S=19675908$, $A=8208$, $\varepsilon=39$. Su q tiene 2217 dígitos y $lq$ tiene 2220. Se verificó por separado con aritmética entera que
+
+$$B=\frac{13}{27}(4^{3690}-1)+39,\qquad q=\frac{76(4^{3690}-1)}{14750775}.$$
+
+Como $U/(3l)=13/27$ y el orden multiplicativo de 4 módulo 27 es 9, el núcleo asintótico es el bloque cuaternario **132310021** repetido 410 veces. Sumar 39 cambia solamente el último bloque de 9 dígitos a **132310300**, preservando la suma de dígitos 13 y aumentando su suma ponderada de 137 a 145. La firma encontrada coincide exactamente con 409 copias del núcleo y una copia corregida; su período primitivo completo es 3690, no 9.
+
+En efecto, el núcleo de longitud 9 tiene $A_0=137-9\cdot13=20$. Repetirlo 410 veces aporta $410A_0=8200$ a $A$; la corrección terminal suma 8. La fórmula de Q05 devuelve $A=8208$ sin materializar todas las columnas de la firma expandida.
+
+### Dirección siguiente: parametrización por núcleos racionales
+
+Si el centro $U/(3l)=a/d$ está reducido y $\gcd(d,4)=1$, su expansión cuaternaria es periódica de período $t=\operatorname{ord}_d(4)$ para d>1. Cuando $t\mid l$, el centro $B_\infty=a(4^l-1)/d$ es entero, obtenido repitiendo un bloque de longitud t. Un desplazamiento pequeño que no desborde el sufijo puede estudiarse mediante los momentos del último bloque y la repetición del núcleo. Si preserva el total de dígitos, el valor de U continúa siendo compatible; aún hay que verificar integridad y positividad de q. Centros con denominador par necesitan tratamiento separado. La nueva parametrización es una posible reducción de trabajo para una familia de ventanas, no una afirmación de que todos los impactos tengan núcleo corto; tampoco demuestra una conexión con factorización.
