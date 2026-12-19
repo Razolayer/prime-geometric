@@ -70,5 +70,6 @@ No se ha recuperado el texto completo del documento 004, todos los scripts, grá
 - [Inversión por momentos y divisores (Q04)](notes/weighted_moment_cycles.md).
 - [Desplazamientos pequeños sin factorizar D (Q05)](notes/weighted_small_offsets.md).
 - [Núcleos racionales, clasificación de familias y exclusión de ramas (Q06)](notes/weighted_rational_families.md).
+- [Generación de repeticiones por árbol de factores y órdenes (Q07)](notes/weighted_repetition_tree.md).
 
 Resultados y scripts: [local-test](local-test/). La rama estudia impactos de firmas; no establece un algoritmo de primalidad o factorización.
