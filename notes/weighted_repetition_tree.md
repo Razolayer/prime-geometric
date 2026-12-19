@@ -194,7 +194,7 @@ Si c=0 no puede cumplirse: v₃(A)=v₃(r). Si c≠0 pero v₃(r)≠v₃(c), la 
 
 $$\boxed{r\equiv -c A_0(k)^{-1}\pmod{t\,3^{v_3(c)+v_3(e)}}.}$$
 
-Recíprocamente, esa congruencia implica v₃(r)=v₃(c) (el módulo contiene al menos una potencia adicional de 3) y satisface exactamente la condición 3-ádica de q. No garantiza el resto de la divisibilidad ni el signo. En la cola estable, se pueden enumerar solamente los r de esta progresión para dicho e. La coherencia de A₀ entre escalas explica que estas clases sean anidadas en k para c,e fijos cuando los offsets existen: la inversa se conserva al reducir de un módulo al anterior hasta la precisión t; para módulos extendidos por v₃(c)+v₃(e), la anidación general requiere comprobar la precisión adicional, no se presupone.
+Recíprocamente, esa congruencia implica v₃(r)=v₃(c) (el módulo contiene al menos una potencia adicional de 3) y satisface exactamente la condición 3-ádica de q. No garantiza el resto de la divisibilidad ni el signo. En la cola estable, se pueden enumerar solamente los r de esta progresión para dicho e. La coherencia de A₀ entre escalas implica que estas clases sean anidadas en k para c fijo y e no divisible por 3: la inversa se conserva hasta precisión t, y multiplicar por c aporta las v₃(c) cifras adicionales requeridas. Para e divisible por 3, la anidación de la condición más fuerte puede requerir precisión adicional y no se presupone.
 
 ### Dirección Q08: híbrido de progresiones y árbol
 
