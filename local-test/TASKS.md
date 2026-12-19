@@ -2,13 +2,13 @@
 
 Responsables: Ariel Lugones / ChatGPT (hipótesis y revisión) y Codex local (implementación y mediciones).
 Fuente: [nota de escalera ponderada y poda](../notes/weighted_quaternary_branch_pruning.md).
-Estado inicial: todos pendientes; los benchmarks históricos no son resultados reproducidos.
+Estado inicial: todos pendientes; Q01 validada el 19/12/2026 en el entorno de ChatGPT; los benchmarks históricos no son resultados reproducidos.
 
 ## Orden de ejecución
 
 | ID | Tarea | Estado |
 |---|---|---|
-| Q01 | Restaurar diagonal dentada y ventanas | Pendiente |
+| Q01 | Restaurar diagonal dentada y ventanas | Validada (ChatGPT; [resultados](results/Q01.json)) |
 | Q02 | Empaquetar alturas y excluir ramas por firma | Pendiente |
 | Q03 | Acarreos y DFS residual exacta | Pendiente |
 | Q04 | Poda homográfica con intervalos enteros | Pendiente |

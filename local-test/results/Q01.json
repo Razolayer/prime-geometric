@@ -1,0 +1,166 @@
+{
+  "task": "Q01",
+  "status": "pass",
+  "utc": "2026-12-19T09:04:13.729538+00:00",
+  "revision_before": "47d566113586d79f42eca82ea1314b78e96509e3",
+  "command": "python weighted_staircase.py --revision 47d566113586d79f42eca82ea1314b78e96509e3",
+  "python": "3.12.16",
+  "system": "Linux",
+  "logical_cpus": 9,
+  "worker_processes": 1,
+  "elapsed_s_total": 2.355246507000004,
+  "windows_checked": 30948,
+  "rows": [
+    {
+      "m": 1,
+      "signatures": 4,
+      "distinct_heights": 4,
+      "height_min": 0,
+      "height_max": 0.75,
+      "impacts": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 1.1606999976265797e-05
+    },
+    {
+      "m": 2,
+      "signatures": 16,
+      "distinct_heights": 13,
+      "height_min": 0,
+      "height_max": 3.0,
+      "impacts": [
+        0,
+        5,
+        10,
+        15
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 1.1846999996123486e-05
+    },
+    {
+      "m": 3,
+      "signatures": 64,
+      "distinct_heights": 28,
+      "height_min": 0,
+      "height_max": 6.75,
+      "impacts": [
+        0,
+        21,
+        42,
+        63
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 3.055500002346889e-05
+    },
+    {
+      "m": 4,
+      "signatures": 256,
+      "distinct_heights": 49,
+      "height_min": 0,
+      "height_max": 12.0,
+      "impacts": [
+        0,
+        85,
+        170,
+        255
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.00011596199999530654
+    },
+    {
+      "m": 5,
+      "signatures": 1024,
+      "distinct_heights": 76,
+      "height_min": 0,
+      "height_max": 18.75,
+      "impacts": [
+        0,
+        341,
+        682,
+        1023
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.0005473220000169476
+    },
+    {
+      "m": 6,
+      "signatures": 4096,
+      "distinct_heights": 109,
+      "height_min": 0,
+      "height_max": 27.0,
+      "impacts": [
+        0,
+        1365,
+        2730,
+        4095
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.0026843379999945682
+    },
+    {
+      "m": 7,
+      "signatures": 16384,
+      "distinct_heights": 148,
+      "height_min": 0,
+      "height_max": 36.75,
+      "impacts": [
+        0,
+        5461,
+        10922,
+        16383
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.002322020999997676
+    },
+    {
+      "m": 8,
+      "signatures": 65536,
+      "distinct_heights": 193,
+      "height_min": 0,
+      "height_max": 48.0,
+      "impacts": [
+        0,
+        21845,
+        43690,
+        65535
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.009230288999987124
+    },
+    {
+      "m": 9,
+      "signatures": 262144,
+      "distinct_heights": 244,
+      "height_min": 0,
+      "height_max": 60.75,
+      "impacts": [
+        0,
+        87381,
+        174762,
+        262143
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.03522579700000961
+    },
+    {
+      "m": 10,
+      "signatures": 1048576,
+      "distinct_heights": 301,
+      "height_min": 0,
+      "height_max": 75.0,
+      "impacts": [
+        0,
+        349525,
+        699050,
+        1048575
+      ],
+      "nonuniform_impacts": [],
+      "elapsed_s": 0.14682426199999554
+    }
+  ],
+  "notes": "Exact integer audits and Fraction windows. Float only for plots. CPU model and RSS not measured by this script."
+}
