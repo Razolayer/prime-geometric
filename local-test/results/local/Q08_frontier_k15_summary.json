@@ -1,0 +1,42 @@
+{
+  "config": {
+    "k": 15,
+    "rmin": 1,
+    "rmax": 1000000000000000,
+    "radius": 8192,
+    "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+  },
+  "resumed_at": 1,
+  "next_r": 669043769260686,
+  "covered_through": 669043769260685,
+  "complete": false,
+  "windows": 5915,
+  "counts": {
+    "generated_pairs_half": 11829999988,
+    "sign_rejected": 3842914941,
+    "base_modular_tests": 660229845,
+    "base_modular_rejected": 7987084237,
+    "final_modular_tests": 810,
+    "final_rejected": 710,
+    "hits_half": 100
+  },
+  "largest_l": {
+    "a": 7174453,
+    "d": 14348907,
+    "t": 4782969,
+    "r": 624801801638630,
+    "l": 2988407648381716492470,
+    "e": -213,
+    "A": -4239169271814169562084604,
+    "delta_U": 0,
+    "delta_S": -4,
+    "period": 2988407648381716492470,
+    "q_type": "finite",
+    "q_num": 24619582939976831,
+    "q_den": 33142134068627154082034973121496060775
+  },
+  "files": [
+    "Q08_frontier_k15_part00001.jsonl"
+  ],
+  "elapsed_s": 10800.22834870001
+}

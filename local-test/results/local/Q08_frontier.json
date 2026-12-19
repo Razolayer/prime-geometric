@@ -1,0 +1,349 @@
+{
+  "task": "Q08",
+  "mode": "frontier",
+  "status": "time_budget_checkpointed",
+  "revision_before": "77fb12ee486d1bbffe5955ef792a38dd40f44f2e",
+  "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2",
+  "hours_requested": 3.0,
+  "workers": 8,
+  "rows": [
+    {
+      "config": {
+        "k": 8,
+        "rmin": 50000001,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 50000001,
+      "next_r": 717973380812,
+      "covered_through": 717973380811,
+      "complete": false,
+      "windows": 5551,
+      "counts": {
+        "generated_pairs_half": 11101999983,
+        "sign_rejected": 4754202985,
+        "base_modular_tests": 993426367,
+        "base_modular_rejected": 6347780565,
+        "final_modular_tests": 16433,
+        "final_rejected": 15043,
+        "hits_half": 1390
+      },
+      "largest_l": {
+        "a": 3280,
+        "d": 6561,
+        "t": 2187,
+        "r": 717146552486,
+        "l": 1568399510286882,
+        "e": 3810,
+        "A": 56128192076869272,
+        "delta_U": 0,
+        "delta_S": -4,
+        "period": 1568399510286882,
+        "q_type": "finite",
+        "q_num": 1069352844019,
+        "q_den": 535672808695563566735799970515
+      },
+      "files": [
+        "Q08_frontier_k08_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.499221100006
+    },
+    {
+      "config": {
+        "k": 9,
+        "rmin": 50000001,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 50000001,
+      "next_r": 945428178001,
+      "covered_through": 945428178000,
+      "complete": false,
+      "windows": 18250,
+      "counts": {
+        "generated_pairs_half": 36499999336,
+        "sign_rejected": 16660839790,
+        "base_modular_tests": 768667448,
+        "base_modular_rejected": 19839110639,
+        "final_modular_tests": 48907,
+        "final_rejected": 44151,
+        "hits_half": 4756
+      },
+      "largest_l": {
+        "a": 9841,
+        "d": 19683,
+        "t": 6561,
+        "r": 944910054550,
+        "l": 6199554867902550,
+        "e": -2631,
+        "A": -645194034347285520,
+        "delta_U": 0,
+        "delta_S": -20,
+        "period": 6199554867902550,
+        "q_type": "finite",
+        "q_num": 1638962643772,
+        "q_den": 770622758373061204071038683875
+      },
+      "files": [
+        "Q08_frontier_k09_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.281441199972
+    },
+    {
+      "config": {
+        "k": 10,
+        "rmin": 50000001,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 50000001,
+      "next_r": 2675662575845,
+      "covered_through": 2675662575844,
+      "complete": false,
+      "windows": 17914,
+      "counts": {
+        "generated_pairs_half": 35827999786,
+        "sign_rejected": 16909501570,
+        "base_modular_tests": 685696910,
+        "base_modular_rejected": 18918469516,
+        "final_modular_tests": 28700,
+        "final_rejected": 24088,
+        "hits_half": 4612
+      },
+      "largest_l": {
+        "a": 29524,
+        "d": 59049,
+        "t": 19683,
+        "r": 2675119122130,
+        "l": 52654369680884790,
+        "e": 123,
+        "A": 7651188454777676892,
+        "delta_U": 0,
+        "delta_S": -8,
+        "period": 52654369680884790,
+        "q_type": "finite",
+        "q_num": 32393387080127,
+        "q_den": 4331343869308887985743934133025
+      },
+      "files": [
+        "Q08_frontier_k10_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.36945920001
+    },
+    {
+      "config": {
+        "k": 11,
+        "rmin": 50000001,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 50000001,
+      "next_r": 10633391460831,
+      "covered_through": 10633391460830,
+      "complete": false,
+      "windows": 13418,
+      "counts": {
+        "generated_pairs_half": 26836000064,
+        "sign_rejected": 14475506460,
+        "base_modular_tests": 690729883,
+        "base_modular_rejected": 12360483806,
+        "final_modular_tests": 9798,
+        "final_rejected": 8349,
+        "hits_half": 1449
+      },
+      "largest_l": {
+        "a": 88573,
+        "d": 177147,
+        "t": 59049,
+        "r": 10556864569286,
+        "l": 623372295951769014,
+        "e": -555,
+        "A": -83259752802669993384,
+        "delta_U": 0,
+        "delta_S": -16,
+        "period": 623372295951769014,
+        "q_type": "finite",
+        "q_num": 39166978461706,
+        "q_den": 304364631838105982245252779310185
+      },
+      "files": [
+        "Q08_frontier_k11_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.320543300011
+    },
+    {
+      "config": {
+        "k": 12,
+        "rmin": 50000001,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 50000001,
+      "next_r": 23635292887517,
+      "covered_through": 23635292887516,
+      "complete": false,
+      "windows": 18226,
+      "counts": {
+        "generated_pairs_half": 36451999927,
+        "sign_rejected": 17353099027,
+        "base_modular_tests": 617170939,
+        "base_modular_rejected": 19098889792,
+        "final_modular_tests": 11108,
+        "final_rejected": 9469,
+        "hits_half": 1639
+      },
+      "largest_l": {
+        "a": 265720,
+        "d": 531441,
+        "t": 177147,
+        "r": 23371949629588,
+        "l": 4140270761032625436,
+        "e": -102,
+        "A": -706003727765349888288,
+        "delta_U": 0,
+        "delta_S": -8,
+        "period": 4140270761032625436,
+        "q_type": "finite",
+        "q_num": 2442041487497,
+        "q_den": 18143662439945718173119377562569
+      },
+      "files": [
+        "Q08_frontier_k12_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.070700300013
+    },
+    {
+      "config": {
+        "k": 13,
+        "rmin": 1,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 1,
+      "next_r": 88838403647137,
+      "covered_through": 88838403647136,
+      "complete": false,
+      "windows": 13052,
+      "counts": {
+        "generated_pairs_half": 26104000005,
+        "sign_rejected": 10839988103,
+        "base_modular_tests": 651482368,
+        "base_modular_rejected": 15264008775,
+        "final_modular_tests": 3127,
+        "final_rejected": 2806,
+        "hits_half": 321
+      },
+      "largest_l": {
+        "a": 797161,
+        "d": 1594323,
+        "t": 531441,
+        "r": 88814434355270,
+        "l": 47199631808199044070,
+        "e": -1986,
+        "A": -35628188153167223784576,
+        "delta_U": 0,
+        "delta_S": -16,
+        "period": 47199631808199044070,
+        "q_type": "finite",
+        "q_num": 2793363401986864,
+        "q_den": 1040666135154113098990140475345414425
+      },
+      "files": [
+        "Q08_frontier_k13_part00001.jsonl"
+      ],
+      "elapsed_s": 10799.8473237
+    },
+    {
+      "config": {
+        "k": 14,
+        "rmin": 1,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 1,
+      "next_r": 228921745579969,
+      "covered_through": 228921745579968,
+      "complete": false,
+      "windows": 16576,
+      "counts": {
+        "generated_pairs_half": 33151999808,
+        "sign_rejected": 14667695578,
+        "base_modular_tests": 591532176,
+        "base_modular_rejected": 18484300731,
+        "final_modular_tests": 3499,
+        "final_rejected": 3168,
+        "hits_half": 331
+      },
+      "largest_l": {
+        "a": 2391484,
+        "d": 4782969,
+        "t": 1594323,
+        "r": 227513982687740,
+        "l": 362730775420665700020,
+        "e": -1419,
+        "A": -311808257274689493862896,
+        "delta_U": 0,
+        "delta_S": -16,
+        "period": 362730775420665700020,
+        "q_type": "finite",
+        "q_num": 370405458497509,
+        "q_den": 665368482084903226045796484634773075
+      },
+      "files": [
+        "Q08_frontier_k14_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.166809999995
+    },
+    {
+      "config": {
+        "k": 15,
+        "rmin": 1,
+        "rmax": 1000000000000000,
+        "radius": 8192,
+        "source_sha256": "1f66fb8e4332624348261b5189e49f21d6fb55d38d62ca3f7500ebdfdde199a2"
+      },
+      "resumed_at": 1,
+      "next_r": 669043769260686,
+      "covered_through": 669043769260685,
+      "complete": false,
+      "windows": 5915,
+      "counts": {
+        "generated_pairs_half": 11829999988,
+        "sign_rejected": 3842914941,
+        "base_modular_tests": 660229845,
+        "base_modular_rejected": 7987084237,
+        "final_modular_tests": 810,
+        "final_rejected": 710,
+        "hits_half": 100
+      },
+      "largest_l": {
+        "a": 7174453,
+        "d": 14348907,
+        "t": 4782969,
+        "r": 624801801638630,
+        "l": 2988407648381716492470,
+        "e": -213,
+        "A": -4239169271814169562084604,
+        "delta_U": 0,
+        "delta_S": -4,
+        "period": 2988407648381716492470,
+        "q_type": "finite",
+        "q_num": 24619582939976831,
+        "q_den": 33142134068627154082034973121496060775
+      },
+      "files": [
+        "Q08_frontier_k15_part00001.jsonl"
+      ],
+      "elapsed_s": 10800.22834870001
+    }
+  ],
+  "elapsed_s_total": 10800.696219300007,
+  "utc": "2026-12-19T18:32:49.439134+00:00"
+}
