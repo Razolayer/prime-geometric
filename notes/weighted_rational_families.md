@@ -116,7 +116,7 @@ El bloque primitivo de longitud 8.361.630 surge del núcleo a/d=1093/2187, t=729
 $$l=8361630,\quad A=-206024148,\quad
 q=\frac{23551(4^{8361630}-1)}{10861569233325}.$$
 
-El bloque B=1093(4^l−1)/2187−453 tiene período primitivo l; q tiene 5.034.195 cifras decimales y lq tiene 5.034.202 (longitudes de cifras calculadas por logaritmos a 60 cifras de precisión, lejos de los límites enteros; no se expandieron los enteros). Los tres impactos comparten r, A y los momentos de perturbación, pero q distinto. Frente a l=3690 de Q05, la longitud primitiva máxima aumenta por un factor exacto 2266.
+El bloque B=1093(4^l−1)/2187−453 tiene período primitivo l; q tiene 5.034.195 cifras decimales y lq tiene 5.034.202 (longitudes de cifras calculadas por logaritmos a 60 cifras de precisión, lejos de los límites enteros; no se expandieron los enteros). Los tres impactos comparten r, A y los momentos de perturbación, pero q distinto. Frente a l=3690 de Q05, la longitud primitiva máxima aumenta por un factor aproximado de 2266,02.
 
 ### Nueva observación: repeticiones compartidas entre escalas
 
