@@ -1,0 +1,24 @@
+{
+  "row": {
+    "k": 11,
+    "d": 177147,
+    "t": 59049,
+    "A0": -7886788,
+    "first_r": 1,
+    "groups": 7,
+    "counts": {
+      "nonzero_offsets_compatible": 27,
+      "theoretical_pairs_half": 1350000000,
+      "generated_pairs_half": 331879,
+      "sign_or_zero_rejected": 158387,
+      "base_valuation_rejected": 173492,
+      "tree_nodes": 44745,
+      "index_options": 44736,
+      "exponent_subtrees_cut": 2929,
+      "whole_group_excluded": 1,
+      "tree_pairs_excluded": 1349668121
+    },
+    "elapsed_s": 0.4182681000092998
+  },
+  "hits_half": []
+}
