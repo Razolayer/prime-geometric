@@ -1,9 +1,16 @@
 1. Desde `local-test/`, ejecutá:
 
    ```bash
-   python repetition_tree.py --deep-k 12 --deep-r 50000000 --deep-radius 64 --wide-k 12 --wide-r 10000000 --wide-radius 8192 --workers 8 --reference results/local/Q06.json --output results/local --revision $(git rev-parse HEAD)
+   python hybrid_repetitions.py --mode baseline --workers 8 --reference results/local/Q07.json --output results/local --revision $(git rev-parse HEAD)
    ```
 
-2. Devolvé la salida de consola, tiempo y errores.
-3. Subí todos los archivos `results/local/Q07*.json` a GitHub.
-4. No avances a otra tarea.
+2. Subí `results/local/Q08.json`, `results/local/Q08_deep_k*.json` y `results/local/Q08_wide_k*.json` a GitHub antes de continuar.
+3. Ejecutá:
+
+   ```bash
+   python hybrid_repetitions.py --mode frontier --workers 8 --hours 3 --kmin 8 --kmax 15 --frontier-r 1000000000000000 --frontier-start 50000001 --frontier-radius 8192 --chunk-pairs 2000000 --output results/local --revision $(git rev-parse HEAD)
+   ```
+
+4. Conservá el proceso activo hasta que termine. Si se interrumpe, reejecutá el mismo comando (sin iniciar instancias simultáneas).
+5. Subí `results/local/Q08_frontier*.json` y `results/local/Q08_frontier*.jsonl`. Devolvé tiempos, salida y errores.
+6. No avances a otra tarea.
