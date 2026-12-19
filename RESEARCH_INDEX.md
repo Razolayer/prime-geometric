@@ -72,5 +72,6 @@ No se ha recuperado el texto completo del documento 004, todos los scripts, grá
 - [Núcleos racionales, clasificación de familias y exclusión de ramas (Q06)](notes/weighted_rational_families.md).
 - [Generación de repeticiones por árbol de factores y órdenes (Q07)](notes/weighted_repetition_tree.md).
 - [Generador híbrido 2/3-ádico y frontera reanudable (Q08)](notes/weighted_hybrid_repetitions.md).
+- [Prueba de conexión entre diagonal y factorización (Q09)](notes/weighted_diagonal_factor_bridge.md).
 
 Resultados y scripts: [local-test](local-test/). La rama estudia impactos de firmas; no establece un algoritmo de primalidad o factorización.
