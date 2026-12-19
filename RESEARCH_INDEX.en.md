@@ -52,3 +52,7 @@ The sequence is not a chain of independent primality tests. Theorems, representa
 The original historical records and notes are retained in Spanish: [2023 origin](archive/2023/origen.md), [consolidation v0.2](archive/2026/PRIME_Investigacion_v0.2.md), [original manuscripts](archive/2026/manuscritos_v0.1/), [visualization branches](notes/visualization_branches.md), [open questions](notes/open_questions.md). See [reproducible tests](tests/) and [benchmarks](benchmarks/).
 
 The complete document 004, all old scripts, plots and conversations were not recovered. Historical references include Fermat, Dirichlet, Stern–Brocot, unitary divisors, Wilson, Legendre and CRT. Further literature review and comparative complexity evaluation remain necessary. No manuscript implies peer review or scientific priority.
+
+## Later experimental branch — weighted quaternary signatures
+
+The research notes below are in Spanish: [weighted staircase and branch pruning](notes/weighted_quaternary_branch_pruning.md), [exact diagonal exclusion](notes/weighted_diagonal_exclusion.md), [21-digit cycles](notes/weighted_cycle21.md), [moment inversion (Q04)](notes/weighted_moment_cycles.md), and [small offsets without factoring D (Q05)](notes/weighted_small_offsets.md). Scripts and results: [local-test](local-test/). These concern signature impacts, not an established primality or factorization algorithm.

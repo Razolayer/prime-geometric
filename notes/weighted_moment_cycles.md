@@ -19,3 +19,7 @@ La completitud cubre todos los q positivos para cada longitud estudiada, suponie
 Código: [moment_cycles.py](../local-test/moment_cycles.py).
 Resultado preliminar l=21: [Q04_21.json](../local-test/results/Q04_21.json).
 Barrido local solicitado: longitudes 1..40, sin cota de q.
+
+## Barrido independiente en la PC local
+
+[Q04.json](../local-test/results/local/Q04.json) confirmó longitudes 1–40 sin cota de q en 26,447 s; 5.231.042 comprobaciones, 124 impactos finitos primitivos. Los períodos no vacíos fueron 10, 20, 21, 24, 27, 30, 36 y 40, con 2, 2, 14, 2, 6, 86, 6 y 6 impactos respectivamente. Máximo: período 40, q=23757147741377639, m=950285909655105560. Nueva derivación: [desplazamientos pequeños](weighted_small_offsets.md).

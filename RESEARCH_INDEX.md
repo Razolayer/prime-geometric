@@ -61,3 +61,13 @@ El recorrido no es una cadena de pruebas de primalidad independientes. Se preser
 
 No se ha recuperado el texto completo del documento 004, todos los scripts, gráficos o chats antiguos. Los antecedentes conocidos incluyen Fermat, Dirichlet, Stern–Brocot, divisores unitarios, Wilson, Legendre y CRT. Quedan pendientes revisión bibliográfica específica y evaluación comparativa de complejidad. Ningún texto implica revisión por pares ni prioridad científica.
 
+
+## Rama experimental posterior — firmas cuaternarias ponderadas
+
+- [Escalera, ventanas y poda de ramas](notes/weighted_quaternary_branch_pruning.md).
+- [Exclusión exacta de impactos](notes/weighted_diagonal_exclusion.md).
+- [Ciclos de 21 columnas](notes/weighted_cycle21.md).
+- [Inversión por momentos y divisores (Q04)](notes/weighted_moment_cycles.md).
+- [Desplazamientos pequeños sin factorizar D (Q05)](notes/weighted_small_offsets.md).
+
+Resultados y scripts: [local-test](local-test/). La rama estudia impactos de firmas; no establece un algoritmo de primalidad o factorización.
