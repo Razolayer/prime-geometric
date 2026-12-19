@@ -1,0 +1,129 @@
+{
+  "task": "Q06",
+  "status": "pass",
+  "utc": "2026-12-19T10:11:20.041893+00:00",
+  "revision_before": "20e9a131fb8598730ff1215a6f46342f020f25aa",
+  "system": "Windows",
+  "python": "3.13.0",
+  "workers": 8,
+  "selftest": {
+    "Q05_window_lengths": 40,
+    "matched_half": 1,
+    "record_l3690": "pass"
+  },
+  "profiles": [
+    {
+      "profile": "deep",
+      "denominator_max": 511,
+      "balanced_power_max": 10,
+      "r_max": 200000,
+      "radius": 64,
+      "counts": {
+        "cores_half": 26598,
+        "balanced_cores_half": 10,
+        "candidate_pairs_half": 686228400000,
+        "digit_or_boundary_rejected": 686188199048,
+        "whole_offset_families_excluded": 3429935,
+        "free_offset_families": 201,
+        "moment_compatible": 40200952,
+        "sign_or_zero_rejected": 18000469,
+        "three_adic_rejected": 10485752,
+        "two_adic_rejected": 11400165,
+        "modular_tests": 114566,
+        "modular_rejected": 114503,
+        "hits_half": 63,
+        "singleton_offset_families": 1006,
+        "uniform_hits_half": 200000
+      },
+      "primitive_finite_full": 126,
+      "largest_l": {
+        "a": 364,
+        "d": 729,
+        "t": 243,
+        "r": 11470,
+        "l": 2787210,
+        "e": -39,
+        "A": -22068288,
+        "delta_U": 0,
+        "delta_S": -8,
+        "period": 2787210,
+        "q_type": "finite",
+        "q_num": 7568,
+        "q_den": 311700662325
+      },
+      "audit_q05": [
+        {
+          "profile": "deep",
+          "matched_half": 6,
+          "max_l": 4096,
+          "radius": 64
+        },
+        {
+          "profile": "wide",
+          "matched_half": 4,
+          "max_l": 512,
+          "radius": 64
+        }
+      ],
+      "detail": "Q06_deep.json",
+      "elapsed_s": 9.122724099986954
+    },
+    {
+      "profile": "wide",
+      "denominator_max": 127,
+      "balanced_power_max": 8,
+      "r_max": 20000,
+      "radius": 2048,
+      "counts": {
+        "cores_half": 1667,
+        "balanced_cores_half": 8,
+        "candidate_pairs_half": 136593980000,
+        "digit_or_boundary_rejected": 136525063505,
+        "whole_offset_families_excluded": 6807757,
+        "free_offset_families": 3445,
+        "moment_compatible": 68916495,
+        "sign_or_zero_rejected": 33847220,
+        "three_adic_rejected": 16928674,
+        "two_adic_rejected": 17819264,
+        "modular_tests": 301337,
+        "modular_rejected": 301155,
+        "hits_half": 182,
+        "singleton_offset_families": 18497,
+        "uniform_hits_half": 20000
+      },
+      "primitive_finite_full": 364,
+      "largest_l": {
+        "a": 1093,
+        "d": 2187,
+        "t": 729,
+        "r": 11470,
+        "l": 8361630,
+        "e": -669,
+        "A": -206024148,
+        "delta_U": 0,
+        "delta_S": -8,
+        "period": 8361630,
+        "q_type": "finite",
+        "q_num": 23551,
+        "q_den": 16040595622725
+      },
+      "audit_q05": [
+        {
+          "profile": "deep",
+          "matched_half": 5,
+          "max_l": 4096,
+          "radius": 64
+        },
+        {
+          "profile": "wide",
+          "matched_half": 12,
+          "max_l": 512,
+          "radius": 2048
+        }
+      ],
+      "detail": "Q06_wide.json",
+      "elapsed_s": 16.950606800004607
+    }
+  ],
+  "elapsed_s_total": 26.148967999994056
+}
