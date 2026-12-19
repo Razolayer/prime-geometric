@@ -1,0 +1,26 @@
+{
+  "k": 1,
+  "d": 3,
+  "t": 1,
+  "A0": 0,
+  "first_r": 4,
+  "groups": 7,
+  "counts": {
+    "short_pairs_visited": 387,
+    "nonzero_offsets_compatible": 22,
+    "theoretical_pairs_half": 1099999934,
+    "generated_pairs_half": 8450,
+    "sign_or_zero_rejected": 116,
+    "base_valuation_rejected": 7562,
+    "base_modular_tests": 270,
+    "final_modular_tests": 0,
+    "final_rejected": 772,
+    "tree_nodes": 1855,
+    "index_options": 1846,
+    "exponent_subtrees_cut": 236,
+    "tree_pairs_excluded": 1099991484
+  },
+  "hits_half": [],
+  "elapsed_s": 0.0223738000204321,
+  "method": "tree"
+}

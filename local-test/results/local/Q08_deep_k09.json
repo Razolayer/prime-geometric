@@ -1,0 +1,18 @@
+{
+  "k": 9,
+  "d": 19683,
+  "t": 6561,
+  "A0": -682810,
+  "first_r": 1,
+  "method": "progression",
+  "counts": {
+    "generated_pairs_half": 21745,
+    "sign_rejected": 11573,
+    "base_modular_tests": 5586,
+    "base_modular_rejected": 10172,
+    "theoretical_pairs_half": 1300000000,
+    "valuation_pairs_excluded": 1299978255
+  },
+  "hits_half": [],
+  "elapsed_s": 0.03909029997885227
+}

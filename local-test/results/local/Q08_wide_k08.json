@@ -1,0 +1,52 @@
+{
+  "k": 8,
+  "d": 6561,
+  "t": 2187,
+  "A0": 78266,
+  "first_r": 1,
+  "method": "progression",
+  "counts": {
+    "generated_pairs_half": 154648,
+    "sign_rejected": 66217,
+    "base_modular_tests": 13837,
+    "base_modular_rejected": 88397,
+    "final_modular_tests": 34,
+    "final_rejected": 32,
+    "hits_half": 2,
+    "theoretical_pairs_half": 3840000000,
+    "valuation_pairs_excluded": 3839845352
+  },
+  "hits_half": [
+    {
+      "a": 3280,
+      "d": 6561,
+      "t": 2187,
+      "r": 1135588,
+      "l": 2483530956,
+      "e": 2850,
+      "A": 88877930400,
+      "delta_U": 0,
+      "delta_S": -8,
+      "period": 2483530956,
+      "q_type": "finite",
+      "q_num": 16933,
+      "q_den": 10047204576371331
+    },
+    {
+      "a": 3280,
+      "d": 6561,
+      "t": 2187,
+      "r": 2271176,
+      "l": 4967061912,
+      "e": 2775,
+      "A": 177755860800,
+      "delta_U": 0,
+      "delta_S": -16,
+      "period": 4967061912,
+      "q_type": "finite",
+      "q_num": 16933,
+      "q_den": 19565608911881013
+    }
+  ],
+  "elapsed_s": 0.11167600000044331
+}
