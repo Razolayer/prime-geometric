@@ -91,3 +91,50 @@ Ejemplo real P=413, k=60, m=24780, g=11025, G=7. El impacto a/d=5498/11025 (t=21
 Una separación nueva en G=P sería un resultado experimental relevante, no prueba de ventaja algorítmica; el costo de enumerar la grilla es explícito. Si no aparece ninguna, solo se habrán excluido los casos efectivamente inspeccionados. No se descartan otras transformaciones de la escalera. Conviene diseñar una construcción donde el objetivo P modifique la geometría sin imponer m múltiplo de P ni precalcular un MCD que ya incluya sus factores. No se afirma un método general de factorización.
 
 Resultados previstos: Q09_small.json, Q09_benchmark.json, Q09_grid.json, Q09_grid_NNNN.json, Q09.json. Ejecutar el perfil local completo y comparar con la prueba reducida.
+
+
+## 7. Ejecución local confirmada (Q09)
+
+[Q09.json](../local-test/results/local/Q09.json), [exhaustivo](../local-test/results/local/Q09_small.json), [benchmark](../local-test/results/local/Q09_benchmark.json), [grillas](../local-test/results/local/Q09_grid.json). Windows, ocho procesos, 144,641 s globales (5,086 s exhaustivo, 12,271 s muestra y 127,108 s grillas). Todos los autotests PASS. Se revisaron los 87 lotes de detalle, 11.033 grillas, sin archivos faltantes, y se revalidaron los seis impactos que separan P con G=P mediante división larga independiente y ecuación exacta.
+
+| Categoría P≤2.000.000 | Objetivos | G(P,1) | G con k fijos | H con k fijos | Solo G | Solo H |
+|---|---:|---:|---:|---:|---:|---:|
+| Compuestos impares | 851067 | 357215 | 762531 | 762742 | 386 | 597 |
+| Coprimos con 6 | 517735 | 24158 | 429474 | 429410 | 386 | 322 |
+| Semiprimos distintos sin 3 | 274497 | 92 | 188501 | 188253 | 313 | 65 |
+
+La muestra aleatoria de 13.312 semiprimos (13 estratos de 1024) produjo exactamente 444 éxitos con G y 444 con H, ningún éxito exclusivo de uno respecto del otro. Las 7168 auditorías de igualdad para semiprimos de primos de la misma longitud binaria pasaron, coherentemente con el teorema de la sección 2. División de prueba limitada: 8179 éxitos; Pollard p−1 etapa 1: 7739; unión de métodos: 9357. Estos resultados corresponden a los límites de la sección 4, no a una comparación con factorización óptima ni tasas asintóticas.
+
+| Grillas completas | G=P | G propio |
+|---|---:|---:|
+| Grillas inspeccionadas | 399 | 10634 |
+| Posiciones | 990919419 | 998864358 |
+| Impactos no uniformes | 30 | 4 |
+| Impactos con divisor propio | 6 | 4 |
+| Casos con separación/refinación | 3 | 0 |
+
+**Resultado experimental positivo:** tres objetivos distintos se separan por la diagonal con un k para el que G=P. Valores exactos:
+
+| P | k | m | g | a/d (uno de la pareja complementaria) | gcd(d,P) | Cofactor |
+|---:|---:|---:|---:|---|---:|---:|
+| 1025 | 2 | 2050 | 630375 | 12478/25215 | 205 | 5 |
+| 935 | 4 | 3740 | 2622675 | 52750/104907 | 187 | 5 |
+| 455 | 6 | 2730 | 1863225 | 5275/10647 | 91 | 5 |
+
+Fuentes: [lote 0002](../local-test/results/local/Q09_grid_0002.json), [lote 0006](../local-test/results/local/Q09_grid_0006.json). Para cada caso se verificaron ambos impactos complementarios por división larga en el denominador reducido, período t, U, A₀, y dA₀=m(3ta−dU), además de gcd(d,P). Los tres P son productos de tres primos contando multiplicidad: 1025=5²·41, 935=5·11·17, 455=5·7·13. No se observó una separación nueva en un semiprimo de dos primos distintos.
+
+**Controles que limitan la interpretación:** H(P,2)=5 para los tres objetivos. En 1025 ningún G con la lista fija dio divisor propio, pero H sí; en 935 G(P,1)=11 y en 455 G(P,2)=5. Respecto al mismo k del impacto, H(1025,2)=5, H(935,4)=85 y H(455,6)=455. Por tanto la diagonal sí separa en los tres casos respecto de un MCD fijo saturado, y para 455 incluso ambos MCD con k=6 son saturados; no aporta un caso no resuelto por los otros multiplicadores y baselines. Enumerar casi dos mil millones de posiciones no fue competitivo para obtener esos cofactores 5.
+
+### Invariante de cofactores
+
+Para la posición reducida a/d, la identidad exacta de impacto es
+
+$$dA_0=m(3ta-dU).$$
+
+Si m=kP, entonces P|dA₀. Con f=gcd(P,d), necesariamente
+
+$$\boxed{P/f\mid A_0.}$$
+
+El factor que no queda en el denominador debe estar en el momento centrado. Los tres cofactores 5 de arriba cumplen esto: A₀=−2700, 133560, −180 respectivamente. En 1025, gcd(P,A₀)=25; en 935 y 455 vale 5. Esta identidad es un control exacto y puede sugerir otra geometría de extracción, pero no resuelve cómo obtener A₀ sin el barrido o un MCD previo. No se afirma que todos los futuros cofactores sean 5.
+
+**Próximo paso recomendado:** no continuar aumentando sin más el rango de esta misma grilla. Estudiar una normalización que dependa de P pero no exija m múltiplo de P ni un MCD que ya codifica el divisor; conservar Q09 como control. El resultado prueba una conexión limitada entre impactos y separación, no una nueva técnica competitiva de factorización ordinaria.
