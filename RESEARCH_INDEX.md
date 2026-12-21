@@ -79,3 +79,7 @@ Resultados y scripts: [local-test](local-test/). La rama estudia impactos de fir
 - [Huecos de ponderaciones por cuartos y diagonal cuaternaria](notes/quarter_weight_holes_quaternary.md): identidad de direcciones y análisis hasta 24 bits; sin separación demostrada de primos.
 
 - [Redundancias en doceavos, siete familias únicas y resto (Q10–Q11)](notes/quarter_redundancy_seven_families.md): autómata exacto de 23 estados, fórmulas directas, criba de índices y búsqueda del resto en múltiplos de 1/12.
+
+## Rama experimental posterior — parábolas en matrices modulares
+
+- [Familias parabólicas, amplitudes y exclusiones exactas (Q12)](notes/parabolic_modular_families.md): clasificación algebraica de obstrucciones locales mediante gcd(A,B(M)), 195.693 familias estudiadas; 56.908 admisibles. Búsqueda reanudable de tuplas primas y validación fuera de muestra pendientes de ejecución local.
