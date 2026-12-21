@@ -60,3 +60,7 @@ The research notes below are in Spanish: [weighted staircase and branch pruning]
 - [Quarter-weight holes and quaternary diagonal](notes/quarter_weight_holes_quaternary.md) (Spanish): exact address identity and observations up to 24 bits; no established primality separation.
 
 - [Twelfth-weight redundancies, seven unique-address families and remainder (Q10–Q11)](notes/quarter_redundancy_seven_families.md) (Spanish): exact 23-state automaton, closed formulas, exponent sieve and search over twelfth remainders.
+
+## Later experimental branch — parabolas in modular matrices
+
+- [Parabolic families, amplitudes and exact exclusions (Q12)](notes/parabolic_modular_families.md) (Spanish): exact local obstruction classification via gcd(A,B(M)), 195,693 families examined and 56,908 admissible; resumable finite prime-tuple search and independent-range validation pending local execution.
