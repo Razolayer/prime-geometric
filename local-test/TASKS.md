@@ -1,20 +1,19 @@
 1. Desde `local-test/`, ejecutá:
 
-   ```bash
-   python -m pip install numpy gmpy2
-   python seven_families.py --self-test
-   python rest_twelfths.py --self-test
-   python rest_twelfths.py --scan-blocks 9 --binary-max 96 --digit-max 12 --validate-blocks 11 --validate-max-p 200000 --validate-top 12 --output results/local --revision $(git rev-parse HEAD)
+   ```powershell
+   python -m pip install numpy
+   python parabolic_families.py --self-test
+   python parabolic_families.py --max-mod 1200 --max-a 128 --score-bound 97 --top 120 --per-size 6 --min-p 100000 --max-p 999999999 --holdout-min 1000000000 --holdout-max 9999999999 --vertex-cap 5000000 --chunk 250000 --sieve-bound 997 --samples 1024 --workers 0 --hours 12 --output results/local --revision $(git rev-parse HEAD)
    ```
 
-2. Subí `results/local/Q11_rest_twelfths.json` a GitHub.
+2. Conservá el proceso activo hasta que termine o alcance su límite de tiempo. Si se interrumpe, repetí el mismo comando para reanudar.
 
-3. Ejecutá:
+3. Comprimí los perfiles:
 
-   ```bash
-   python seven_families.py --max-n 1000000 --sieve-bound 200000 --workers 0 --chunk 16 --rounds 25 --hours 24 --output results/local --revision $(git rev-parse HEAD)
+   ```powershell
+   python -c "import gzip,pathlib; [(p.with_suffix('.json.gz').write_bytes(gzip.compress(p.read_bytes(),compresslevel=6))) for p in pathlib.Path('results/local').glob('Q12_profiles_*.json')]"
    ```
 
-4. Conservá el proceso activo hasta que termine o alcance su límite de tiempo. Subí `results/local/Q10_seven_families.json` a GitHub al terminar. Si se interrumpe, volvé a ejecutar el mismo comando para reanudar desde el checkpoint.
+4. Subí `results/local/Q12_parabolic_families.json` y `results/local/Q12_profiles_*.json.gz` a GitHub. Conservá los checkpoints localmente.
 
-5. Devolvé los tiempos, resultados, frontera alcanzada y errores. No avances a otra tarea.
+5. Devolvé los tiempos, cantidad de familias, trabajos completados, resultados y errores. No avances a otra tarea.
