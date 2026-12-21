@@ -75,3 +75,5 @@ No se ha recuperado el texto completo del documento 004, todos los scripts, grá
 - [Prueba de conexión entre diagonal y factorización (Q09)](notes/weighted_diagonal_factor_bridge.md).
 
 Resultados y scripts: [local-test](local-test/). La rama estudia impactos de firmas; no establece un algoritmo de primalidad o factorización.
+
+- [Huecos de ponderaciones por cuartos y diagonal cuaternaria](notes/quarter_weight_holes_quaternary.md): identidad de direcciones y análisis hasta 24 bits; sin separación demostrada de primos.
